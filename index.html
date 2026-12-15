@@ -58,18 +58,27 @@ h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
 .acts:has(#share[hidden]){grid-template-columns:1fr}
 .act:active{background:var(--line)}
 .act[aria-pressed=true]{border-color:var(--green2);color:var(--green2)}
-#casth{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:13px;line-height:1.9;color:var(--ink)}
-#casth b{font-weight:700}
+#castdot{width:7px;height:7px;border-radius:50%;background:#1f8a5b;flex:none}
+#devs{margin-top:8px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dev{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;padding:10px 14px;text-align:start}
+.dev+.dev{border-top:1px solid var(--line)}
+.dev:active{background:var(--line)}
+.dl b{display:block;font-size:14.5px;font-weight:700;direction:ltr;text-align:right}
+.dl small{display:block;font-size:12px;color:var(--mut);line-height:1.6}
+.ds{font-size:11.5px;font-weight:700;color:var(--green2);white-space:nowrap}
+#devhelp{border-top:1px solid var(--line);padding:12px 14px;font-size:13.5px;line-height:1.9;background:#fafaf8}
+#devhelp ol{margin:4px 0;padding-inline-start:20px}
+#devhelp a{color:var(--green2);font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:30}
-#hist{margin-top:8px;font-size:13.5px;color:var(--mut)}
-#hist summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none;font-weight:600}
-#hist summary::-webkit-details-marker{display:none}
-#hist summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg);margin-top:-4px;transition:transform .2s}
-#hist[open] summary::after{transform:rotate(135deg);margin-top:4px}
-#hist ol{list-style:none;margin:2px 0 0;padding:0}
-#hist li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);line-height:1.6}
-#hist li span{unicode-bidi:plaintext;text-align:right;color:var(--ink);overflow-wrap:anywhere}
-#hist time{font-variant-numeric:tabular-nums}
+#hist,#nextd{margin-top:8px;font-size:13.5px;color:var(--mut)}
+#hist summary,#nextd summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none;font-weight:600}
+#hist summary::-webkit-details-marker,#nextd summary::-webkit-details-marker{display:none}
+#hist summary::after,#nextd summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg);margin-top:-4px;transition:transform .2s}
+#hist[open] summary::after,#nextd[open] summary::after{transform:rotate(135deg);margin-top:4px}
+#hist ol,#nextd ol{list-style:none;margin:2px 0 0;padding:0}
+#hist li,#nextd li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);line-height:1.6}
+#hist li span,#nextd li span{unicode-bidi:plaintext;text-align:right;color:var(--ink);overflow-wrap:anywhere}
+#hist time,#nextd time{font-variant-numeric:tabular-nums}
 .q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .q button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px}
 .q button[aria-pressed=true]{border-color:var(--green2);color:var(--green2);font-weight:700}
@@ -84,24 +93,6 @@ h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
 #sl:active{background:var(--line)}
 h2{font-size:15px;margin:28px 0 10px;font-weight:700}
 h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
-.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 10px}
-.shead h2{margin:0}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{min-height:34px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mut);font-weight:600}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.schbox{max-height:min(46vh,360px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-snap-type:y proximity;position:relative}
-.schbox .sch li:first-child{border-top:0}
-.sch{list-style:none;margin:0;padding:0}
-.sch li{scroll-snap-align:start}
-.sch li.past{color:var(--mut)}
-.sch li.now{position:relative}
-.sch li.now::before{content:"";position:absolute;inset:4px -10px;border-radius:12px;background:#0e5a430d;z-index:-1}
-.sch .nb{display:inline-block;margin-inline-start:8px;padding:0 8px;border-radius:999px;background:var(--green);color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
-.sch li span small{display:block;color:var(--mut);font-weight:400;font-size:12px}
-.sch li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6}
-.sch time{color:var(--mut);font-variant-numeric:tabular-nums;font-weight:500;font-size:14.5px}
-.sch li.now{color:var(--green2);font-weight:700}.sch li.now time{color:var(--green2);font-weight:700}
-.empty{color:var(--mut);font-size:14px;padding:12px 0}
 .inst{display:block;width:100%;min-height:52px;margin-top:22px;border:1px solid var(--green);border-radius:16px;color:var(--green);font-weight:700;font-size:15px}
 .inst:active{background:var(--line)}
 .hint{margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;font-size:13.5px;line-height:1.8}
@@ -128,11 +119,14 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 .klines small{color:var(--mut);font-size:12px}
 #ken{direction:ltr;text-align:right;font-weight:500;letter-spacing:.01em}
 #kar{font-weight:600}
-#kev{list-style:none;margin:12px 0 0;padding:0}
-#kev li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;font-size:14.5px;line-height:1.6}
-#kev li i{width:8px;height:8px;border-radius:50%}
-#kev li small{color:var(--mut);font-size:11.5px}
-#kev li.none{display:block;color:var(--mut);font-size:13.5px}
+#kev{margin:14px 0 0}
+#kev section+section{margin-top:12px}
+#kev h4{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:12px;font-weight:700;color:var(--mut)}
+#kev h4 i{width:8px;height:8px;border-radius:50%}
+#kev ul{list-style:none;margin:0;padding:0 16px 0 0}
+#kev li{padding:5px 0;font-size:14.5px;line-height:1.7}
+#kev li b{display:inline-block;margin-inline-start:8px;padding:0 7px;border-radius:999px;background:#cf20301a;color:var(--red);font-size:11px;font-weight:700;vertical-align:1px}
+#kev .none{color:var(--mut);font-size:13.5px;margin:0}
 .kmon{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
 .kmon div{text-align:center;line-height:1.4}
 #kmt{display:block;font-size:17px;font-weight:800}
@@ -149,17 +143,6 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 #kg button.s{background:var(--ink)}
 #kg button.s em,#kg button.s small{color:#fff}
 #kg button:active{background:var(--line)}
-.kset{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-.kset h3{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 8px}
-#kcat{display:flex;flex-wrap:wrap;gap:6px}
-#kcat button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
-#kcat button i{width:8px;height:8px;border-radius:50%;opacity:.35}
-#kcat button[aria-pressed=true]{color:var(--ink);border-color:#cfcfca;font-weight:600}
-#kcat button[aria-pressed=true] i{opacity:1}
-#khoff{direction:ltr;display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:4px}
-#khoff button{min-width:44px;min-height:34px;border-radius:999px;font-size:13px;color:var(--mut);font-weight:600}
-#khoff button[aria-pressed=true]{background:var(--ink);color:#fff}
-.knote{font-size:12px;color:var(--mut);line-height:1.8;margin-top:8px}
 @media (max-height:700px){.hero img{width:min(48vw,188px)}.now{margin-top:18px}#np{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -200,15 +183,16 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 </div>
 
 <button id="pp" aria-label="پخش"></button>
+<details id="nextd" hidden><summary>آنچه پخش خواهد شد</summary><ol id="nextl"></ol></details>
 <div class="acts">
-<button class="act" id="cast" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span id="castl">بلندگو و تلویزیون</span></button>
+<button class="act" id="cast" aria-expanded="false" aria-controls="devs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span id="castl">دستگاه‌های خانه</span><i id="castdot" hidden></i></button>
 <button class="act" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>فرستادن برای دیگران</button>
 </div>
-<div id="casth" hidden>
-<b>گوشی و دستگاه باید به یک وای‌فای وصل باشند.</b><br>
-اندروید با Chrome: تلویزیون‌ها و بلندگوهای Google و Chromecast.<br>
-آیفون با Safari: Apple TV، HomePod و هر بلندگو یا تلویزیونی که AirPlay دارد.<br>
-بلندگوی Amazon Echo و هر بلندگوی بلوتوثی: از تنظیمات بلوتوث گوشی وصل کنید (به Echo بگویید: «Alexa, pair»)؛ بعد صدا خودش از بلندگو پخش می‌شود.
+<div id="devs" hidden>
+<button class="dev" data-d="g"><span class="dl"><b>Google</b><small>Chromecast، بلندگوهای Nest، تلویزیون‌های Google TV</small></span><span class="ds" id="dsg"></span></button>
+<button class="dev" data-d="a"><span class="dl"><b>Apple</b><small>AirPlay: Apple TV، HomePod و تلویزیون‌های AirPlay‌دار</small></span><span class="ds" id="dsa"></span></button>
+<button class="dev" data-d="x"><span class="dl"><b>Amazon Alexa</b><small>بلندگوهای Echo</small></span><span class="ds" id="dsx"></span></button>
+<div id="devhelp" hidden></div>
 </div>
 
 <div class="q" id="q" role="group" aria-label="کیفیت پخش" hidden></div>
@@ -217,11 +201,6 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 <div><small>مصرف این نشست</small><b id="mb">۰٫۰ مگابایت</b><small id="qnote"></small></div>
 </div>
 
-<section>
-<div class="shead"><h2>برنامه‌ها</h2><div class="seg" id="sday" role="group" aria-label="روز"><button data-d="0" aria-pressed="true">امروز</button><button data-d="1" aria-pressed="false">فردا</button></div></div>
-<div class="schbox" id="schbox"><ul class="sch" id="sch"></ul><div class="empty" id="schEmpty" hidden>برای این روز برنامه‌ای اعلام نشده است؛ پخش زنده ادامه دارد.</div></div>
-<div class="knote" id="tz"></div>
-</section>
 
 <button id="inst" class="inst" hidden>افزودن به صفحهٔ گوشی</button>
 <div id="iosh" class="hint" hidden>برای افزودن به صفحهٔ گوشی: در Safari دکمهٔ اشتراک‌گذاری را بزنید و «Add to Home Screen» را انتخاب کنید.</div>
@@ -243,21 +222,14 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 <div><small>قمری</small><span id="kar"></span></div>
 <div><small>زرتشتی</small><span id="kzo"></span></div>
 </div>
-<ul id="kev"></ul>
+<div id="kev"></div>
 <div class="kmon"><button class="kicon" id="kprev" aria-label="ماه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div><span id="kmt"></span><span id="kms"></span></div><button class="kicon" id="knext" aria-label="ماه بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
 <div id="kg"></div>
-<div class="kset">
-<h3>رویدادهایی که نشان داده شوند</h3>
-<div id="kcat"></div>
-<h3 style="margin-top:16px">تاریخ قمری</h3>
-<div id="khoff" role="group" aria-label="جابه‌جایی تاریخ قمری"><button data-o="-1">−۱</button><button data-o="0">۰</button><button data-o="1">+۱</button></div>
-<div class="knote">تاریخ قمری از تقویم ام‌القرای خود گوشی است و گاهی یک روز با اعلام رسمی ایران فرق دارد؛ با این دکمه‌ها می‌توانید آن را جابه‌جا کنید. روزهای زرتشتی بر پایهٔ گاهشمار فصلی ایران است و گاه‌ها با طلوع و غروب همین منطقهٔ زمانی حساب می‌شوند.</div>
-</div>
 </div>
 </div>
 <div id="toast" role="status" hidden></div>
 
-<audio id="a" preload="none"></audio>
+<audio id="a" preload="none" x-webkit-airplay="allow"></audio>
 
 <script>
 {
@@ -375,28 +347,65 @@ $('q').addEventListener('click',e=>{
  drawQ(); if(want){mirror=0;tries=0;connect()}
 });
 
-/* ---------- پخش روی بلندگو و تلویزیون (Chromecast، AirPlay) ---------- */
-const R=a.remote,castBtn=$('cast');
-function castDraw(){castBtn.setAttribute('aria-pressed',remoteOn);$('castl').textContent=remoteOn?'پخش روی دستگاه دیگر':'بلندگو و تلویزیون';if(want)ui(a.paused?'wait':'on')}
+/* ---------- پخش روی دستگاه‌های خانه: Google Cast، AirPlay، Alexa ---------- */
+const UA=navigator.userAgent,IOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ANDR=/Android/i.test(UA),MAC=/Macintosh/.test(UA)&&!IOS,CHROMIUM=!!window.chrome&&!IOS;
+const R=a.remote,castBtn=$('cast');let castSess=false;
+const help=html=>{const h=$('devhelp');h.innerHTML=html;h.hidden=!html};
+function castDraw(){
+ const on=remoteOn||castSess;castBtn.setAttribute('aria-pressed',on);
+ $('castl').textContent=castSess?'پخش روی Google Cast':remoteOn?'پخش روی دستگاه دیگر':'دستگاه‌های خانه';
+ if(want)ui(a.paused?'wait':'on');
+}
 if(R){
  R.addEventListener('connecting',()=>{remoteOn=true;castDraw()});
- R.addEventListener('connect',()=>{remoteOn=true;castDraw()});
+ R.addEventListener('connect',()=>{remoteOn=true;castDraw();help('')});
  R.addEventListener('disconnect',()=>{remoteOn=false;castDraw();lastProg=Date.now()});
+ try{R.watchAvailability(av=>{$('castdot').hidden=!av;$(IOS||MAC?'dsa':'dsg').textContent=av?'دستگاه پیدا شد':''}).catch(()=>{})}catch(e){}
 }
-castBtn.addEventListener('click',()=>{
- const help=$('casth');
- if(R){
-  if(!want)start();                       // دستگاه دیگر به نشانی پخش نیاز دارد
-  R.prompt().then(()=>{help.hidden=true}).catch(e=>{if(!e||e.name!=='AbortError')help.hidden=false});
-  return;
+a.addEventListener('webkitplaybacktargetavailabilitychanged',e=>{const av=e.availability==='available';$('castdot').hidden=!av;$('dsa').textContent=av?'دستگاه پیدا شد':''});
+castBtn.addEventListener('click',()=>{const d=$('devs');d.hidden=!d.hidden;castBtn.setAttribute('aria-expanded',!d.hidden);if(d.hidden)help('')});
+function pickRemote(){   // فهرست دستگاه‌های خود سیستم (Cast در اندروید، AirPlay در اپل)
+ if(!want)start();
+ if(R)return R.prompt().then(()=>help('')).catch(e=>{if(e&&e.name==='NotFoundError')help('دستگاهی پیدا نشد. گوشی و دستگاه باید به <b>یک وای‌فای</b> وصل و روشن باشند.');else if(e&&e.name!=='AbortError')help('این مرورگر اجازهٔ پخش روی دستگاه دیگر را نداد.')});
+ if(a.webkitShowPlaybackTargetPicker){try{a.webkitShowPlaybackTargetPicker()}catch(e){}}
+}
+const CAST_JS='https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1';
+function castSDK(){   // Chrome روی رایانه: کیت رسمی Google Cast، فقط وقتی لمس شود بارگذاری می‌شود
+ const go=()=>{try{
+  const C=cast.framework.CastContext.getInstance();
+  if(!castSDK.ok){C.setOptions({receiverApplicationId:chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,autoJoinPolicy:chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED});
+   C.addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED,e=>{if(/ENDED/.test(e.sessionState)){castSess=false;castDraw()}});castSDK.ok=1}
+  if(castSess){C.endCurrentSession(true);castSess=false;castDraw();return}
+  C.requestSession().then(()=>{
+   const q=CFG.qualities.find(x=>x.type==='audio/mpeg'&&x.urls.length)||chosen();
+   const mi=new chrome.cast.media.MediaInfo(q.urls[0],q.type||'audio/mpeg');mi.streamType=chrome.cast.media.StreamType.LIVE;
+   const md=new chrome.cast.media.GenericMediaMetadata();md.title='رادیو جاودان';mi.metadata=md;
+   return C.getCurrentSession().loadMedia(new chrome.cast.media.LoadRequest(mi));
+  }).then(()=>{if(want)stop();castSess=true;castDraw();help('')}).catch(e=>{if(e!=='cancel'&&!(e&&e.code==='cancel'))help('اتصال به Google Cast انجام نشد. دستگاه باید روشن و روی همان وای‌فای باشد.')});
+ }catch(e){help('Google Cast در این مرورگر در دسترس نیست.')}};
+ if(window.cast&&cast.framework)return go();
+ window.__onGCastApiAvailable=ok=>ok?go():help('Google Cast در این مرورگر در دسترس نیست.');
+ const sc=document.createElement('script');sc.src=CAST_JS;sc.async=true;sc.onerror=()=>help('کیت Google Cast بارگذاری نشد؛ شاید این نشانی در شبکهٔ شما بسته باشد.');document.head.append(sc);
+}
+const BT_ANDROID='intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end';
+$('devs').addEventListener('click',e=>{
+ const b=e.target.closest('.dev');if(!b)return;const d=b.dataset.d;
+ if(d==='g'){
+  if(ANDR&&R)return pickRemote();
+  if(CHROMIUM&&!ANDR)return castSDK();
+  return help(IOS?'در آیفون و آیپد، مرورگر به Google Cast راه ندارد. اگر تلویزیون یا بلندگوی شما AirPlay دارد، گزینهٔ <b>Apple</b> را بزنید؛ وگرنه از بلوتوث استفاده کنید.':'برای Google Cast این صفحه را در <b>Chrome</b> باز کنید.');
  }
- if(a.webkitShowPlaybackTargetPicker){if(!want)start();try{a.webkitShowPlaybackTargetPicker();return}catch(e){}}
- help.hidden=!help.hidden;                // مرورگرهایی که پخش بی‌سیم ندارند: راهنمای بلوتوث
+ if(d==='a'){
+  if((IOS||MAC)&&(R||a.webkitShowPlaybackTargetPicker))return pickRemote();
+  return help('AirPlay فقط از آیفون، آیپد یا مک و با <b>Safari</b> کار می‌کند.');
+ }
+ help('بلندگوی Echo به وای‌فای خانه وصل است، اما آمازون پخش مستقیم از مرورگر را به Echo نمی‌دهد؛ مطمئن‌ترین راه بلوتوث است:<ol><li>به Echo بگویید: <b>«Alexa, pair»</b></li><li>در تنظیمات بلوتوث گوشی، Echo را انتخاب کنید'+(ANDR?' (<a href="'+BT_ANDROID+'">باز کردن بلوتوث</a>)':'')+'</li><li>دکمهٔ پخش را بزنید؛ صدا از Echo می‌آید.</li></ol>برای قطع: «Alexa, disconnect».');
 });
 
 /* ---------- فرستادن پیوند برای دیگران ---------- */
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
-$('share').hidden=!/^https:/.test(location.protocol);
+$('share').hidden=!/^https:/.test(location.protocol)&&!/^http:\/\/localhost/.test(location.href);
 $('share').addEventListener('click',async()=>{
  const url=location.origin+location.pathname+'#r';
  if(navigator.share){try{await navigator.share({url});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -405,7 +414,7 @@ $('share').addEventListener('click',async()=>{
 
 /* ---------- پنهان‌سازی ---------- */
 function showCover(){try{$('cal').hidden=true;document.body.classList.remove('modal')}catch(e){}radio.hidden=true;cover.hidden=false;document.title='عکس'}
-function showRadio(){cover.hidden=true;radio.hidden=false;loadLists();loadSchedule();loadNP()}
+function showRadio(){cover.hidden=true;radio.hidden=false;loadLists();loadNP()}
 function panic(){stop();showCover()}
 $('hide').addEventListener('click',panic);
 let holdT=0;
@@ -425,7 +434,6 @@ if('mediaSession' in navigator){
 /* ---------- برنامهٔ روز و عنوان در حال پخش ---------- */
 const clean=s=>String(s||'').replace(/^RJ\s*\|\s*\d*\s*/,'').trim();
 const hm=d=>fa(d.toLocaleTimeString('fa-IR-u-nu-latn',{hour:'2-digit',minute:'2-digit',hour12:false}));
-let schLoaded=0;
 async function getJSON(u){
  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
  try{const r=await fetch(u,{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}
@@ -466,48 +474,6 @@ async function loadLists(){
  try{await takeList(JSON.parse(localStorage.getItem('ml')),false)}catch(e){}
  for(let i=0;i<CFG.lists.length&&i<8;i++){try{await takeList(await getJSON(CFG.lists[i]),true)}catch(e){}}
 }
-let sday=0,schJson;
-function tzOff(tz,d){   // اختلاف یک منطقهٔ زمانی با UTC بر حسب دقیقه، بدون کتابخانه
- try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d).forEach(x=>p[x.type]=+x.value);
-  return(Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(d/6e4)*6e4)/6e4}catch(e){return-d.getTimezoneOffset()}
-}
-function fromDaily(J,day0){   // schedule.json با برنامهٔ ثابت روزانه: {"tz":"Asia/Tehran","daily":[{"s":"06:00","e":"06:30","t":"…"}]}
- const out=[],tz=J.tz||'Asia/Tehran';
- for(const k of[-1,0,1]){
-  const base=new Date(+day0+k*864e5+12*36e5),off=tzOff(tz,base);
-  const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(base).forEach(x=>p[x.type]=+x.value);
-  const at=hhmm=>{const[h,m]=String(hhmm).split(':').map(Number);return new Date(Date.UTC(p.year,p.month-1,p.day,h,m)-off*6e4)};
-  for(const x of J.daily||[]){if(!x||!x.s||!x.t)continue;const s=at(x.s);let e=x.e?at(x.e):null;if(e&&e<=s)e=new Date(+e+864e5);out.push({s,e,t:String(x.t),d:x.d?String(x.d):''})}
- }
- return out;
-}
-async function loadSchedule(force){
- if(!force&&Date.now()-schLoaded<15*60e3)return;
- const now=new Date(),day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()+sday),day1=new Date(+day0+864e5);
- let items=[];
- if(schJson===undefined){try{schJson=await getJSON('schedule.json')}catch(e){schJson=null}}
- if(schJson&&Array.isArray(schJson.daily))items=fromDaily(schJson,day0);
- else if(schJson&&Array.isArray(schJson.items))items=schJson.items.map(x=>({s:new Date(x.start),e:x.end?new Date(x.end):null,t:String(x.title||''),d:x.desc?String(x.desc):''}));
- else{try{const d=await api('/station/'+CFG.station+'/schedule?rows=100&now='+encodeURIComponent(day0.toISOString()));items=d.map(x=>({s:new Date(x.start),e:new Date(x.end),t:clean(x.title||x.name),d:''}))}catch(e){}}
- items=items.filter(x=>x.t&&!isNaN(x.s)&&x.s>=day0&&x.s<day1).sort((p,q)=>p.s-q.s);
- const seen=new Set();items=items.filter(x=>{const k=+x.s+x.t;if(seen.has(k))return false;seen.add(k);return true});
- schLoaded=Date.now();
- const ul=$('sch'),box=$('schbox');ul.textContent='';let cur=null;
- items.forEach((x,i)=>{
-  const end=x.e&&x.e>x.s?x.e:(items[i+1]?items[i+1].s:null);
-  const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
-  if(x.s<=now&&(!end||end>now)){li.className='now';cur=li}else if(end&&end<=now)li.className='past';
-  tm.textContent=hm(x.s);sp.textContent=x.t;
-  if(li.className==='now'){const b=document.createElement('i');b.className='nb';b.textContent='اکنون';sp.append(b)}
-  if(x.d||end){const sm=document.createElement('small');sm.textContent=(end?'تا '+hm(end):'')+(x.d?(end?' · ':'')+x.d:'');sp.append(sm)}
-  li.append(tm,sp);ul.append(li);
- });
- $('schEmpty').hidden=items.length>0;
- $('tz').textContent='ساعت‌ها به وقت همین گوشی است.';
- requestAnimationFrame(()=>{const t=cur||[...ul.children].find(li=>!li.classList.contains('past'));box.scrollTop=t?Math.max(0,t.offsetTop-12):0});
-}
-$('sday').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sday=+b.dataset.d;for(const x of $('sday').children)x.setAttribute('aria-pressed',x===b);loadSchedule(true)});
-setInterval(()=>{if(!radio.hidden)loadSchedule(true)},60e3);
 async function loadNP(){
  if(radio.hidden||Date.now()-npT<110e3)return;npT=Date.now();
  try{const d=await api('/nowplaying_static/'+CFG.station+'.json');
@@ -518,9 +484,15 @@ async function loadNP(){
   for(const h of H){const g=h.song||{},t=[g.title,g.artist].filter(Boolean).join(' — ');if(!t)continue;
    const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
    tm.textContent=h.played_at?hm(new Date(h.played_at*1000)):'';sp.textContent=t;li.append(tm,sp);ol.append(li)}
-  $('hist').hidden=!ol.children.length;}catch(e){}
+  $('hist').hidden=!ol.children.length;
+  const N=d.playing_next||{},ng=N.song||{},nt=[ng.title,ng.artist].filter(Boolean).join(' — '),nl=$('nextl');nl.textContent='';
+  if(nt){const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
+   tm.textContent=N.played_at?hm(new Date(N.played_at*1000)):'';sp.textContent=nt;
+   const pl=clean(N.playlist||'');if(pl&&!/^default$/i.test(pl)){const sm=document.createElement('small');sm.style.cssText='display:block;color:var(--mut);font-size:12px';sm.textContent=pl;sp.append(sm)}
+   li.append(tm,sp);nl.append(li)}
+  $('nextd').hidden=!nl.children.length;}catch(e){}
 }
-setInterval(()=>{if(want||!$('hist').hidden)loadNP()},120e3);
+setInterval(()=>{if(!radio.hidden)loadNP()},120e3);
 
 /* ---------- پاک کردن همه‌چیز ---------- */
 $('wipe').addEventListener('click',async()=>{
