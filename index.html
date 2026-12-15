@@ -63,7 +63,7 @@ h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
 h2{font-size:15px;margin:28px 0 10px;font-weight:700}
 h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 .sch{list-style:none;margin:0;padding:0}
-.sch li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6}
+.sch li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6}
 .sch time{color:var(--mut);font-variant-numeric:tabular-nums;font-weight:500;font-size:14.5px}
 .sch li.now{color:var(--green2);font-weight:700}.sch li.now time{color:var(--green2);font-weight:700}
 .empty{color:var(--mut);font-size:14px;padding:12px 0;border-top:1px solid var(--line)}
@@ -120,9 +120,9 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 </div>
 
 <section>
-<h2>برنامهٔ امروز <span id="tz"></span></h2>
+<h2>برنامه‌های پیش رو <span id="tz"></span></h2>
 <ul class="sch" id="sch"></ul>
-<div class="empty" id="schEmpty" hidden>برنامهٔ امروز هنوز منتشر نشده است.</div>
+<div class="empty" id="schEmpty" hidden>برای ۲۴ ساعت آینده برنامه‌ای اعلام نشده است؛ پخش زنده ادامه دارد.</div>
 </section>
 
 <button id="inst" class="inst" hidden>افزودن به صفحهٔ گوشی</button>
@@ -321,14 +321,14 @@ async function loadSchedule(){
  let items=[];
  try{const d=await getJSON('schedule.json');items=(d.items||[]).map(x=>({s:new Date(x.start),e:x.end?new Date(x.end):null,t:x.title}))}
  catch(e){try{const d=await api('/station/'+CFG.station+'/schedule?rows=60');items=d.map(x=>({s:new Date(x.start),e:new Date(x.end),t:clean(x.title||x.name)}))}catch(e2){}}
- const now=new Date(),day=now.toDateString();
- items=items.filter(x=>x.s.toDateString()===day&&x.t).sort((p,q)=>p.s-q.s);
+ const now=new Date(),until=new Date(+now+24*3600e3);
+ items=items.filter(x=>x.t&&(x.e?x.e>now:x.s>now-3600e3)&&x.s<until).sort((p,q)=>p.s-q.s).slice(0,8);   // آنچه الان پخش می‌شود و برنامه‌های ۲۴ ساعت آینده
  schLoaded=Date.now();
  const ul=$('sch');ul.textContent='';
  for(const x of items){
   const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
   if(x.s<=now&&(!x.e||x.e>now))li.className='now';
-  tm.textContent=hm(x.s);sp.textContent=x.t;li.append(tm,sp);ul.append(li);
+  tm.textContent=(x.s.toDateString()===now.toDateString()?'':'فردا ')+hm(x.s);sp.textContent=x.t;li.append(tm,sp);ul.append(li);
  }
  $('schEmpty').hidden=items.length>0;
  try{$('tz').textContent='(به وقت همین گوشی)'}catch(e){}
