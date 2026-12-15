@@ -218,7 +218,7 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 <div id="devs">
 <button class="dev" data-d="g" aria-pressed="false"><span class="dt"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="10" y="9" width="12" height="18" rx="6"/><circle cx="16" cy="20" r="2.6"/><path d="M11.5 5.2a8 8 0 0 1 9 0M13.6 7.4a4.4 4.4 0 0 1 4.8 0"/></svg></span><span class="dl"><b>Google</b><small dir="ltr">Chromecast · Nest · Google TV</small></span><span class="ds" id="dsg"></span></button>
 <button class="dev" data-d="a" aria-pressed="false"><span class="dt"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="22" height="14" rx="2.5"/><path d="M12 27h8M13.5 16.5v-1M16 18v-4M18.5 16.5v-1"/></svg></span><span class="dl"><b>Apple</b><small dir="ltr">AirPlay · Apple TV · HomePod</small></span><span class="ds" id="dsa"></span></button>
-<button class="dev" data-d="x" aria-pressed="false"><span class="dt"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="16" cy="12" rx="9" ry="3.2"/><path d="M7 12v8c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2v-8"/><path d="M10 12.4c1.6.7 3.8 1.1 6 1.1s4.4-.4 6-1.1" stroke-width="2.2" stroke-opacity=".55"/></svg></span><span class="dl"><b>Amazon Alexa</b><small>بلندگوهای Echo، از راه بلوتوث</small></span><span class="ds" id="dsx"></span></button>
+<button class="dev" data-d="x" aria-pressed="false"><span class="dt"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="16" cy="12" rx="9" ry="3.2"/><path d="M7 12v8c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2v-8"/><path d="M10 12.4c1.6.7 3.8 1.1 6 1.1s4.4-.4 6-1.1" stroke-width="2.2" stroke-opacity=".55"/></svg></span><span class="dl"><b>Amazon Alexa</b><small>بلندگوهای Echo، از راه وای‌فای</small></span><span class="ds" id="dsx"></span></button>
 <div id="devhelp" hidden></div>
 </div>
 
@@ -337,13 +337,14 @@ function schedule(){
  clearTimeout(retryT);retryT=setTimeout(connect,d);
 }
 function start(){
+ if(typeof btOn!=='undefined'&&btOn){btOn=false;setTimeout(()=>castDraw(),0)}   // پخش روی گوشی یعنی Echo دیگر منبع نیست
  want=true;tries=0;mirror=0;
  const c=chosen();
  if(c){let g='';try{g=localStorage.getItem('g_'+c.id)||''}catch(e){} const i=c.urls.indexOf(g);if(i>0)mirror=i}   // از نشانی‌ای شروع کن که بار قبل کار کرد
  connect();loadNP();
 }
 function stop(){
- want=false;if(typeof btOn!=='undefined'&&btOn){btOn=false;setTimeout(()=>castDraw&&castDraw(),0)}pending=false;clearTimeout(retryT);
+ want=false;pending=false;clearTimeout(retryT);
  a.pause();a.removeAttribute('src');a.load();   // اتصال واقعاً بسته می‌شود تا داده مصرف نشود
  ui('off');
 }
@@ -387,10 +388,10 @@ const ANDR=/Android/i.test(UA),MAC=/Macintosh/.test(UA)&&!IOS,CHROMIUM=!!window.
 const R=a.remote;let castSess=false,btOn=false;
 const help=html=>{const h=$('devhelp');h.innerHTML=html;h.hidden=!html};
 function castDraw(){
- const via=castSess?'g':remoteOn?(IOS||MAC?'a':'g'):btOn&&want?'x':'';
+ const via=castSess?'g':remoteOn?(IOS||MAC?'a':'g'):btOn?'x':'';
  for(const b of document.querySelectorAll('.dev')){const on=b.dataset.d===via;b.setAttribute('aria-pressed',on);
   const ds=$('ds'+b.dataset.d);if(on){ds.textContent='در حال پخش';ds.className='ds'}else if(ds.textContent==='در حال پخش'){ds.textContent='';ds.className='ds'}}
- $('studiost').textContent=via==='g'?'پخش روی Google':via==='a'?'پخش روی Apple':via==='x'?'پخش روی Alexa':'';
+ $('studiost').textContent=via==='g'?'پخش روی Google':via==='a'?'پخش روی Apple':via==='x'?'پخش روی Echo':'';
  if(want)ui(a.paused?'wait':'on');
 }
 if(R){
@@ -401,8 +402,14 @@ if(R){
 }
 a.addEventListener('webkitplaybacktargetavailabilitychanged',e=>{const av=e.availability==='available',ds=$('dsa');if(ds.textContent!=='در حال پخش'){ds.textContent=av?'دستگاه پیدا شد':'';ds.className='ds'+(av?' found':'')}});
 a.addEventListener('webkitcurrentplaybacktargetiswirelesschanged',()=>{remoteOn=!!a.webkitCurrentPlaybackTargetIsWireless;castDraw()});
-function pickRemote(){   // فهرست دستگاه‌های خود سیستم (Cast در اندروید، AirPlay در اپل)
+function airplay(){   // برگهٔ AirPlay خود اپل
  if(!want)start();
+ try{a.webkitShowPlaybackTargetPicker();help('');return true}catch(e){}
+ if(R){pickRemote(true);return true}
+ return false;
+}
+function pickRemote(started){   // فهرست دستگاه‌های خود سیستم (Cast در اندروید، AirPlay در اپل)
+ if(!started&&!want)start();
  if(R)return R.prompt().then(()=>help('')).catch(e=>{if(e&&e.name==='NotFoundError')help('دستگاهی پیدا نشد. گوشی و دستگاه باید به <b>یک وای‌فای</b> وصل و روشن باشند.');else if(e&&e.name!=='AbortError')help('این مرورگر اجازهٔ پخش روی دستگاه دیگر را نداد.')});
  if(a.webkitShowPlaybackTargetPicker){try{a.webkitShowPlaybackTargetPicker()}catch(e){}}
 }
@@ -425,21 +432,25 @@ function castSDK(){   // Chrome روی رایانه: کیت رسمی Google Cast
  const sc=document.createElement('script');sc.src=CAST_JS;sc.async=true;sc.onerror=()=>help('کیت Google Cast بارگذاری نشد؛ شاید این نشانی در شبکهٔ شما بسته باشد.');document.head.append(sc);
 }
 for(const k in CFG.brands){const u=CFG.brands[k];if(!u)continue;const t=document.querySelector('.dev[data-d="'+k+'"] .dt'),im=new Image();im.alt='';im.onload=()=>{t.textContent='';t.append(im)};im.src=u}   // نشان رسمی، اگر فایلش گذاشته شده باشد
-const BT_ANDROID='intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end';
+const ALEXA_ANDROID='intent://#Intent;package=com.amazon.dee.app;end';
 $('devs').addEventListener('click',e=>{
- if(e.target.id==='btok'){btOn=true;if(!want)start();castDraw();help('');return}
+ if(e.target.id==='btok'){if(want)stop();btOn=true;castDraw();help('');return}
  const b=e.target.closest('.dev');if(!b)return;const d=b.dataset.d;
  if(d==='g'){
   if(ANDR&&R)return pickRemote();
   if(CHROMIUM&&!ANDR)return castSDK();
-  return help(IOS?'در آیفون و آیپد، مرورگر به Google Cast راه ندارد. اگر تلویزیون یا بلندگوی شما AirPlay دارد، گزینهٔ <b>Apple</b> را بزنید؛ وگرنه از بلوتوث استفاده کنید.':'برای Google Cast این صفحه را در <b>Chrome</b> باز کنید.');
+  return help(IOS?'در آیفون و آیپد، مرورگر به Google Cast راه ندارد. اگر تلویزیون یا بلندگوی شما AirPlay دارد، گزینهٔ <b>Apple</b> را بزنید.':'برای Google Cast این صفحه را در <b>Chrome</b> باز کنید.');
  }
  if(d==='a'){
-  if((IOS||MAC)&&(R||a.webkitShowPlaybackTargetPicker))return pickRemote();
-  return help('AirPlay فقط از آیفون، آیپد یا مک و با <b>Safari</b> کار می‌کند.');
+  if(a.webkitShowPlaybackTargetPicker||(IOS&&R))return airplay()||help('برگهٔ AirPlay باز نشد. از «مرکز کنترل» آیفون هم می‌توانید خروجی صدا را روی دستگاه AirPlay بگذارید.');
+  return help(MAC?'AirPlay در مک فقط با <b>Safari</b> کار می‌کند.':'AirPlay فقط روی آیفون، آیپد و مک است.');
  }
  if(btOn){btOn=false;castDraw();return help('')}
- help('بلندگوی Echo به وای‌فای خانه وصل است، اما آمازون پخش مستقیم از مرورگر را به Echo نمی‌دهد؛ مطمئن‌ترین راه بلوتوث است:<ol><li>به Echo بگویید: <b>«Alexa, pair»</b></li><li>در تنظیمات بلوتوث گوشی، Echo را انتخاب کنید'+(ANDR?' (<a href="'+BT_ANDROID+'">باز کردن بلوتوث</a>)':'')+'</li><li>دکمهٔ پخش را بزنید؛ صدا از Echo می‌آید.</li></ol>برای قطع: «Alexa, disconnect».<button class="btok" id="btok">به Echo وصل شدم؛ پخش کن</button>');
+ help('<b>پخش مستقیم روی Echo از راه وای‌فای</b>، همان کاری که اپ Alexa می‌کند: Echo خودش رادیو را از اینترنت می‌گیرد و گوشی آزاد می‌ماند.'
+  +'<ol><li>به Echo بگویید: <b dir="ltr">«Alexa, play Radio Javdan»</b></li>'
+  +'<li>یا در اپ Alexa: <b>Play</b> ← جست‌وجوی <b dir="ltr">Radio Javdan</b> ← انتخاب Echo'+(ANDR?' (<a href="'+ALEXA_ANDROID+'">باز کردن اپ Alexa</a>)':'')+'</li>'
+  +'<li>اگر Alexa نام را اشتباه شنید: در اپ Alexa یک «Routine» بسازید با جملهٔ کوتاه <b dir="ltr">«Alexa, Javdan»</b> که همین ایستگاه را پخش کند.</li></ol>'
+  +'<button class="btok" id="btok">روی Echo پخش شد؛ پخش گوشی را قطع کن</button>');
 });
 
 /* ---------- حالت روز و شب ---------- */
@@ -449,6 +460,7 @@ $('theme').addEventListener('click',()=>{const t=document.documentElement.datase
 theme(document.documentElement.dataset.theme||'light');
 
 /* ---------- فرستادن پیوند برای دیگران ---------- */
+{const sh=$('share');if(IOS||MAC)sh.lastChild.textContent='فرستادن با AirDrop یا پیام‌رسان'}
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
 $('share').hidden=!/^https:/.test(location.protocol)&&!/^http:\/\/localhost/.test(location.href);
 $('share').addEventListener('click',async()=>{
