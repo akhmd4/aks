@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b2430">
+<title>عکس</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عکس">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{--bg:#fff;--ink:#121212;--mut:#666a68;--line:#e7e7e4;--green:#0e5a43;--green2:#0e5a43;--red:#cf2030;--btn:#0e5a43;--btnink:#fff;--on:#121212;--onink:#fff}
+@font-face{font-family:"VZ";src:url(vazir.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#1b2430;color:var(--ink);font:400 16px/1.7 "VZ","Vazirmatn",Tahoma,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:2px solid var(--green2);outline-offset:3px}
+#cover{position:absolute;top:0;right:0;bottom:0;left:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#cover svg{width:100%;height:100%;display:block}
+#radio{position:absolute;top:0;right:0;bottom:0;left:0;-webkit-overflow-scrolling:touch;background:var(--bg);overflow-y:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+[hidden]{display:none!important}
+.w{max-width:460px;margin:0 auto;padding:14px 24px 28px}
+.top{display:flex;justify-content:flex-end;min-height:44px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500}
+.pill svg{width:17px;height:17px}
+.pill:active{background:var(--line)}
+.hero{text-align:center;margin-top:-6px}
+.hero img{width:min(66vw,256px);height:auto;display:block;margin:0 auto}
+h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
+.lat{font-size:10px;line-height:1;letter-spacing:.3em;margin:6px -.3em 0 0;color:var(--mut);font-weight:500;direction:ltr}
+.now{margin-top:24px}
+#stw{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px;font-weight:500}
+#dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.live #dot{background:var(--red);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+#np{unicode-bidi:plaintext;text-align:right;font-size:30px;line-height:1.4;font-weight:800;margin-top:4px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#np.long{font-size:21px;line-height:1.55;font-weight:700}
+#ar{unicode-bidi:plaintext;text-align:right;color:var(--mut);font-size:16px;min-height:1.7em;overflow-wrap:anywhere}
+#pp{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;margin-top:16px;border-radius:18px;background:var(--btn);color:var(--btnink);font-size:18px;font-weight:700;transition:transform .12s,background .2s,color .2s}
+#pp:active{transform:scale(.98)}
+#pp svg{width:26px;height:26px;flex:none}
+#pp.on{background:var(--on);color:var(--onink)}
+#pp.wait{opacity:.82}
+.q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.q button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px}
+.q button[aria-pressed=true]{border-color:var(--green2);color:var(--green2);font-weight:700}
+.meta{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:1px solid var(--line);border-radius:16px}
+.meta>*{padding:11px 14px;text-align:start;min-height:64px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.meta>*+*{border-inline-start:1px solid var(--line)}
+.meta small{display:block;color:var(--mut);font-size:12px;line-height:1.5}
+.meta b{display:block;font-size:14.5px;line-height:1.6;font-weight:700;font-variant-numeric:tabular-nums}
+#sl{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:6px;width:100%;border-start-start-radius:16px;border-end-start-radius:16px}
+#sl svg{grid-row:1/3;grid-column:2;width:16px;height:16px;color:var(--mut)}
+#sl[aria-pressed=true] b{color:var(--green2)}
+#sl:active{background:var(--line)}
+h2{font-size:15px;margin:28px 0 10px;font-weight:700}
+h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
+.sch{list-style:none;margin:0;padding:0}
+.sch li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6}
+.sch time{color:var(--mut);font-variant-numeric:tabular-nums;font-weight:500;font-size:14.5px}
+.sch li.now{color:var(--green2);font-weight:700}.sch li.now time{color:var(--green2);font-weight:700}
+.empty{color:var(--mut);font-size:14px;padding:12px 0;border-top:1px solid var(--line)}
+.inst{display:block;width:100%;min-height:52px;margin-top:22px;border:1px solid var(--green);border-radius:16px;color:var(--green);font-weight:700;font-size:15px}
+.inst:active{background:var(--line)}
+.hint{margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;font-size:13.5px;line-height:1.8}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.8}
+.foot button{color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.flag{display:flex;direction:ltr;width:96px;height:4px;margin:14px auto 0;border-radius:2px;overflow:hidden}
+.flag i{flex:1}.flag i:nth-child(1){background:#1f8a5b}.flag i:nth-child(2){background:#fff;box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 var(--line)}.flag i:nth-child(3){background:var(--red)}
+@media (max-height:700px){.hero img{width:min(48vw,188px)}.now{margin-top:18px}#np{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="cover" aria-label="عکس">
+<svg viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".45" stop-color="#7a5a86"/><stop offset=".72" stop-color="#e9a06b"/><stop offset="1" stop-color="#f6d29a"/></linearGradient></defs>
+<rect width="900" height="1600" fill="url(#sky)"/>
+<circle cx="610" cy="1010" r="95" fill="#fbe3b0"/>
+<circle cx="160" cy="210" r="3" fill="#fff" opacity=".8"/><circle cx="420" cy="130" r="2.4" fill="#fff" opacity=".7"/><circle cx="740" cy="260" r="2.8" fill="#fff" opacity=".7"/><circle cx="300" cy="360" r="2" fill="#fff" opacity=".6"/><circle cx="820" cy="110" r="2.2" fill="#fff" opacity=".6"/>
+<path d="M0 1120 L170 900 L300 1040 L470 820 L640 1030 L760 930 L900 1090 L900 1600 L0 1600Z" fill="#5c4a72"/>
+<path d="M0 1260 L140 1120 L290 1230 L430 1080 L600 1240 L740 1150 L900 1270 L900 1600 L0 1600Z" fill="#3b3556"/>
+<path d="M0 1400 L200 1300 L380 1380 L560 1290 L760 1390 L900 1330 L900 1600 L0 1600Z" fill="#231f38"/>
+</svg>
+</div>
+
+<main id="radio" hidden>
+<div class="w">
+<div class="top">
+<button class="pill" id="hide" aria-label="پنهان کردن و قطع صدا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a12.7 12.7 0 0 1-2.9 3.6M6.5 7.6A12.6 12.6 0 0 0 2.5 12c1 2 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>پنهان</button>
+</div>
+
+<div class="hero">
+<img src="emblem.webp" alt="نشان رادیو جاودان" width="480" height="400">
+<h1>رادیو جاودان</h1>
+<div class="lat">RADIO JAVDAN</div>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+
+<div class="now" id="now">
+<div id="stw"><i id="dot"></i><span id="st" role="status">اکنون روی آنتن</span></div>
+<div id="np">برنامهٔ زنده</div>
+<div id="ar"></div>
+</div>
+
+<button id="pp" aria-label="پخش"></button>
+
+<div class="q" id="q" role="group" aria-label="کیفیت پخش" hidden></div>
+<div class="meta">
+<button id="sl" aria-pressed="false"><small>خاموشی خودکار</small><b id="slv">خاموش</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></button>
+<div><small>مصرف این نشست</small><b id="mb">۰٫۰ مگابایت</b><small id="qnote"></small></div>
+</div>
+
+<section>
+<h2>برنامهٔ امروز <span id="tz"></span></h2>
+<ul class="sch" id="sch"></ul>
+<div class="empty" id="schEmpty" hidden>برنامهٔ امروز هنوز منتشر نشده است.</div>
+</section>
+
+<button id="inst" class="inst" hidden>افزودن به صفحهٔ گوشی</button>
+<div id="iosh" class="hint" hidden>برای افزودن به صفحهٔ گوشی: در Safari دکمهٔ اشتراک‌گذاری را بزنید و «Add to Home Screen» را انتخاب کنید.</div>
+
+<div class="foot">
+این برنامه هر بار با یک عکس باز می‌شود؛ برای دیدن رادیو انگشت را یک ثانیه روی عکس نگه دارید.<br>
+«پنهان» صدا را قطع می‌کند و به‌جای رادیو یک عکس نشان می‌دهد. این فقط جلوی نگاه گذرا را می‌گیرد.<br>
+<button id="wipe">پاک کردن همه‌چیز از این گوشی</button>
+</div>
+</div>
+</main>
+
+<audio id="a" preload="none"></audio>
+
+<script>
+{
+/* ---------- پیکربندی: تنها جایی که با اضافه شدن خروجی‌ها عوض می‌شود ---------- */
+const CFG={
+ coverFirst:true,          // اپ همیشه با عکس باز می‌شود
+ holdMs:900,               // نگه داشتن انگشت روی عکس برای باز شدن رادیو
+ station:'radio_javdan',
+ apis:['https://a7.asurahosting.com/api'],   // برای عنوان در حال پخش و برنامه؛ پخش به آن وابسته نیست
+ pub:'',                   // کلید عمومی امضای فهرست نشانی‌ها (از operator/sign.html). خالی = فهرست بیرونی پذیرفته نمی‌شود
+ lists:['mirrors.json'],   // جاهایی که فهرست امضاشدهٔ نشانی‌های تازه از آن خوانده می‌شود
+ qualities:[
+  {id:'q128',sub:'عالی',kbps:128,type:'audio/mpeg',urls:['https://a7.asurahosting.com/listen/radio_javdan/radio.mp3']}
+ ]
+};
+/* ------------------------------------------------------------------------------ */
+const $=id=>document.getElementById(id);
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.','٫');
+const a=$('a'),pp=$('pp'),st=$('st'),np=$('np'),cover=$('cover'),radio=$('radio');
+const ICON={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>',wait:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></path></svg>'};
+const avail=()=>CFG.qualities.filter(q=>q.urls.length&&(!q.type||a.canPlayType(q.type)));
+const okUrl=u=>typeof u==='string'&&/^https:\/\/|^http:\/\/localhost[:\/]/.test(u);
+const uniq=x=>[...new Set(x)];
+let pref='auto',want=false,cur=null,curU='',mirror=0,tries=0,retryT=0,pending=false,switching=false,lastT=0,lastProg=0,bytes=0,npT=0;
+try{pref=localStorage.getItem('q')||'auto'}catch(e){}
+
+function pickAuto(){
+ const av=avail(); if(!av.length)return null;
+ const c=navigator.connection||{};
+ const slow=c.saveData||/2g|3g/.test(c.effectiveType||'');
+ if(slow)return av[0];
+ return av.filter(q=>q.kbps<=48).pop()||av[0];
+}
+function chosen(){return pref==='auto'?pickAuto():(avail().find(q=>q.id===pref)||pickAuto())}
+
+function drawQ(){
+ const c=chosen(),av=avail(),box=$('q');
+ box.hidden=av.length<2;box.textContent='';   // انتخاب کیفیت فقط وقتی دیده می‌شود که بیش از یک خروجی واقعی وجود داشته باشد
+ if(av.length>1){
+  const mk=(id,t)=>{const b=document.createElement('button');b.dataset.q=id;b.setAttribute('aria-pressed',pref===id);b.textContent=t;box.append(b)};
+  mk('auto','خودکار');av.forEach(q=>mk(q.id,(q.sub?q.sub+' · ':'')+fa(q.kbps)));
+ }
+ $('qnote').textContent=c?('حدود '+fa(Math.round(c.kbps*0.45))+' مگابایت در ساعت'):'';
+}
+function ui(state){
+ pp.className=state==='on'?'on':state==='wait'?'wait':'';
+ $('now').className='now'+(state==='on'?' live':'');
+ const lab=state==='on'?'توقف':state==='off'?'پخش':state==='net'?'منتظر اتصال':'در حال اتصال';
+ pp.innerHTML=(state==='on'?ICON.stop:state==='off'?ICON.play:ICON.wait)+'<span>'+lab+'</span>';
+ pp.setAttribute('aria-label',state==='off'?'پخش':'توقف');
+ st.textContent=state==='on'?'پخش زنده':state==='wait'?'در حال اتصال…':state==='net'?'اینترنت قطع است؛ با برگشتن اتصال خودش وصل می‌شود':'اکنون روی آنتن';
+}
+function connect(){
+ clearTimeout(retryT);
+ cur=chosen(); if(!cur){ui('off');st.textContent='هیچ خروجی فعالی تعریف نشده است';return}
+ if(!navigator.onLine){ui('net');return}
+ ui('wait');
+ const u=curU=cur.urls[mirror%cur.urls.length];
+ pending=false;switching=true;
+ a.src=u+(u.includes('?')?'&':'?')+'t='+Date.now();
+ lastT=0;lastProg=Date.now();
+ a.play().catch(()=>{if(want)schedule()}).finally(()=>{switching=false});
+}
+function schedule(){
+ if(!want||pending)return;
+ pending=true;tries++;mirror++;
+ const n=cur?cur.urls.length:1;
+ const d=tries<n?300:Math.min(15000,1000*Math.pow(2,Math.min(tries-n+1,4)));   // اول همهٔ نشانی‌ها پشت سر هم، بعد با فاصلهٔ بیشتر
+ ui(navigator.onLine?'wait':'net');
+ if(navigator.onLine&&tries>=n)st.textContent='وصل نشد؛ دوباره تلاش می‌کنم…';
+ clearTimeout(retryT);retryT=setTimeout(connect,d);
+}
+function start(){
+ want=true;tries=0;mirror=0;
+ const c=chosen();
+ if(c){let g='';try{g=localStorage.getItem('g_'+c.id)||''}catch(e){} const i=c.urls.indexOf(g);if(i>0)mirror=i}   // از نشانی‌ای شروع کن که بار قبل کار کرد
+ connect();loadNP();
+}
+function stop(){
+ want=false;pending=false;clearTimeout(retryT);
+ a.pause();a.removeAttribute('src');a.load();   // اتصال واقعاً بسته می‌شود تا داده مصرف نشود
+ ui('off');
+}
+a.addEventListener('playing',()=>{tries=0;ui('on');try{if(cur)localStorage.setItem('g_'+cur.id,curU)}catch(e){}});
+a.addEventListener('waiting',()=>{if(want)ui('wait')});
+a.addEventListener('error',()=>{if(want)schedule()});
+a.addEventListener('ended',()=>{if(want)schedule()});
+a.addEventListener('pause',()=>{
+ if(!want||switching||pending)return;
+ let ahead=0;try{const b=a.buffered;if(b.length)ahead=b.end(b.length-1)-a.currentTime}catch(e){}
+ if(a.ended||a.error||ahead<0.4){schedule();return}   // داده تمام شده یا اتصال افتاده: دوباره وصل شو
+ if(a.currentTime>0)stop();                            // توقف از بیرون (تماس تلفنی، هدفون): اتصال هم بسته شود
+});
+a.addEventListener('timeupdate',()=>{
+ const t=a.currentTime;
+ if(t>lastT){ if(cur&&lastT>0)bytes+=(t-lastT)*cur.kbps*125; lastProg=Date.now(); }
+ lastT=t;
+});
+setInterval(()=>{
+ $('mb').textContent=fa((bytes/1e6).toFixed(1))+' مگابایت';
+ if(sleepAt){const m=Math.ceil((sleepAt-Date.now())/60e3);if(m<=0){sleepAt=0;stop();drawSleep()}else $('slv').textContent=fa(m)+' دقیقهٔ دیگر'}
+ if(want&&navigator.onLine&&!pending&&Date.now()-lastProg>(lastT>0?8000:10000))schedule();
+},1000);
+addEventListener('online',()=>{if(want){tries=0;pending=false;connect()}});
+addEventListener('offline',()=>{if(want)ui('net')});
+
+pp.addEventListener('click',()=>want?stop():start());
+let sleepAt=0,sleepSel=0;
+function drawSleep(){if(!sleepAt){sleepSel=0;$('slv').textContent='خاموش'}else $('slv').textContent=fa(sleepSel)+' دقیقهٔ دیگر';$('sl').setAttribute('aria-pressed',!!sleepAt)}
+$('sl').addEventListener('click',()=>{sleepSel=sleepSel===0?30:sleepSel===30?60:0;sleepAt=sleepSel?Date.now()+sleepSel*60e3:0;drawSleep()});
+$('q').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ pref=b.dataset.q;try{localStorage.setItem('q',pref)}catch(e){}
+ drawQ(); if(want){mirror=0;tries=0;connect()}
+});
+
+/* ---------- پنهان‌سازی ---------- */
+function showCover(){radio.hidden=true;cover.hidden=false;document.title='عکس'}
+function showRadio(){cover.hidden=true;radio.hidden=false;loadLists();loadSchedule();loadNP()}
+function panic(){stop();showCover()}
+$('hide').addEventListener('click',panic);
+let holdT=0;
+const holdStart=e=>{e.preventDefault();clearTimeout(holdT);holdT=setTimeout(showRadio,CFG.holdMs)};
+const holdEnd=()=>clearTimeout(holdT);
+cover.addEventListener('pointerdown',holdStart);
+['pointerup','pointerleave','pointercancel'].forEach(ev=>cover.addEventListener(ev,holdEnd));
+cover.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)showCover()}); // با رفتن به پس‌زمینه، ظاهر به عکس برمی‌گردد؛ صدا ادامه دارد
+if('mediaSession' in navigator){
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:'Audio',artist:'',album:''});
+ navigator.mediaSession.setActionHandler('play',start);
+ navigator.mediaSession.setActionHandler('pause',stop);
+ navigator.mediaSession.setActionHandler('stop',stop);}catch(e){}
+}
+
+/* ---------- برنامهٔ روز و عنوان در حال پخش ---------- */
+const clean=s=>String(s||'').replace(/^RJ\s*\|\s*\d*\s*/,'').trim();
+const hm=d=>fa(d.toLocaleTimeString('fa-IR-u-nu-latn',{hour:'2-digit',minute:'2-digit',hour12:false}));
+let schLoaded=0;
+async function getJSON(u){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+ try{const r=await fetch(u,{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}
+}
+let apiI=0;
+async function api(p){
+ for(let k=0;k<CFG.apis.length;k++){const i=(apiI+k)%CFG.apis.length;try{const d=await getJSON(CFG.apis[i]+p);apiI=i;return d}catch(e){}}
+ throw 0;
+}
+
+/* ---------- فهرست امضاشدهٔ نشانی‌ها: اضافه کردن نشانی و کیفیت تازه بدون نصب دوباره ---------- */
+const b64=s=>Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+let listV=0,listsT=0;
+async function verify(o){
+ if(!CFG.pub||!o||typeof o.payload!=='string'||typeof o.sig!=='string')return null;
+ const k=await crypto.subtle.importKey('raw',b64(CFG.pub),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64(o.sig),new TextEncoder().encode(o.payload));
+ return ok?JSON.parse(o.payload):null;
+}
+function applyList(L){
+ for(const q of Array.isArray(L.qualities)?L.qualities:[]){
+  if(!q||typeof q.id!=='string'||!Array.isArray(q.urls))continue;
+  const urls=q.urls.filter(okUrl),o=CFG.qualities.find(x=>x.id===q.id);
+  if(o)o.urls=uniq([...urls,...o.urls]);
+  else if(urls.length&&q.kbps>0&&q.kbps<=512)CFG.qualities.push({id:q.id,sub:String(q.sub||'').slice(0,12),kbps:+q.kbps,type:q.type?String(q.type):'',urls});
+ }
+ CFG.qualities.sort((x,y)=>x.kbps-y.kbps);
+ if(Array.isArray(L.apis))CFG.apis=uniq([...L.apis.filter(okUrl),...CFG.apis]);
+ if(Array.isArray(L.lists))CFG.lists=uniq([...CFG.lists,...L.lists.filter(okUrl)]);
+ drawQ();
+}
+async function takeList(o,save){
+ try{const L=await verify(o);if(!L||!(L.v>listV))return;   // فقط امضای درست و شمارهٔ تازه‌تر پذیرفته می‌شود
+  listV=L.v;applyList(L);if(save)try{localStorage.setItem('ml',JSON.stringify(o))}catch(e){}}catch(e){}
+}
+async function loadLists(){
+ if(!CFG.pub||!(window.crypto&&crypto.subtle)||Date.now()-listsT<30*60e3)return;listsT=Date.now();
+ try{await takeList(JSON.parse(localStorage.getItem('ml')),false)}catch(e){}
+ for(let i=0;i<CFG.lists.length&&i<8;i++){try{await takeList(await getJSON(CFG.lists[i]),true)}catch(e){}}
+}
+async function loadSchedule(){
+ if(Date.now()-schLoaded<15*60e3)return;
+ let items=[];
+ try{const d=await getJSON('schedule.json');items=(d.items||[]).map(x=>({s:new Date(x.start),e:x.end?new Date(x.end):null,t:x.title}))}
+ catch(e){try{const d=await api('/station/'+CFG.station+'/schedule?rows=60');items=d.map(x=>({s:new Date(x.start),e:new Date(x.end),t:clean(x.title||x.name)}))}catch(e2){}}
+ const now=new Date(),day=now.toDateString();
+ items=items.filter(x=>x.s.toDateString()===day&&x.t).sort((p,q)=>p.s-q.s);
+ schLoaded=Date.now();
+ const ul=$('sch');ul.textContent='';
+ for(const x of items){
+  const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
+  if(x.s<=now&&(!x.e||x.e>now))li.className='now';
+  tm.textContent=hm(x.s);sp.textContent=x.t;li.append(tm,sp);ul.append(li);
+ }
+ $('schEmpty').hidden=items.length>0;
+ try{$('tz').textContent='(به وقت همین گوشی)'}catch(e){}
+}
+async function loadNP(){
+ if(radio.hidden||Date.now()-npT<110e3)return;npT=Date.now();
+ try{const d=await api('/nowplaying_static/'+CFG.station+'.json');
+  const s=d.now_playing&&d.now_playing.song||{};
+  let t=String(s.title||'').trim();if((t.match(/\(/g)||[]).length!==(t.match(/\)/g)||[]).length)t=t.replace(/\s*[()]\s*$/,'').replace(/^\s*[()]\s*/,'');s.title=t;
+  np.textContent=s.title||'برنامهٔ زنده';np.className=(s.title||'').length>22?'long':'';$('ar').textContent=s.title?(s.artist||''):'';}catch(e){}
+}
+setInterval(()=>{if(want)loadNP()},120e3);
+
+/* ---------- پاک کردن همه‌چیز ---------- */
+$('wipe').addEventListener('click',async()=>{
+ stop();
+ try{localStorage.clear();sessionStorage.clear()}catch(e){}
+ try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
+ try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}catch(e){}
+ showCover();
+});
+
+drawQ();ui('off');drawSleep();
+/* ---------- افزودن به صفحهٔ گوشی ---------- */
+let dp=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!dp)return;try{dp.prompt();await dp.userChoice}catch(e){}dp=null;$('inst').hidden=true});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const alone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ if(ios&&!alone&&location.protocol!=='file:')$('iosh').hidden=false;}
+
+/* پیوندی که به #r ختم شود بار اول مستقیم رادیو را نشان می‌دهد؛ نشانه بی‌درنگ از نشانی پاک می‌شود تا اپ نصب‌شده با عکس باز شود */
+const direct=location.hash==='#r';
+if(direct)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+if(CFG.coverFirst&&!direct)showCover();else showRadio();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
