@@ -27,7 +27,11 @@ button:focus-visible{outline:2px solid var(--green2);outline-offset:3px}
 #radio{position:absolute;top:0;right:0;bottom:0;left:0;-webkit-overflow-scrolling:touch;background:var(--bg);overflow-y:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
 .w{max-width:460px;margin:0 auto;padding:14px 24px 28px}
-.top{display:flex;justify-content:flex-end;min-height:44px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:12px}
+#calchip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:44px;padding:4px 14px 4px 12px;border-radius:14px;border:1px solid var(--line);line-height:1.25;text-align:start}
+#calchip b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+#calchip small{font-size:11.5px;color:var(--mut);font-weight:500}
+#calchip:active{background:var(--line)}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500}
 .pill svg{width:17px;height:17px}
 .pill:active{background:var(--line)}
@@ -48,6 +52,24 @@ h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
 #pp svg{width:26px;height:26px;flex:none}
 #pp.on{background:var(--on);color:var(--onink)}
 #pp.wait{opacity:.82}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:14px;font-size:13.5px;font-weight:600;padding:0 10px}
+.act svg{width:18px;height:18px;flex:none}
+.acts:has(#share[hidden]){grid-template-columns:1fr}
+.act:active{background:var(--line)}
+.act[aria-pressed=true]{border-color:var(--green2);color:var(--green2)}
+#casth{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:13px;line-height:1.9;color:var(--ink)}
+#casth b{font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:30}
+#hist{margin-top:8px;font-size:13.5px;color:var(--mut)}
+#hist summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none;font-weight:600}
+#hist summary::-webkit-details-marker{display:none}
+#hist summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg);margin-top:-4px;transition:transform .2s}
+#hist[open] summary::after{transform:rotate(135deg);margin-top:4px}
+#hist ol{list-style:none;margin:2px 0 0;padding:0}
+#hist li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);line-height:1.6}
+#hist li span{unicode-bidi:plaintext;text-align:right;color:var(--ink);overflow-wrap:anywhere}
+#hist time{font-variant-numeric:tabular-nums}
 .q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .q button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px}
 .q button[aria-pressed=true]{border-color:var(--green2);color:var(--green2);font-weight:700}
@@ -62,11 +84,24 @@ h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
 #sl:active{background:var(--line)}
 h2{font-size:15px;margin:28px 0 10px;font-weight:700}
 h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 10px}
+.shead h2{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:34px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mut);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.schbox{max-height:min(46vh,360px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-snap-type:y proximity;position:relative}
+.schbox .sch li:first-child{border-top:0}
 .sch{list-style:none;margin:0;padding:0}
-.sch li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6}
+.sch li{scroll-snap-align:start}
+.sch li.past{color:var(--mut)}
+.sch li.now{position:relative}
+.sch li.now::before{content:"";position:absolute;inset:4px -10px;border-radius:12px;background:#0e5a430d;z-index:-1}
+.sch .nb{display:inline-block;margin-inline-start:8px;padding:0 8px;border-radius:999px;background:var(--green);color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
+.sch li span small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.sch li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);line-height:1.6}
 .sch time{color:var(--mut);font-variant-numeric:tabular-nums;font-weight:500;font-size:14.5px}
 .sch li.now{color:var(--green2);font-weight:700}.sch li.now time{color:var(--green2);font-weight:700}
-.empty{color:var(--mut);font-size:14px;padding:12px 0;border-top:1px solid var(--line)}
+.empty{color:var(--mut);font-size:14px;padding:12px 0}
 .inst{display:block;width:100%;min-height:52px;margin-top:22px;border:1px solid var(--green);border-radius:16px;color:var(--green);font-weight:700;font-size:15px}
 .inst:active{background:var(--line)}
 .hint{margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;font-size:13.5px;line-height:1.8}
@@ -74,8 +109,59 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 .foot button{color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .flag{display:flex;direction:ltr;width:96px;height:4px;margin:14px auto 0;border-radius:2px;overflow:hidden}
 .flag i{flex:1}.flag i:nth-child(1){background:#1f8a5b}.flag i:nth-child(2){background:#fff;box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 var(--line)}.flag i:nth-child(3){background:var(--red)}
+.modal #radio{overflow:hidden}
+#cal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+#cal .w{padding-top:10px}
+.khead{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.kicon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.kicon svg{width:18px;height:18px}
+.kicon:active{background:var(--line)}
+#ktoday{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.kbig{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;margin-top:10px}
+#kd{grid-row:1/3;font-size:76px;line-height:1;font-weight:200;letter-spacing:-.04em;color:var(--ink)}
+#kd.hol{color:var(--red)}
+#km{font-size:22px;font-weight:800;line-height:1.3}
+#kw{font-size:15px;color:var(--mut);font-weight:500}
+.klines{margin-top:16px;border-top:1px solid var(--line)}
+.klines div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6;align-items:baseline}
+.klines small{color:var(--mut);font-size:12px}
+#ken{direction:ltr;text-align:right;font-weight:500;letter-spacing:.01em}
+#kar{font-weight:600}
+#kev{list-style:none;margin:12px 0 0;padding:0}
+#kev li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;font-size:14.5px;line-height:1.6}
+#kev li i{width:8px;height:8px;border-radius:50%}
+#kev li small{color:var(--mut);font-size:11.5px}
+#kev li.none{display:block;color:var(--mut);font-size:13.5px}
+.kmon{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.kmon div{text-align:center;line-height:1.4}
+#kmt{display:block;font-size:17px;font-weight:800}
+#kms{display:block;font-size:11.5px;color:var(--mut);direction:rtl}
+#kg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;touch-action:pan-y}
+#kg>b{font-size:11.5px;color:var(--mut);text-align:center;font-weight:600;padding:4px 0}
+#kg button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1.08;border-radius:12px;min-height:44px;line-height:1.05}
+#kg button em{font-style:normal;font-size:16px;font-weight:600}
+#kg button small{font-size:9.5px;color:var(--mut);margin-top:2px}
+#kg button u{display:flex;gap:2px;height:5px;margin-top:3px;text-decoration:none}
+#kg button u i{width:4px;height:4px;border-radius:50%}
+#kg button.h em{color:var(--red)}
+#kg button.t{box-shadow:inset 0 0 0 1.5px var(--ink)}
+#kg button.s{background:var(--ink)}
+#kg button.s em,#kg button.s small{color:#fff}
+#kg button:active{background:var(--line)}
+.kset{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.kset h3{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 8px}
+#kcat{display:flex;flex-wrap:wrap;gap:6px}
+#kcat button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+#kcat button i{width:8px;height:8px;border-radius:50%;opacity:.35}
+#kcat button[aria-pressed=true]{color:var(--ink);border-color:#cfcfca;font-weight:600}
+#kcat button[aria-pressed=true] i{opacity:1}
+#khoff{direction:ltr;display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:4px}
+#khoff button{min-width:44px;min-height:34px;border-radius:999px;font-size:13px;color:var(--mut);font-weight:600}
+#khoff button[aria-pressed=true]{background:var(--ink);color:#fff}
+.knote{font-size:12px;color:var(--mut);line-height:1.8;margin-top:8px}
 @media (max-height:700px){.hero img{width:min(48vw,188px)}.now{margin-top:18px}#np{font-size:26px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -95,6 +181,7 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 <main id="radio" hidden>
 <div class="w">
 <div class="top">
+<button id="calchip" aria-label="تقویم" aria-haspopup="dialog"><b id="cday">&nbsp;</b><small id="cwd">تقویم</small></button>
 <button class="pill" id="hide" aria-label="پنهان کردن و قطع صدا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a12.7 12.7 0 0 1-2.9 3.6M6.5 7.6A12.6 12.6 0 0 0 2.5 12c1 2 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>پنهان</button>
 </div>
 
@@ -109,9 +196,20 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 <div id="stw"><i id="dot"></i><span id="st" role="status">اکنون روی آنتن</span></div>
 <div id="np">برنامهٔ زنده</div>
 <div id="ar"></div>
+<details id="hist" hidden><summary>آنچه پخش شد</summary><ol id="histl"></ol></details>
 </div>
 
 <button id="pp" aria-label="پخش"></button>
+<div class="acts">
+<button class="act" id="cast" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span id="castl">بلندگو و تلویزیون</span></button>
+<button class="act" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>فرستادن برای دیگران</button>
+</div>
+<div id="casth" hidden>
+<b>گوشی و دستگاه باید به یک وای‌فای وصل باشند.</b><br>
+اندروید با Chrome: تلویزیون‌ها و بلندگوهای Google و Chromecast.<br>
+آیفون با Safari: Apple TV، HomePod و هر بلندگو یا تلویزیونی که AirPlay دارد.<br>
+بلندگوی Amazon Echo و هر بلندگوی بلوتوثی: از تنظیمات بلوتوث گوشی وصل کنید (به Echo بگویید: «Alexa, pair»)؛ بعد صدا خودش از بلندگو پخش می‌شود.
+</div>
 
 <div class="q" id="q" role="group" aria-label="کیفیت پخش" hidden></div>
 <div class="meta">
@@ -120,9 +218,9 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 </div>
 
 <section>
-<h2>برنامه‌های پیش رو <span id="tz"></span></h2>
-<ul class="sch" id="sch"></ul>
-<div class="empty" id="schEmpty" hidden>برای ۲۴ ساعت آینده برنامه‌ای اعلام نشده است؛ پخش زنده ادامه دارد.</div>
+<div class="shead"><h2>برنامه‌ها</h2><div class="seg" id="sday" role="group" aria-label="روز"><button data-d="0" aria-pressed="true">امروز</button><button data-d="1" aria-pressed="false">فردا</button></div></div>
+<div class="schbox" id="schbox"><ul class="sch" id="sch"></ul><div class="empty" id="schEmpty" hidden>برای این روز برنامه‌ای اعلام نشده است؛ پخش زنده ادامه دارد.</div></div>
+<div class="knote" id="tz"></div>
 </section>
 
 <button id="inst" class="inst" hidden>افزودن به صفحهٔ گوشی</button>
@@ -135,6 +233,29 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 </div>
 </div>
 </main>
+
+<div id="cal" role="dialog" aria-modal="true" aria-label="تقویم" hidden>
+<div class="w">
+<div class="khead"><button class="kicon" id="kclose" aria-label="بستن تقویم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="ktoday" hidden>امروز</button></div>
+<div class="kbig"><div id="kd"></div><div id="km"></div><div id="kw"></div></div>
+<div class="klines">
+<div><small>میلادی</small><span id="ken"></span></div>
+<div><small>قمری</small><span id="kar"></span></div>
+<div><small>زرتشتی</small><span id="kzo"></span></div>
+</div>
+<ul id="kev"></ul>
+<div class="kmon"><button class="kicon" id="kprev" aria-label="ماه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div><span id="kmt"></span><span id="kms"></span></div><button class="kicon" id="knext" aria-label="ماه بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+<div id="kg"></div>
+<div class="kset">
+<h3>رویدادهایی که نشان داده شوند</h3>
+<div id="kcat"></div>
+<h3 style="margin-top:16px">تاریخ قمری</h3>
+<div id="khoff" role="group" aria-label="جابه‌جایی تاریخ قمری"><button data-o="-1">−۱</button><button data-o="0">۰</button><button data-o="1">+۱</button></div>
+<div class="knote">تاریخ قمری از تقویم ام‌القرای خود گوشی است و گاهی یک روز با اعلام رسمی ایران فرق دارد؛ با این دکمه‌ها می‌توانید آن را جابه‌جا کنید. روزهای زرتشتی بر پایهٔ گاهشمار فصلی ایران است و گاه‌ها با طلوع و غروب همین منطقهٔ زمانی حساب می‌شوند.</div>
+</div>
+</div>
+</div>
+<div id="toast" role="status" hidden></div>
 
 <audio id="a" preload="none"></audio>
 
@@ -160,7 +281,7 @@ const ICON={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v1
 const avail=()=>CFG.qualities.filter(q=>q.urls.length&&(!q.type||a.canPlayType(q.type)));
 const okUrl=u=>typeof u==='string'&&/^https:\/\/|^http:\/\/localhost[:\/]/.test(u);
 const uniq=x=>[...new Set(x)];
-let pref='auto',want=false,cur=null,curU='',mirror=0,tries=0,retryT=0,pending=false,switching=false,lastT=0,lastProg=0,bytes=0,npT=0;
+let remoteOn=false,pref='auto',want=false,cur=null,curU='',mirror=0,tries=0,retryT=0,pending=false,switching=false,lastT=0,lastProg=0,bytes=0,npT=0;
 try{pref=localStorage.getItem('q')||'auto'}catch(e){}
 
 function pickAuto(){
@@ -187,7 +308,7 @@ function ui(state){
  const lab=state==='on'?'توقف':state==='off'?'پخش':state==='net'?'منتظر اتصال':'در حال اتصال';
  pp.innerHTML=(state==='on'?ICON.stop:state==='off'?ICON.play:ICON.wait)+'<span>'+lab+'</span>';
  pp.setAttribute('aria-label',state==='off'?'پخش':'توقف');
- st.textContent=state==='on'?'پخش زنده':state==='wait'?'در حال اتصال…':state==='net'?'اینترنت قطع است؛ با برگشتن اتصال خودش وصل می‌شود':'اکنون روی آنتن';
+ st.textContent=remoteOn&&state==='on'?'در حال پخش روی دستگاه دیگر':state==='on'?'پخش زنده':state==='wait'?'در حال اتصال…':state==='net'?'اینترنت قطع است؛ با برگشتن اتصال خودش وصل می‌شود':'اکنون روی آنتن';
 }
 function connect(){
  clearTimeout(retryT);
@@ -225,6 +346,7 @@ a.addEventListener('waiting',()=>{if(want)ui('wait')});
 a.addEventListener('error',()=>{if(want)schedule()});
 a.addEventListener('ended',()=>{if(want)schedule()});
 a.addEventListener('pause',()=>{
+ if(remoteOn){if(want)stop();return}   // روی دستگاه دیگر متوقف شد
  if(!want||switching||pending)return;
  let ahead=0;try{const b=a.buffered;if(b.length)ahead=b.end(b.length-1)-a.currentTime}catch(e){}
  if(a.ended||a.error||ahead<0.4){schedule();return}   // داده تمام شده یا اتصال افتاده: دوباره وصل شو
@@ -232,13 +354,13 @@ a.addEventListener('pause',()=>{
 });
 a.addEventListener('timeupdate',()=>{
  const t=a.currentTime;
- if(t>lastT){ if(cur&&lastT>0)bytes+=(t-lastT)*cur.kbps*125; lastProg=Date.now(); }
+ if(t>lastT){ if(cur&&lastT>0&&!remoteOn)bytes+=(t-lastT)*cur.kbps*125; lastProg=Date.now(); }
  lastT=t;
 });
 setInterval(()=>{
  $('mb').textContent=fa((bytes/1e6).toFixed(1))+' مگابایت';
  if(sleepAt){const m=Math.ceil((sleepAt-Date.now())/60e3);if(m<=0){sleepAt=0;stop();drawSleep()}else $('slv').textContent=fa(m)+' دقیقهٔ دیگر'}
- if(want&&navigator.onLine&&!pending&&Date.now()-lastProg>(lastT>0?8000:10000))schedule();
+ if(want&&!remoteOn&&navigator.onLine&&!pending&&Date.now()-lastProg>(lastT>0?8000:10000))schedule();
 },1000);
 addEventListener('online',()=>{if(want){tries=0;pending=false;connect()}});
 addEventListener('offline',()=>{if(want)ui('net')});
@@ -253,8 +375,36 @@ $('q').addEventListener('click',e=>{
  drawQ(); if(want){mirror=0;tries=0;connect()}
 });
 
+/* ---------- پخش روی بلندگو و تلویزیون (Chromecast، AirPlay) ---------- */
+const R=a.remote,castBtn=$('cast');
+function castDraw(){castBtn.setAttribute('aria-pressed',remoteOn);$('castl').textContent=remoteOn?'پخش روی دستگاه دیگر':'بلندگو و تلویزیون';if(want)ui(a.paused?'wait':'on')}
+if(R){
+ R.addEventListener('connecting',()=>{remoteOn=true;castDraw()});
+ R.addEventListener('connect',()=>{remoteOn=true;castDraw()});
+ R.addEventListener('disconnect',()=>{remoteOn=false;castDraw();lastProg=Date.now()});
+}
+castBtn.addEventListener('click',()=>{
+ const help=$('casth');
+ if(R){
+  if(!want)start();                       // دستگاه دیگر به نشانی پخش نیاز دارد
+  R.prompt().then(()=>{help.hidden=true}).catch(e=>{if(!e||e.name!=='AbortError')help.hidden=false});
+  return;
+ }
+ if(a.webkitShowPlaybackTargetPicker){if(!want)start();try{a.webkitShowPlaybackTargetPicker();return}catch(e){}}
+ help.hidden=!help.hidden;                // مرورگرهایی که پخش بی‌سیم ندارند: راهنمای بلوتوث
+});
+
+/* ---------- فرستادن پیوند برای دیگران ---------- */
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+$('share').hidden=!/^https:/.test(location.protocol);
+$('share').addEventListener('click',async()=>{
+ const url=location.origin+location.pathname+'#r';
+ if(navigator.share){try{await navigator.share({url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);toast('پیوند کپی شد؛ در واتس‌اپ بچسبانید')}catch(e){prompt('پیوند را کپی کنید:',url)}
+});
+
 /* ---------- پنهان‌سازی ---------- */
-function showCover(){radio.hidden=true;cover.hidden=false;document.title='عکس'}
+function showCover(){try{$('cal').hidden=true;document.body.classList.remove('modal')}catch(e){}radio.hidden=true;cover.hidden=false;document.title='عکس'}
 function showRadio(){cover.hidden=true;radio.hidden=false;loadLists();loadSchedule();loadNP()}
 function panic(){stop();showCover()}
 $('hide').addEventListener('click',panic);
@@ -316,31 +466,61 @@ async function loadLists(){
  try{await takeList(JSON.parse(localStorage.getItem('ml')),false)}catch(e){}
  for(let i=0;i<CFG.lists.length&&i<8;i++){try{await takeList(await getJSON(CFG.lists[i]),true)}catch(e){}}
 }
-async function loadSchedule(){
- if(Date.now()-schLoaded<15*60e3)return;
- let items=[];
- try{const d=await getJSON('schedule.json');items=(d.items||[]).map(x=>({s:new Date(x.start),e:x.end?new Date(x.end):null,t:x.title}))}
- catch(e){try{const d=await api('/station/'+CFG.station+'/schedule?rows=60');items=d.map(x=>({s:new Date(x.start),e:new Date(x.end),t:clean(x.title||x.name)}))}catch(e2){}}
- const now=new Date(),until=new Date(+now+24*3600e3);
- items=items.filter(x=>x.t&&(x.e?x.e>now:x.s>now-3600e3)&&x.s<until).sort((p,q)=>p.s-q.s).slice(0,8);   // آنچه الان پخش می‌شود و برنامه‌های ۲۴ ساعت آینده
- schLoaded=Date.now();
- const ul=$('sch');ul.textContent='';
- for(const x of items){
-  const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
-  if(x.s<=now&&(!x.e||x.e>now))li.className='now';
-  tm.textContent=(x.s.toDateString()===now.toDateString()?'':'فردا ')+hm(x.s);sp.textContent=x.t;li.append(tm,sp);ul.append(li);
- }
- $('schEmpty').hidden=items.length>0;
- try{$('tz').textContent='(به وقت همین گوشی)'}catch(e){}
+let sday=0,schJson;
+function tzOff(tz,d){   // اختلاف یک منطقهٔ زمانی با UTC بر حسب دقیقه، بدون کتابخانه
+ try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d).forEach(x=>p[x.type]=+x.value);
+  return(Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(d/6e4)*6e4)/6e4}catch(e){return-d.getTimezoneOffset()}
 }
+function fromDaily(J,day0){   // schedule.json با برنامهٔ ثابت روزانه: {"tz":"Asia/Tehran","daily":[{"s":"06:00","e":"06:30","t":"…"}]}
+ const out=[],tz=J.tz||'Asia/Tehran';
+ for(const k of[-1,0,1]){
+  const base=new Date(+day0+k*864e5+12*36e5),off=tzOff(tz,base);
+  const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(base).forEach(x=>p[x.type]=+x.value);
+  const at=hhmm=>{const[h,m]=String(hhmm).split(':').map(Number);return new Date(Date.UTC(p.year,p.month-1,p.day,h,m)-off*6e4)};
+  for(const x of J.daily||[]){if(!x||!x.s||!x.t)continue;const s=at(x.s);let e=x.e?at(x.e):null;if(e&&e<=s)e=new Date(+e+864e5);out.push({s,e,t:String(x.t),d:x.d?String(x.d):''})}
+ }
+ return out;
+}
+async function loadSchedule(force){
+ if(!force&&Date.now()-schLoaded<15*60e3)return;
+ const now=new Date(),day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()+sday),day1=new Date(+day0+864e5);
+ let items=[];
+ if(schJson===undefined){try{schJson=await getJSON('schedule.json')}catch(e){schJson=null}}
+ if(schJson&&Array.isArray(schJson.daily))items=fromDaily(schJson,day0);
+ else if(schJson&&Array.isArray(schJson.items))items=schJson.items.map(x=>({s:new Date(x.start),e:x.end?new Date(x.end):null,t:String(x.title||''),d:x.desc?String(x.desc):''}));
+ else{try{const d=await api('/station/'+CFG.station+'/schedule?rows=100&now='+encodeURIComponent(day0.toISOString()));items=d.map(x=>({s:new Date(x.start),e:new Date(x.end),t:clean(x.title||x.name),d:''}))}catch(e){}}
+ items=items.filter(x=>x.t&&!isNaN(x.s)&&x.s>=day0&&x.s<day1).sort((p,q)=>p.s-q.s);
+ const seen=new Set();items=items.filter(x=>{const k=+x.s+x.t;if(seen.has(k))return false;seen.add(k);return true});
+ schLoaded=Date.now();
+ const ul=$('sch'),box=$('schbox');ul.textContent='';let cur=null;
+ items.forEach((x,i)=>{
+  const end=x.e&&x.e>x.s?x.e:(items[i+1]?items[i+1].s:null);
+  const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
+  if(x.s<=now&&(!end||end>now)){li.className='now';cur=li}else if(end&&end<=now)li.className='past';
+  tm.textContent=hm(x.s);sp.textContent=x.t;
+  if(li.className==='now'){const b=document.createElement('i');b.className='nb';b.textContent='اکنون';sp.append(b)}
+  if(x.d||end){const sm=document.createElement('small');sm.textContent=(end?'تا '+hm(end):'')+(x.d?(end?' · ':'')+x.d:'');sp.append(sm)}
+  li.append(tm,sp);ul.append(li);
+ });
+ $('schEmpty').hidden=items.length>0;
+ $('tz').textContent='ساعت‌ها به وقت همین گوشی است.';
+ requestAnimationFrame(()=>{const t=cur||[...ul.children].find(li=>!li.classList.contains('past'));box.scrollTop=t?Math.max(0,t.offsetTop-12):0});
+}
+$('sday').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sday=+b.dataset.d;for(const x of $('sday').children)x.setAttribute('aria-pressed',x===b);loadSchedule(true)});
+setInterval(()=>{if(!radio.hidden)loadSchedule(true)},60e3);
 async function loadNP(){
  if(radio.hidden||Date.now()-npT<110e3)return;npT=Date.now();
  try{const d=await api('/nowplaying_static/'+CFG.station+'.json');
   const s=d.now_playing&&d.now_playing.song||{};
   let t=String(s.title||'').trim();if((t.match(/\(/g)||[]).length!==(t.match(/\)/g)||[]).length)t=t.replace(/\s*[()]\s*$/,'').replace(/^\s*[()]\s*/,'');s.title=t;
-  np.textContent=s.title||'برنامهٔ زنده';np.className=(s.title||'').length>22?'long':'';$('ar').textContent=s.title?(s.artist||''):'';}catch(e){}
+  np.textContent=s.title||'برنامهٔ زنده';np.className=(s.title||'').length>22?'long':'';$('ar').textContent=s.title?(s.artist||''):'';
+  const H=(d.song_history||[]).slice(0,6),ol=$('histl');ol.textContent='';
+  for(const h of H){const g=h.song||{},t=[g.title,g.artist].filter(Boolean).join(' — ');if(!t)continue;
+   const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
+   tm.textContent=h.played_at?hm(new Date(h.played_at*1000)):'';sp.textContent=t;li.append(tm,sp);ol.append(li)}
+  $('hist').hidden=!ol.children.length;}catch(e){}
 }
-setInterval(()=>{if(want)loadNP()},120e3);
+setInterval(()=>{if(want||!$('hist').hidden)loadNP()},120e3);
 
 /* ---------- پاک کردن همه‌چیز ---------- */
 $('wipe').addEventListener('click',async()=>{
@@ -368,5 +548,6 @@ if(CFG.coverFirst&&!direct)showCover();else showRadio();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="cal.js" defer></script>
 </body>
 </html>
