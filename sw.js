@@ -1,10 +1,1 @@
-// پوستهٔ اپ برای باز شدن بدون اینترنت. صدا و داده‌های زنده هرگز ذخیره نمی‌شوند.
-const V='shell-v13';
-const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','emblem.webp','vazir.woff2','cal.js','ev.json'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.origin!==location.origin||/(schedule|mirrors)\.json$/.test(u.pathname))return; // مستقیم از شبکه
-  e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})));
-});
+const V="shell-v14",SHELL=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","emblem.webp","vazir.woff2","cal.js","ev.json"];self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(e=>e.addAll(SHELL)).then(()=>self.skipWaiting()))}),self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(e=>Promise.all(e.filter(e=>e!==V).map(e=>caches.delete(e)))).then(()=>self.clients.claim()))}),self.addEventListener("fetch",e=>{const t=new URL(e.request.url);"GET"!==e.request.method||t.origin!==location.origin||/(schedule|mirrors)\.json$/.test(t.pathname)||e.respondWith(fetch(e.request).then(t=>{const n=t.clone();return caches.open(V).then(t=>t.put(e.request,n)),t}).catch(()=>caches.match(e.request,{ignoreSearch:!0})))});
