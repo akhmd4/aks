@@ -1,5 +1,5 @@
 // پوستهٔ اپ برای باز شدن بدون اینترنت. صدا و داده‌های زنده هرگز ذخیره نمی‌شوند.
-const V='javdan-world-91e9f3b71f';
+const V='javdan-world-2a1058e662';
 const SHELL=['./','manifest.webmanifest','icon-192.png','emblem.webp','vazir.woff2','cal.js','ev.json','art-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('javdan-world-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
