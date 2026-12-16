@@ -73,18 +73,6 @@ h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
 .like.pop{animation:pop .42s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{40%{transform:scale(1.22)}}
 .like:active{transform:scale(.92)}
-#favd{margin-top:2px;font-size:13.5px;color:var(--mut)}
-#favd summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none;font-weight:600}
-#favd summary::-webkit-details-marker{display:none}
-#favd summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg);margin-top:-4px;transition:transform .2s}
-#favd[open] summary::after{transform:rotate(135deg);margin-top:4px}
-#favd summary::before{content:"";width:8px;height:8px;border-radius:50%;background:#d6283a;margin-inline-end:2px}
-#favd ol{list-style:none;margin:2px 0 0;padding:0}
-#favd li{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);line-height:1.6}
-#favd li span{unicode-bidi:plaintext;text-align:right;color:var(--ink);overflow-wrap:anywhere}
-#favd li small{display:block;color:var(--mut);font-size:12px}
-#favd li button{width:36px;height:36px;border-radius:50%;color:var(--mut);font-size:18px;line-height:1}
-#favd li button:active{background:var(--line)}
 .favsh{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:6px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600}
 .favsh svg{width:16px;height:16px}
 .tip summary{cursor:pointer;list-style:none;color:var(--mut);font-size:12.5px;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
@@ -121,15 +109,6 @@ h1{font-size:23px;line-height:1.4;margin:12px 0 0;font-weight:800}
 #devhelp ol{margin:4px 0;padding-inline-start:20px}
 #devhelp a{color:var(--green2);font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:30}
-#hist,#nextd{margin-top:8px;font-size:13.5px;color:var(--mut)}
-#hist summary,#nextd summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none;font-weight:600}
-#hist summary::-webkit-details-marker,#nextd summary::-webkit-details-marker{display:none}
-#hist summary::after,#nextd summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg);margin-top:-4px;transition:transform .2s}
-#hist[open] summary::after,#nextd[open] summary::after{transform:rotate(135deg);margin-top:4px}
-#hist ol,#nextd ol{list-style:none;margin:2px 0 0;padding:0}
-#hist li,#nextd li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);line-height:1.6}
-#hist li span,#nextd li span{unicode-bidi:plaintext;text-align:right;color:var(--ink);overflow-wrap:anywhere}
-#hist time,#nextd time{font-variant-numeric:tabular-nums}
 .q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .q button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px}
 .q button[aria-pressed=true]{border-color:var(--green2);color:var(--green2);font-weight:700}
@@ -194,7 +173,56 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 #kg button.s{background:var(--ink)}
 #kg button.s em,#kg button.s small{color:var(--bg)}
 #kg button:active{background:var(--line)}
-@media (max-height:700px){.hero img{width:min(48vw,188px)}.now{margin-top:18px}#np{font-size:26px}}
+/* ===== لایهٔ پرداخت: یک مقیاس برای فاصله، گوشه و نوشته ===== */
+:root{--r-s:12px;--r-m:16px;--r-l:22px;--gap:32px;--gold:#b08a3e}
+:root[data-theme=dark]{--gold:#cfab62}
+.w{padding:12px 22px 32px}
+.hero{margin-top:2px}
+.hero img{width:min(54vw,212px)}
+h1{font-size:22px;margin-top:10px}
+.flag{width:84px;height:3px;margin-top:12px}
+.blk{margin-top:var(--gap)}
+.blk.onair{margin-top:28px}
+#stw{font-size:12.5px;letter-spacing:.01em}
+#np{font-size:28px;line-height:1.35;margin-top:2px}
+#np.long{font-size:20px}
+#ar{font-size:15px}
+.like{width:44px;height:44px;margin-top:4px}
+#pp{min-height:60px;margin-top:18px;border-radius:var(--r-l);font-size:17px;box-shadow:0 8px 22px -12px #0e5a43aa}
+#pp.on{box-shadow:none}
+.tabs{display:flex;gap:6px;margin-top:12px;justify-content:center}
+.tabs [role=tab]{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);border:1px solid transparent;transition:background .25s,color .25s,border-color .25s}
+.tabs [role=tab][aria-selected=true]{color:var(--ink);border-color:var(--line);background:var(--soft)}
+.tabs .hd{width:7px;height:7px;border-radius:50%;background:#d6283a}
+#favn{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:500}
+#favn:not(:empty)::before{content:"· "}
+#panel{margin-top:8px;padding:4px 16px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);animation:up .2s ease-out}
+#panel ol{list-style:none;margin:0;padding:0}
+#panel li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:10px 0;font-size:13.5px;line-height:1.6;color:var(--mut)}
+#panel li+li{border-top:1px solid var(--line)}
+#panel li span{unicode-bidi:plaintext;text-align:right;color:var(--ink);overflow-wrap:anywhere}
+#panel li time{font-variant-numeric:tabular-nums}
+#favl li{grid-template-columns:minmax(0,1fr) 44px}
+#favl li small{display:block;color:var(--mut);font-size:12px}
+#favl li button{width:44px;height:44px;border-radius:50%;color:var(--mut);font-size:18px}
+#favl li button:active{background:var(--line)}
+.favsh{min-height:44px;margin:6px 0 10px}
+.sh{margin:0 2px 12px;align-items:center}
+.sh h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.sh h2::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--gold)}
+#devs,.meta{border-radius:var(--r-l)}
+.meta{margin-top:10px}
+.dev{min-height:60px}
+.dt{border-radius:var(--r-s)}
+.act.wide{min-height:52px;border-radius:var(--r-m);font-size:14px}
+.inst{border-radius:var(--r-m)}
+.hint{border-radius:var(--r-m)}
+.foot{margin-top:36px}
+.tip summary{min-height:44px;padding:0 8px;margin:0 -8px}
+#calchip,.pill{border-radius:var(--r-m)}
+summary:focus-visible,.tabs [role=tab]:focus-visible{outline:2px solid var(--green2);outline-offset:3px;border-radius:10px}
+#kev{margin-top:16px}
+@media (max-height:700px){.hero img{width:min(44vw,170px)}.now{margin-top:18px}#np{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -232,12 +260,18 @@ h2 span{color:var(--mut);font-weight:400;font-size:12.5px}
 <div id="stw"><i id="dot"></i><span id="st" role="status">اکنون روی آنتن</span></div>
 <div class="trow"><div class="tcol"><div id="np">برنامهٔ زنده</div>
 <div id="ar"></div></div><button id="like" class="like" aria-pressed="false" aria-label="پسندیدن این آهنگ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.3-9.4C1.6 7.6 3.7 4.4 7.1 4.4c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.2 4.4 6.5-1.7 4.8-9.3 9.4-9.3 9.4z"/></svg></button></div>
-<details id="hist" hidden><summary>آنچه پخش شد</summary><ol id="histl"></ol></details>
-<details id="favd" hidden><summary>پسندیده‌ها <span id="favn"></span></summary><ol id="favl"></ol><button class="favsh" id="favsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>فرستادن فهرست</span></button></details>
 </div>
 
 <button id="pp" aria-label="پخش"></button>
-<details id="nextd" hidden><summary>آنچه پخش خواهد شد</summary><ol id="nextl"></ol></details>
+<div class="tabs" role="tablist" aria-label="فهرست‌ها">
+<button role="tab" id="t-next" data-p="next" aria-selected="false" aria-controls="panel" hidden>پیش‌رو</button>
+<button role="tab" id="t-hist" data-p="hist" aria-selected="false" aria-controls="panel" hidden>پخش‌شده</button>
+<button role="tab" id="t-fav" data-p="fav" aria-selected="false" aria-controls="panel" hidden><i class="hd" aria-hidden="true"></i>پسندیده‌ها<span id="favn"></span></button>
+</div>
+<div id="panel" role="tabpanel" hidden>
+<ol id="nextl" data-p="next"></ol><ol id="histl" data-p="hist"></ol>
+<div id="favbox" data-p="fav"><ol id="favl"></ol><button class="favsh" id="favsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>فرستادن فهرست</span></button></div>
+</div>
 </section>
 
 <section class="blk" aria-labelledby="sth">
@@ -569,15 +603,25 @@ async function loadNP(){
   for(const h of H){const g=h.song||{},t=[g.title,g.artist].filter(Boolean).join(' — ');if(!t)continue;
    const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
    tm.textContent=h.played_at?hm(new Date(h.played_at*1000)):'';sp.textContent=t;li.append(tm,sp);ol.append(li)}
-  $('hist').hidden=!ol.children.length;
+  tabShow('hist',ol.children.length>0);
   const N=d.playing_next||{},ng=N.song||{},nt=[ng.title,ng.artist].filter(Boolean).join(' — '),nl=$('nextl');nl.textContent='';
   if(nt){const li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
    tm.textContent=N.played_at?hm(new Date(N.played_at*1000)):'';sp.textContent=nt;
    const pl=clean(N.playlist||'');if(pl&&!/^default$/i.test(pl)){const sm=document.createElement('small');sm.style.cssText='display:block;color:var(--mut);font-size:12px';sm.textContent=pl;sp.append(sm)}
    li.append(tm,sp);nl.append(li)}
-  $('nextd').hidden=!nl.children.length;}catch(e){}
+  tabShow('next',nl.children.length>0);}catch(e){}
 }
 setInterval(()=>{if(!radio.hidden)loadNP()},120e3);
+
+/* ---------- سه فهرست زیر دکمهٔ پخش: یک ردیف، یک صفحه ---------- */
+let tab='';
+function tabDraw(){
+ for(const b of document.querySelectorAll('.tabs [role=tab]'))b.setAttribute('aria-selected',b.dataset.p===tab);
+ for(const el of $('panel').children)el.hidden=el.dataset.p!==tab;
+ $('panel').hidden=!tab;
+}
+function tabShow(p,on){const b=$('t-'+p);b.hidden=!on;if(!on&&tab===p){tab='';tabDraw()}}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;tab=tab===b.dataset.p?'':b.dataset.p;tabDraw()});
 
 /* ---------- پسندیده‌ها: فقط روی همین گوشی ---------- */
 let song=null,favs=[];try{favs=JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){}
@@ -587,7 +631,7 @@ function favDraw(){
  const L=$('favl');L.textContent='';
  favs.forEach((f,i)=>{const li=document.createElement('li'),sp=document.createElement('span'),sm=document.createElement('small'),x=document.createElement('button');
   sp.textContent=f.t;if(f.a){sm.textContent=f.a;sp.append(sm)}x.textContent='×';x.setAttribute('aria-label','برداشتن از پسندیده‌ها');x.dataset.i=i;li.append(sp,x);L.append(li)});
- $('favd').hidden=!favs.length;$('favn').textContent=favs.length?fa(favs.length):'';
+ tabShow('fav',favs.length>0);$('favn').textContent=favs.length?fa(favs.length):'';
  const on=!!song&&favs.some(f=>songKey(f)===songKey(song));$('like').setAttribute('aria-pressed',on);$('like').setAttribute('aria-label',on?'برداشتن از پسندیده‌ها':'پسندیدن این آهنگ');
 }
 $('like').addEventListener('click',()=>{
