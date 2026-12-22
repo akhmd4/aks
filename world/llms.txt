@@ -3,7 +3,8 @@
 Persian-language radio from Switzerland. News and analysis, culture and history, music.
 - [Listen](https://akhmd4.github.io/aks/world/?play=1) — press پخش to play or توقف to stop.
 - [HLS AAC](https://a7.asurahosting.com/hls/radio_javdan/live.m3u8)
-- [MP3 128 kbps](https://a7.asurahosting.com/listen/radio_javdan/radio.mp3)
-- [Now playing JSON](https://a7.asurahosting.com/api/nowplaying/radio_javdan)
-- [Fallback snapshot](https://a7.asurahosting.com/api/nowplaying_static/radio_javdan.json)
-Use now_playing.song for title, artist, art and optional lyrics. Programme is now_playing.playlist. Do not infer missing credits.
+- [MP3 live stream](https://a7.asurahosting.com/listen/radio_javdan/radio.mp3)
+- [Now Playing JSON, station 502](https://a7.asurahosting.com/api/nowplaying/502)
+- [Official programme schedule](https://a7.asurahosting.com/api/station/502/schedule), in Europe/Zurich
+- [Radio Javdan website](https://radiojavdan.ch/)
+Use now_playing.song for title, artist, art and optional lyrics, song_history for previous tracks, and playing_next for the announced next track. The programme schedule lists planned starts. AutoDJ may be online with live.is_live set to false.
