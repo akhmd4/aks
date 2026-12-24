@@ -1,9 +1,18 @@
 // Read only the AAC packets already delivered to the native HLS player.
 (() => {
+    const ptsCycle = 2 ** 33;
+    const ptsRate = 90000;
+
+    function readPTS(bytes, start) {
+        return (bytes[start] & 14) * 2 ** 29 +
+            bytes[start + 1] * 2 ** 22 + (bytes[start + 2] & 254) * 2 ** 14 +
+            bytes[start + 3] * 2 ** 7 + (bytes[start + 4] >> 1);
+    }
+
     function extractAAC(bytes) {
         if (!bytes.length || bytes.length % 188) throw Error("Incomplete TS");
         const audio = new Uint8Array(bytes.length);
-        let pid = -1, length = 0;
+        let pid = -1, length = 0, pts;
         for (let pos = 0; pos < bytes.length; pos += 188) {
             if (bytes[pos] !== 0x47) throw Error("TS sync");
             const flags = bytes[pos + 3];
@@ -17,6 +26,9 @@
                 if (bytes[start] || bytes[start + 1] || bytes[start + 2] !== 1 ||
                     (bytes[start + 3] & 224) !== 192) continue;
                 if (pid === -1) pid = id;
+                if (id !== pid) continue;
+                if (pts === undefined && (bytes[start + 7] & 128))
+                    pts = readPTS(bytes, start + 9);
                 start += 9 + bytes[start + 8];
             }
             if (id !== pid || start >= pos + 188) continue;
@@ -24,7 +36,8 @@
             length += pos + 188 - start;
         }
         if (length < 7 || audio[0] !== 255 || (audio[1] & 246) !== 240) throw Error("Missing ADTS");
-        return audio.buffer.slice(0, length);
+        if (!Number.isFinite(pts)) throw Error("Missing audio timestamp");
+        return {pts, audio: audio.buffer.slice(0, length)};
     }
 
     // Store only per-channel RMS and peak for each 20 ms of playback.
@@ -53,21 +66,26 @@
     window["jav_hls-meter"] = function (player, session, onLevel, onGap) {
         let decoder, idleTimer;
         let closed = false, last = 0, frame, current = false;
-        const ranges = player.buffered;
-        const edge = ranges.length ? ranges.end(ranges.length - 1) : 0;
+        function bufferEnd() {
+            const ranges = player.buffered;
+            return ranges.length ? ranges.end(ranges.length - 1) : 0;
+        }
+
         let queue = handoff?.queue || [], pending = [];
-        let lastEnd = Number.isFinite(edge) ? edge : 0;
-        let lastSequence = handoff?.lastSequence ?? -1;
+        let anchor = handoff?.anchor, latest = handoff?.latest;
+        let initialEdge = bufferEnd();
         let lastTime = -1, advancedAt = 0;
         handoff = null;
         let failedAt = 0;
+        const meterGapGrace = 750;
 
         function receive(event) {
             const packet = event.data;
             if (closed || event.source !== navigator.serviceWorker.controller ||
                 packet?.type !== "javdan-ts" || packet.session !== session ||
                 !(packet.bytes instanceof ArrayBuffer) || packet.bytes.byteLength > 512000 ||
-                !Number.isSafeInteger(packet.sequence) || packet.sequence <= lastSequence ||
+                !Number.isSafeInteger(packet.sequence) || packet.sequence < (latest?.sequence ?? 0) - 12 ||
+                queue.some(item => item.sequence === packet.sequence) ||
                 pending.some(item => item.sequence === packet.sequence) || pending.length >= 8) return;
             const item = {sequence: packet.sequence, received: performance.now()};
             pending.push(item);
@@ -77,36 +95,54 @@
             }
             try {
                 decoder ??= new OfflineAudioContext(2, 1, 48000);
-                decoder.decodeAudioData(extractAAC(new Uint8Array(packet.bytes)))
-                    .then(buffer => { if (!closed) Object.assign(item, envelope(buffer)); })
+                const {audio, pts} = extractAAC(new Uint8Array(packet.bytes));
+                decoder.decodeAudioData(audio)
+                    .then(buffer => { if (!closed) Object.assign(item, envelope(buffer), {pts}); })
                     .catch(() => { item.invalid = true; });
             } catch { item.invalid = true; }
         }
 
+        function timelineStart(item) {
+            let ticks = item.pts - anchor.pts;
+            if (ticks < -ptsCycle / 2) ticks += ptsCycle;
+            if (ticks > ptsCycle / 2) ticks -= ptsCycle;
+            return anchor.start + ticks / ptsRate;
+        }
+
         function align(now) {
+            pending = pending.filter(item => !item.invalid && now - item.received < 6000);
             if (!pending.length) return;
-            pending = pending.filter(x => !x.invalid && now - x.received < 6000);
-            if (!pending.length || pending.some(x => !x.rows || now - x.received < 180)) return;
-            const ranges = player.buffered;
-            if (!ranges.length) return;
-            let end = ranges.end(ranges.length - 1);
-            if (!Number.isFinite(end) || end <= lastEnd + .05) return;
-            pending.sort((a, b) => b.sequence - a.sequence);
-            const newest = pending[0].sequence;
-            // Anchor to the player's buffer, never to the wall clock or the live edge.
-            for (let i = 0; i < pending.length; i++) {
-                const item = pending[i];
-                if (item.sequence !== newest - i) break;
-                item.end = end;
-                item.start = end - item.duration;
-                if (item.start < lastEnd - .15 && lastEnd) break;
-                queue.push(item);
-                end = item.start;
+
+            if (!anchor) {
+                // Establish the relation between HLS timestamps and the element's clock once.
+                // Further segments carry their own timestamps, even when Safari delays progress.
+                if (pending.some(item => !item.rows || now - item.received < 180)) return;
+                const end = bufferEnd();
+                if (!Number.isFinite(end) || end <= initialEdge + .05) return;
+                const newest = pending.reduce((a, b) => a.sequence > b.sequence ? a : b);
+                const span = end - initialEdge;
+                const duration = pending.reduce((sum, item) => sum + item.duration, 0);
+                if (span + .14 < duration) return;
+                anchor = {pts: newest.pts, start: end - newest.duration};
             }
-            if (queue.includes(pending[0])) {
-                lastEnd = pending[0].end;
-                lastSequence = newest;
-                pending = [];
+
+            pending.sort((a, b) => a.sequence - b.sequence);
+            while (pending[0]?.rows) {
+                const item = pending[0];
+                const start = timelineStart(item);
+                if (latest && item.sequence === latest.sequence + 1 && Math.abs(start - latest.end) > .75) {
+                    // A new timestamp epoch requires a fresh buffer anchor. Never reuse old levels.
+                    anchor = latest = undefined;
+                    queue = [];
+                    initialEdge = Math.max(0, bufferEnd() - item.duration);
+                    return;
+                }
+                item.start = start;
+                item.end = start + item.duration;
+                pending.shift();
+                queue.push(item);
+                if (!latest || item.sequence > latest.sequence)
+                    latest = {sequence: item.sequence, end: item.end};
             }
         }
 
@@ -131,13 +167,15 @@
                 queue = queue.filter(item => time < item.end && item.start <= time + 60);
             const item = queue.find(x => time >= x.start && time < x.end);
             const row = item?.rows[Math.floor((time - item.start) * 50)];
-            if (row && now - advancedAt < 300 && !player.paused && !player.seeking && player.readyState >= 3) {
+            if (row && now - advancedAt < 1000 && !player.paused && !player.seeking && player.readyState >= 2) {
                 current = true;
                 failedAt = 0;
                 onLevel(row, elapsed, now);
             } else {
                 if (!failedAt) failedAt = now;
-                if (current || now - failedAt > 20000) {
+                // A brief gap between decoded segments can be shorter than a clock update.
+                // Hold the last measured value while the next segment settles.
+                if ((current && now - failedAt >= meterGapGrace) || now - failedAt > 20000) {
                     current = false;
                     onGap(now - failedAt > 20000);
                     failedAt = now;
@@ -153,7 +191,7 @@
             cancelAnimationFrame(frame);
             navigator.serviceWorker.removeEventListener("message", receive);
             if (!document.hidden && !player.paused && queue.length) {
-                handoff = {queue, lastSequence};
+                handoff = {queue, anchor, latest};
                 setTimeout(() => { handoff = null; }, 0);
             }
             pending = [];
