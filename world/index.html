@@ -38,23 +38,23 @@
 
 /* The approved Canva photograph is the lighted panel, behind the live instruments. */
 #radio {
-    --studio-plate: url("studio-day.webp");
-    --studio-base: #d2cbbd;
-    --studio-panel: #eeeadf;
-    --studio-edge: #c1ad8c;
-    --studio-metal: #d4c09b;
+    --studio-plate: url("studio-day.webp?v=titanium-1");
+    --studio-base: #d1ccc1;
+    --studio-panel: #efede6;
+    --studio-edge: #baa77f;
+    --studio-metal: #d7bd7c;
     --studio-key-top: #26715b;
     --studio-key-base: #124433;
     --studio-key-ink: #fff9e9;
 }
 :root[data-theme="dark"] #radio {
-    --studio-plate: url("studio-night.webp");
-    --studio-base: #131211;
-    --studio-panel: #191916;
-    --studio-edge: #65553c;
-    --studio-metal: #87704c;
-    --studio-key-top: #275f4b;
-    --studio-key-base: #0d2c22;
+    --studio-plate: url("studio-night.webp?v=titanium-1");
+    --studio-base: #121414;
+    --studio-panel: #171a1a;
+    --studio-edge: #6e5c35;
+    --studio-metal: #9e8048;
+    --studio-key-top: #216c53;
+    --studio-key-base: #082b20;
 }
 
 :root[data-theme] #radio #console {
@@ -173,7 +173,7 @@
     inset: 8%;
     border-radius: 50%;
     color: #fff0cd;
-    background: radial-gradient(circle at 43% 35%, #2a2721, #100e0c 80%);
+    background: radial-gradient(circle at 46% 36%, #10241b, #030504 78%);
 }
 #radio #dial.studio-clock .digital strong { color: #ffe1a8; }
 
@@ -860,9 +860,9 @@ function studioHand(id, length, width, color, tail = .09) {
 function studioClockHands(prefix = "") {
     const {needle, tehran} = studioLayout.center;
     return studioFrame(needle,
-        studioHand(prefix + "lh", .38, .023, "#edce9a") +
+        studioHand(prefix + "lh", .38, .023, "#f4d28b") +
         studioHand(prefix + "lm", .546, .014, "#fff0ca") +
-        studioHand(prefix + "ls", .668, .0065, "#b53526") +
+        studioHand(prefix + "ls", .668, .0065, "#dc5033") +
         '<circle r=".037" fill="#743e26" stroke="#d7b685" stroke-width=".013"/><circle r=".012" fill="#e8c189"/>'
     ) + studioFrame(tehran,
         studioHand(prefix + "th", .077, .0065, "#ebcf9d", .011) +
