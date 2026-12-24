@@ -38,7 +38,7 @@
 
 /* The approved Canva photograph is the lighted panel, behind the live instruments. */
 #radio {
-    --studio-plate: url("studio-day.webp?v=piano-1");
+    --studio-plate: url("studio-day.webp?v=dark-lacquer-1");
     --studio-base: #d1ccc1;
     --studio-panel: #efede6;
     --studio-edge: #baa77f;
@@ -48,7 +48,7 @@
     --studio-key-ink: #fff9e9;
 }
 :root[data-theme="dark"] #radio {
-    --studio-plate: url("studio-night.webp?v=piano-1");
+    --studio-plate: url("studio-night.webp?v=dark-lacquer-1");
     --studio-base: #121414;
     --studio-panel: #171a1a;
     --studio-edge: #6e5c35;
@@ -196,7 +196,7 @@
 :root[data-theme] #radio #zoomstage #dial.studio-clock {
     border-radius: 50%;
     overflow: hidden;
-    background: var(--studio-base) var(--studio-plate) 49.980% 47.201% / 553.427% 153.968% no-repeat;
+    background: var(--studio-base) var(--studio-plate) 49.979% 46.124% / 481.242% 133.885% no-repeat;
     box-shadow: 0 10px 28px #0005;
 }
 :root[data-theme] #radio #zoomstage #dial.studio-clock > svg { background: transparent; }
@@ -839,90 +839,90 @@ const studioWidth = 1400, studioHeight = 389;
 const studioLayout = {
     "left": {
         "box": [
-            68.152,
-            50.312,
-            435.509,
-            322.524
+            35.076,
+            32.594,
+            501.661,
+            342.627
         ],
         "needle": [
-            143.732,
-            0.072,
+            165.292,
+            0.082,
             0.0,
-            143.479,
+            165.001,
             285.842,
-            274.426
+            287.038
         ],
         "shadow": [
-            143.732,
-            0.072,
+            165.292,
+            0.082,
             0.0,
-            143.479,
-            287.652,
-            276.255
+            165.001,
+            287.91,
+            289.233
         ],
         "peak": [
-            359.241,
-            333.749
+            370.237,
+            355.362
         ],
         "label": [
             285.938,
-            333.712
+            355.32
         ]
     },
     "right": {
         "box": [
-            896.049,
-            50.726,
-            435.508,
-            322.524
+            862.973,
+            33.007,
+            501.661,
+            342.627
         ],
         "needle": [
-            143.732,
-            0.072,
+            165.292,
+            0.082,
             0.0,
-            143.479,
+            165.001,
             1113.739,
-            274.84
+            287.451
         ],
         "shadow": [
-            143.732,
-            0.072,
+            165.292,
+            0.082,
             0.0,
-            143.479,
-            1115.549,
-            276.668
+            165.001,
+            1115.808,
+            289.646
         ],
         "peak": [
-            1187.138,
-            334.162
+            1198.134,
+            355.775
         ],
         "label": [
             1113.835,
-            334.125
+            355.733
         ]
     },
     "center": {
         "box": [
-            573.288,
-            64.359,
-            252.969,
-            252.65
+            554.315,
+            45.41,
+            290.914,
+            290.547
         ],
         "needle": [
-            143.732,
-            0.072,
+            165.292,
+            0.082,
             0.0,
-            143.479,
+            165.001,
             699.669,
             191.424
         ],
         "tehran": [
-            143.732,
-            0.072,
+            165.292,
+            0.082,
             0.0,
-            143.479,
+            165.001,
             699.701,
-            239.696
+            246.97
         ]
     }
 };
@@ -1053,7 +1053,7 @@ function studioMeterFace({needle, shadow, peak, label}, id) {
         </g>`
     ) + `
       <circle class="peak" fill="#ff5b48" cx="${peak[0]}" cy="${peak[1]}" r="4.8" opacity="0"/>
-      <text class="vu-status" x="${label[0]}" y="${label[1]+27}" text-anchor="middle" direction="rtl"></text>`;
+      <text class="vu-status" x="${label[0]}" y="${label[1]+19}" text-anchor="middle" direction="rtl"></text>`;
 }
 
 function drawInstrument(button) {
