@@ -36,7 +36,7 @@
 #soon .trackLine>:first-child{flex:none;min-width:4.6em}
 }
 
-/* A machined metal case around an unlit black dial; only the engravings emit light. */
+/* Shared case and dial styling for the clock and the stereo meters. */
 #radio {
     --engraving-warm: #ffe4a0;
     --engraving-red: #ff6858;
@@ -84,22 +84,16 @@
     box-shadow: none;
     color: var(--engraving-warm);
 }
-#radio .vu-warm,
 #radio .goldHours,
 #radio .iranSub text,
 #radio #dial .dial-name {
     color: var(--engraving-warm);
     filter: drop-shadow(0 1px 1.4px var(--warm-edge)) drop-shadow(0 0 3.9px var(--warm-halo));
 }
-#radio .vu-hot {
-    color: var(--engraving-red);
-    filter: drop-shadow(0 1px 1.7px var(--red-edge)) drop-shadow(0 0 3.9px var(--red-halo));
-}
 #radio #dial .dial-name,
 #radio .iranSub text { fill: var(--engraving-warm); }
 :root[data-theme] #radio #dial #arrow,
-:root[data-theme] #radio #ls,
-:root[data-theme] #radio .instrument svg .pin {
+:root[data-theme] #radio #ls {
     fill: var(--needle-red);
     filter: drop-shadow(0 .8px 1.7px var(--red-edge)) drop-shadow(0 0 4.35px var(--red-halo));
 }
@@ -115,7 +109,7 @@
     #radio #gauges.solo #center { width: min(48%, 176px); }
 }
 @media (prefers-contrast: more) {
-    #radio :is(.vu-warm, .vu-hot, .goldHours, .iranSub text, #ls, #arrow, .pin) {
+    #radio :is(.goldHours, .iranSub text, #ls, #arrow, .pin) {
         filter: none !important;
     }
 }
@@ -127,6 +121,43 @@
     direction: rtl;
     unicode-bidi: isolate;
     fill: #c4b193;
+}
+#radio {
+    --vu-core: #fff6cd;
+    --vu-paper: #efd795;
+    --vu-edge: #ac6731;
+    --vu-ink: #2b180e;
+    --vu-red: #892617;
+    --vu-needle: #9f2115;
+}
+:root[data-theme="dark"] #radio {
+    --vu-core: #ffe480;
+    --vu-paper: #ffb841;
+    --vu-edge: #be591c;
+    --vu-red: #7c1d11;
+}
+#radio .vu-lamp-core { stop-color: var(--vu-core); }
+#radio .vu-lamp-paper { stop-color: var(--vu-paper); }
+#radio .vu-lamp-edge { stop-color: var(--vu-edge); }
+#radio .vu-print { color: var(--vu-ink); }
+#radio .vu-red-scale { color: var(--vu-red); }
+#radio .vu-channel { color: #f6dda9; }
+#radio :is(.vu-print, .vu-red-scale, .vu-channel) text {
+    font-family: Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+#radio .vu-print text { font-weight: 700; }
+#radio .vu-channel text { font-weight: 650; }
+:root[data-theme] #radio .instrument svg .pin {
+    color: var(--vu-needle);
+    filter: drop-shadow(1.9px 2.1px 1.35px #341606a0);
+}
+@media (prefers-contrast: more) {
+    #radio {
+        --vu-ink: #130902;
+        --vu-red: #690a03;
+        --vu-needle: #7f130c;
+    }
 }
 </style> <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -683,7 +714,7 @@ function measure() {
 }
 
 function sweepHand(t,e){let a=0;function n(){const r=Date.now()%6e4*.006;t.setAttribute("transform","rotate("+r+" "+e+" "+e+")"),a=requestAnimationFrame(n)}return{start(){a||Tt.matches||document.hidden||n()},stop(){cancelAnimationFrame(a),a=0}}}function indices(){return'<g class="goldHours">'+[0,90,270].map(t=>`<g transform="rotate(${t} 150 150)"><path d="M146 20H154L153 57H147Z" fill="var(--index)" stroke="var(--indexEdge)" stroke-width=".85"/><path d="M147 21H150V55H148Z" fill="var(--indexLight)"/></g>`).join("")+"</g>"}
-function bezel(id, round = true) {
+function bezel(id) {
     const finishes = `<defs>
       <linearGradient id="gold${id}" x1="18%" y1="0%" x2="83%" y2="100%">
         <stop stop-color="#5c492f"/><stop offset=".15" stop-color="#fff4cb"/>
@@ -702,7 +733,7 @@ function bezel(id, round = true) {
         <path d="M0 2.1H2" stroke="#1e160e" stroke-opacity=".25" stroke-width=".45"/>
       </pattern>
     </defs>`;
-    if (round) return finishes + `
+    return finishes + `
       <circle cx="150" cy="150" r="149" fill="#241c14" stroke="#312619"/>
       <circle class="instrument-case" cx="150" cy="150" r="146.5" fill="url(#case${id})"/>
       <circle cx="150" cy="150" r="145" fill="url(#brush${id})" opacity=".6"/>
@@ -710,50 +741,99 @@ function bezel(id, round = true) {
       <circle cx="150" cy="150" r="139" fill="#31261a" stroke="url(#gold${id})" stroke-width="2.4"/>
       <circle class="instrument-face" cx="150" cy="150" r="135.5" fill="#000" stroke="#6c5030" stroke-opacity=".6"/>
     `;
-    return finishes + `
-    <rect x="1" y="1" width="298" height="298" rx="25" fill="#241c14" stroke="#312619"/>
-    <rect class="instrument-case" x="2.7" y="2.7" width="294.6" height="294.6" rx="23.5" fill="url(#case${id})"/>
-    <rect x="4" y="4" width="292" height="292" rx="22.5" fill="url(#brush${id})" opacity=".6"/>
-    <rect x="4.8" y="4.8" width="290.4" height="290.4" rx="22" fill="none" stroke="#e8cf9d" stroke-opacity=".53" stroke-width=".8"/>
-    <rect x="10.5" y="10.5" width="279" height="279" rx="17.5" fill="#31261a" stroke="#5a4730" stroke-width="1.2"/>
-    <rect class="instrument-face" x="13.5" y="13.5" width="273" height="273" rx="14.5" fill="#000"/>
-    <rect x="15" y="15" width="270" height="270" rx="13.5" fill="none" stroke="#6c5030" stroke-opacity=".37" stroke-width="1"/>
-    `;
+
 }
 
 function hub(t,e){return`<g transform="translate(150 ${e})"><circle cy="2" r="10" fill="#140d05" opacity=".45"/><circle r="9" fill="url(#gold${t})" stroke="#4c3a1e" stroke-width="1"/><circle r="5.7" fill="#112922"/><circle r="3" fill="url(#gold${t})"/></g>`}function iranSub(t){return`<g class="iranSub"><circle cx="150" cy="218" r="51" fill="#000" opacity=".25"/><circle cx="150" cy="218" r="49" fill="#000" stroke="var(--subGold)" stroke-width="3.5"/>\n <circle cx="150" cy="218" r="45" stroke="#e7cea1" stroke-width=".7" stroke-opacity=".48" fill="none"/>\n <text x="150" y="244" text-anchor="middle" fill="#ffebc4">TEHRAN</text>\n <g stroke-linejoin="round" stroke="#0b1712" stroke-width="1.2"><g id="${t}th"><path d="M146.1 222L146.8 196L150 190L153.2 196L153.9 222Z" fill="#ffd27c"/></g><g id="${t}tm"><path d="M147.4 223L148 182L150 177L152 182L152.6 223Z" fill="#fff"/></g></g>\n <circle cx="150" cy="218" r="4.4" fill="#f7cb80" stroke="#0c1b18" stroke-width="1.4"/></g>`}function iranHands(e,a){const[n,r]=_t.format(e).split(":").map(Number),o=r+e.getSeconds()/60;for(const[e,r]of[["th",30*n+o/2],["tm",6*o]])t(a+e).setAttribute("transform","rotate("+r+" 150 218)")}const Jt={bezel:bezel,hub:hub,indices:indices,iranSub:iranSub,iranHands:iranHands,sweepHand:sweepHand,$:t,fa:e,hm:z,read:read,save:save,car:Dt,reduced:Tt,measure:measure,weather:weatherTick,weatherView:weatherView,sun:()=>window.__cal?.sun(new Date,Et),data:()=>Mt,clean:P,shortName:shortName};function radial(t,e,a=150){const n=Math.PI*t/180;return[150+Math.sin(n)*e,a-Math.cos(n)*e]}function stroke(t,e,a,n,r=150,o="currentColor"){return'<path d="M'+radial(t,e,r)+"L"+radial(t,a,r)+'" stroke="'+o+'" stroke-width="'+n+'"/>'}function lettering(t,e,a,n=24,r="currentColor"){return'<text x="'+t+'" y="'+e+'" text-anchor="middle" fill="'+r+'" font-size="'+n+'" font-weight="700">'+a+"</text>"}const Ut=t=>114*Math.min(1,Math.max(0,t/10**.15))-57;
-function drawInstrument(button, channel) {
-    let face = '<svg aria-hidden="true" viewBox="0 0 300 300" fill="none">' + bezel(button.id, !channel);
-    if (channel) {
-        const labelled = [-20, -10, -5, -3, 0, 3];
-        let warm = "", hot = "";
-        for (let db = -20; db <= 3; db += .5) {
-            if ((db < -10 && db % 2) || (db < -5 && db % 1)) continue;
-            const major = labelled.includes(db);
-            const angle = Ut(10 ** (db / 20));
-            let mark = stroke(angle, major ? 89 : 98, 113, major ? 2 : 1.05, 163);
-            if (major) {
-                const [x, y] = radial(angle, 127, 163);
-                mark += lettering(x, y + 6, (db === 3 ? "+" : "") + db, 15.5);
-            }
-            if (db > 0) hot += mark; else warm += mark;
+const vuPivot = 196;
+
+function vuArtwork(id, channel) {
+    const scaleLabels = new Set([-20, -10, -7, -5, -3, 0, 3]);
+    const scale = [[], []];
+    for (let db = -20; db <= 3; db++) {
+        if (db < -10 && db % 2) continue;
+        const major = scaleLabels.has(db);
+        const angle = Ut(10 ** (db / 20));
+        const section = scale[Number(db > 0)];
+        section.push(stroke(angle, major ? 116 : 121, 128, major ? 1.9 : 1.15, vuPivot));
+        if (major) {
+            const [numberX, y] = radial(angle, 146, vuPivot);
+            const x = Math.max(41, Math.min(259, numberX));
+            section.push(lettering(x, y + 5, db > 0 ? "+3" : String(db).replace("-", "−"), 16));
         }
-        const normalArc = '<path d="M' + radial(-57,84,163) + "A84 84 0 0 1 " +
-            radial(Ut(1),84,163) + '" stroke="currentColor" stroke-width="1.2"/>';
-        const peakArc = '<path d="M' + radial(Ut(1),84,163) + "A84 84 0 0 1 " +
-            radial(57,84,163) + '" stroke="currentColor" stroke-width="2.5"/>';
-        face += '<g class="vu-warm">' + warm + normalArc +
-            lettering(150,128,"VU",17) + lettering(150,237,channel,33) + '</g>' +
-            '<g class="vu-hot">' + hot + peakArc + '</g>';
-        face += `<circle cx="218" cy="218" r="5" fill="#361d18"/>
-          <circle cx="218" cy="218" class="peak" r="6" opacity="0"/>
-          <text class="vu-status" x="150" y="273" text-anchor="middle" direction="rtl"></text>
-          <g class="pin hand" opacity="0">
-            <path d="M149 49H151L153.1 175H146.9Z"/>
-            <path d="M150 49L150 175H153.1L151 49Z" fill="#ff9987" opacity=".7"/>
-          </g>`;
+    }
+    const zero = Ut(1);
+    const arc = (from, to, radius, width) =>
+        `<path d="M${radial(from, radius, vuPivot)}A${radius} ${radius} 0 0 1 ${radial(to, radius, vuPivot)}" stroke="currentColor" stroke-width="${width}"/>`;
+    const reflection = `url(#vu-glass-${id})`;
+    return `
+      <defs>
+        <linearGradient id="vu-metal-${id}" x1="0" x2=".21" y1="0" y2="1">
+          <stop stop-color="#6b6254"/><stop offset=".15" stop-color="#35312c"/>
+          <stop offset=".45" stop-color="#211e1a"/><stop offset=".83" stop-color="#121110"/>
+          <stop offset="1" stop-color="#544b3f"/>
+        </linearGradient>
+        <radialGradient id="vu-paper-${id}" cx=".51" cy=".88" r=".87">
+          <stop class="vu-lamp-core"/><stop class="vu-lamp-paper" offset=".46"/>
+          <stop class="vu-lamp-edge" offset="1"/>
+        </radialGradient>
+        <radialGradient id="vu-bulb-${id}" cx=".5" cy="1" r="1">
+          <stop stop-color="#fffcc9" stop-opacity=".78"/><stop offset=".49" stop-color="#ffe092" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#ffb33f" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="vu-glass-${id}" x1="0" x2=".36" y1="0" y2="1">
+          <stop stop-color="#fffbef" stop-opacity=".42"/><stop offset=".42" stop-color="#fff6e2" stop-opacity=".11"/>
+          <stop offset="1" stop-color="#fff6e2" stop-opacity="0"/>
+        </linearGradient>
+        <pattern id="vu-grain-${id}" width="3" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 .5H3M0 2.5H2" stroke="#fff8e2" stroke-opacity=".2" stroke-width=".36"/>
+          <path d="M.5 1.5h1m.7 2h.6" stroke="#1d1007" stroke-opacity=".49" stroke-width=".42"/>
+        </pattern>
+        <clipPath id="vu-window-${id}"><rect x="23" y="30" width="254" height="169" rx="4"/></clipPath>
+      </defs>
+      <rect x="1" y="1" width="298" height="298" rx="20" fill="#161411" stroke="#171512"/>
+      <rect x="3.5" y="3.5" width="293" height="293" rx="17" fill="url(#vu-metal-${id})" stroke="#968068" stroke-width=".75"/>
+      <rect x="5" y="5" width="290" height="290" rx="15" fill="url(#vu-grain-${id})" opacity=".45"/>
+      <rect x="13" y="19" width="274" height="190" rx="11" fill="#0a0806" stroke="#777066"/>
+      <rect x="17" y="24" width="266" height="180" rx="8" fill="#28190f" stroke="#040302" stroke-width="2.6"/>
+      <g clip-path="url(#vu-window-${id})">
+        <rect class="instrument-face" x="23" y="30" width="254" height="169" rx="4" fill="url(#vu-paper-${id})"/>
+        <rect x="23" y="30" width="254" height="169" fill="url(#vu-grain-${id})" opacity=".24"/>
+        <ellipse cx="80" cy="173" rx="56" ry="38" fill="url(#vu-bulb-${id})"/>
+        <ellipse cx="221" cy="173" rx="54" ry="35" fill="url(#vu-bulb-${id})"/>
+        <g class="vu-print">${scale[0].join("")}${arc(-57, zero, 115, 2)}
+          ${lettering(150, 149, "VU", 20)}
+          <path d="M116 166h14m40 0h14" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/>
+        </g>
+        <g class="vu-red-scale">${scale[1].join("")}${arc(zero, 57, 115, 4.5)}</g>
+        <g class="pin" opacity="0">
+          <path d="M149 63L150.45 63L152.2 202H147.8Z" fill="currentColor" />
+          <path d="M149 64h.55L149.2 195h-1.2Z" fill="#ffb47a" opacity=".62"/>
+        </g>
+        <path d="M23 192H122Q150 171 178 192H277V199H23Z" fill="#20160e"/>
+        <circle cx="150" cy="196" r="4.1" fill="#815332" stroke="#110d09" stroke-width="1.8"/>
+        <path d="M23 30H277v15C220 49 123 34 23 73Z" fill="${reflection}" opacity=".44"/>
+        <path d="M26 32v158m248-154v156M27 34h246" fill="none" stroke="${reflection}" stroke-width="3"/>
+        <path d="M26 190v6h248v-6" fill="none" stroke="#fff0b4" stroke-opacity=".48" stroke-width="1.5"/>
+      </g>
+      <rect x="22" y="29" width="256" height="171" rx="5.4" fill="none" stroke="#170e08" stroke-opacity=".72" stroke-width="2"/>
+      <path d="M19 221h262m-262 2h262" stroke="#8c7355" stroke-opacity=".31" stroke-width=".8"/>
+      <g fill="#3f372d" stroke="#837161" stroke-width=".85">
+        <circle cx="33" cy="250" r="6"/><circle cx="267" cy="250" r="6"/>
+      </g>
+      <path d="m30 250 6-1m228 1 6-1" stroke="#15110e" stroke-width="1.5" stroke-linecap="round"/>
+      <g class="vu-channel">${lettering(150, 253, channel, 29)}</g>
+      <circle cx="226" cy="247" r="5.9" fill="#1b0e0a" stroke="#5a3728"/>
+      <circle cx="226" cy="247" r="4.2" class="peak" opacity="0"/>
+      <text class="vu-status" x="150" y="281" text-anchor="middle" direction="rtl"></text>`;
+}
+
+function drawInstrument(button, channel) {
+    let face = '<svg aria-hidden="true" viewBox="0 0 300 300" fill="none">';
+    if (channel) {
+        face += vuArtwork(button.id, channel);
     } else {
-        face += indices() + iranSub("") + `<g id="lh" class="hand">
+        face += bezel(button.id) + indices() + iranSub("") + `<g id="lh" class="hand">
           <path d="M150 83L154.5 146L152 163H148L145.5 146Z"/>
           <path d="M150 83L154.5 146L152 163H150Z" fill="var(--glint)"/>
         </g><g id="lm" class="hand">
@@ -763,13 +843,14 @@ function drawInstrument(button, channel) {
           <path d="M149 178V37L146 42L150 19L154 42L151 37V178L155 184V191L150 186L145 191V184Z"/>
         </g>`;
     }
-    face += hub(button.id, channel ? 163 : 150) + "</svg>";
+    if (!channel) face += hub(button.id, 150);
+    face += "</svg>";
     button.innerHTML = face + '<span class="reader"></span>';
     button.lastChild.textContent = button.getAttribute("aria-label");
     button.removeAttribute("aria-label");
 }
 
-drawInstrument(t("center"));const Vt=["left","right"].map((e,a)=>{const n=t(e);return drawInstrument(n,a?"R":"L"),{b:n,p:n.querySelector(".pin"),light:n.querySelector(".peak"),label:n.lastChild.textContent,status:n.querySelector(".vu-status"),x:0,v:0,peak:0}}),Gt=sweepHand(t("ls"),150);function clockTick(){const a=new Date,n=a.getMinutes()+a.getSeconds()/60;iranHands(a,"");for(const[e,r]of[["lh",30*a.getHours()+n/2],["lm",6*n]])t(e).setAttribute("transform","rotate("+r+" 150 150)");t("center").lastChild.textContent="ساعت اینجا "+z(a)+"، تهران "+e(_t.format(a))+"، بزرگ‌نمایی"}const Qt={rest(){for(const t of Vt)t.x=t.v=t.peak=0,t.p.setAttribute("opacity",0),t.light.setAttribute("opacity",0)},sample(t,e,a,n){Vt.forEach((a,r)=>{const[o,i]=t[r],s=Math.min(1.435,o*10**.9),c=a.x-s,l=(a.v+10.8*c)/8.1,d=e/1e3,u=Math.cos(8.1*d),h=Math.sin(8.1*d),p=Math.exp(-10.8*d);a.x=s+p*(c*u+l*h),a.v=p*(a.v*u-(10.8*l+8.1*c)*h),n||(a.p.setAttribute("opacity",1),a.p.setAttribute("transform","rotate("+Ut(a.x).toFixed(2)+" 150 163)")),a.peak=i>.89?1:a.peak*Math.exp(-e/350),a.light.setAttribute("opacity",n?0:a.peak.toFixed(2))})}};
+drawInstrument(t("center"));const Vt=["left","right"].map((e,a)=>{const n=t(e);return drawInstrument(n,a?"R":"L"),{b:n,p:n.querySelector(".pin"),light:n.querySelector(".peak"),label:n.lastChild.textContent,status:n.querySelector(".vu-status"),x:0,v:0,peak:0}}),Gt=sweepHand(t("ls"),150);function clockTick(){const a=new Date,n=a.getMinutes()+a.getSeconds()/60;iranHands(a,"");for(const[e,r]of[["lh",30*a.getHours()+n/2],["lm",6*n]])t(e).setAttribute("transform","rotate("+r+" 150 150)");t("center").lastChild.textContent="ساعت اینجا "+z(a)+"، تهران "+e(_t.format(a))+"، بزرگ‌نمایی"}const Qt={rest(){for(const t of Vt)t.x=t.v=t.peak=0,t.p.setAttribute("opacity",0),t.light.setAttribute("opacity",0)},sample(t,e,a,n){Vt.forEach((a,r)=>{const[o,i]=t[r],s=Math.min(1.435,o*10**.9),c=a.x-s,l=(a.v+10.8*c)/8.1,d=e/1e3,u=Math.cos(8.1*d),h=Math.sin(8.1*d),p=Math.exp(-10.8*d);a.x=s+p*(c*u+l*h),a.v=p*(a.v*u-(10.8*l+8.1*c)*h),n||(a.p.setAttribute("opacity",1),a.p.setAttribute("transform","rotate("+Ut(a.x).toFixed(2)+" 150 "+vuPivot+")")),a.peak=i>.89?1:a.peak*Math.exp(-e/350),a.light.setAttribute("opacity",n?0:a.peak.toFixed(2))})}};
 function availability() {
     if (unavailableMeterReason()) clearAudio();
     else if (meterState !== "active") renderMeterState(m && !a.paused ? "waiting" : "idle");
