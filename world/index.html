@@ -36,129 +36,169 @@
 #soon .trackLine>:first-child{flex:none;min-width:4.6em}
 }
 
-/* Shared case and dial styling for the clock and the stereo meters. */
+/* The approved Canva photograph is the lighted panel, behind the live instruments. */
 #radio {
-    --engraving-warm: #ffe4a0;
-    --engraving-red: #ff6858;
-    --needle-red: #ff483e;
-    --warm-edge: #ffb53fbe;
-    --warm-halo: #f18a1c94;
-    --red-edge: #ff422dcc;
-    --red-halo: #e6292492;
+    --studio-plate: url("studio-day.webp");
+    --studio-base: #d2cbbd;
+    --studio-panel: #eeeadf;
+    --studio-edge: #c1ad8c;
+    --studio-metal: #d4c09b;
+    --studio-key-top: #26715b;
+    --studio-key-base: #124433;
+    --studio-key-ink: #fff9e9;
 }
 :root[data-theme="dark"] #radio {
-    --engraving-warm: #ffe8aa;
-    --engraving-red: #ff7768;
-    --needle-red: #ff5148;
-    --warm-edge: #ffb53ff2;
-    --warm-halo: #ff8b22ac;
-    --red-edge: #ff412ded;
-    --red-halo: #ff302ea0;
-}
-:root[data-theme] #radio .instrument,
-:root[data-theme] #radio #gauges .instrument,
-:root[data-theme] #radio #center,
-:root[data-theme] #radio #zoomstage #dial,
-:root[data-theme] #radio #pstage #dial {
-    border-radius: 8.4%;
-    background: #110d09;
-    box-shadow: 0 1px 2px #160f0c70, 0 4px 9px #24191038;
-    padding: 0;
-}
-:root[data-theme] #radio #gauges #center,
-:root[data-theme] #radio #zoomstage #dial,
-:root[data-theme] #radio #pstage #dial {
-    border-radius: 50%;
-}
-:root[data-theme="dark"] #radio .instrument,
-:root[data-theme="dark"] #radio #center,
-:root[data-theme="dark"] #radio #zoomstage #dial,
-:root[data-theme="dark"] #radio #pstage #dial {
-    box-shadow: 0 1px 2px #000c, 0 5px 12px #0008;
-}
-:root[data-theme] #radio .instrument > svg,
-:root[data-theme] #radio #dial > svg,
-:root[data-theme] #radio #zoomstage #dial > svg {
-    border-radius: inherit;
-    background: #000;
-    box-shadow: none;
-    color: var(--engraving-warm);
-}
-#radio .goldHours,
-#radio .iranSub text,
-#radio #dial .dial-name {
-    color: var(--engraving-warm);
-    filter: drop-shadow(0 1px 1.4px var(--warm-edge)) drop-shadow(0 0 3.9px var(--warm-halo));
-}
-#radio #dial .dial-name,
-#radio .iranSub text { fill: var(--engraving-warm); }
-:root[data-theme] #radio #dial #arrow,
-:root[data-theme] #radio #ls {
-    fill: var(--needle-red);
-    filter: drop-shadow(0 .8px 1.7px var(--red-edge)) drop-shadow(0 0 4.35px var(--red-halo));
-}
-#radio .instrument svg .peak { fill: var(--engraving-red); filter: drop-shadow(0 0 4px var(--red-edge)); }
-#radio :is(#lh, #lm, #dial .polish) { fill: #fff1d5; filter: drop-shadow(0 0 2px #f5a7377a); }
-#radio :is(#lh, #lm, #dial .polish) path[fill="var(--glint)"] { fill: #ca9a62; }
-#radio #dial .polish path[fill="var(--hands)"] { fill: #fff1d5; }
-#radio .goldHours path:first-child { fill: #ffc761; stroke: #ffd987; }
-#radio .goldHours path + path { fill: #fff2bd; }
-#radio #dial .digital { color: var(--engraving-warm); text-shadow: 0 1px .12em var(--warm-edge), 0 0 .22em var(--warm-halo); }
-#radio #dial .digital strong { color: #ffc86d; }
-@media (orientation: portrait), (max-width: 599px) {
-    #radio #gauges.solo #center { width: min(48%, 176px); }
-}
-@media (prefers-contrast: more) {
-    #radio :is(.goldHours, .iranSub text, #ls, #arrow, .pin) {
-        filter: none !important;
-    }
+    --studio-plate: url("studio-night.webp");
+    --studio-base: #131211;
+    --studio-panel: #191916;
+    --studio-edge: #65553c;
+    --studio-metal: #87704c;
+    --studio-key-top: #275f4b;
+    --studio-key-base: #0d2c22;
 }
 
-:root[data-theme] #radio .instrument svg .vu-status {
-    font-family: VZ, sans-serif;
-    font-size: 26px;
-    font-weight: 550;
-    direction: rtl;
-    unicode-bidi: isolate;
-    fill: #c4b193;
+:root[data-theme] #radio #console {
+    background: var(--studio-panel);
+    border-color: var(--studio-edge);
+    box-shadow: inset 0 1px 0 #f2d7a630, 0 6px 17px #34251624;
 }
-#radio {
-    --vu-core: #fff6cd;
-    --vu-paper: #efd795;
-    --vu-edge: #ac6731;
-    --vu-ink: #2b180e;
-    --vu-red: #892617;
-    --vu-needle: #9f2115;
+/* Fit the photographic plate inside the console's grid cell. */
+:root[data-theme] #radio #gauges {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    min-height: 0;
+    container-type: normal;
 }
-:root[data-theme="dark"] #radio {
-    --vu-core: #ffe480;
-    --vu-paper: #ffb841;
-    --vu-edge: #be591c;
-    --vu-red: #7c1d11;
+#radio .studio-panel {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 1400 / 389;
+    position: relative;
+    background: var(--studio-base) var(--studio-plate) center / 100% 100% no-repeat;
 }
-#radio .vu-lamp-core { stop-color: var(--vu-core); }
-#radio .vu-lamp-paper { stop-color: var(--vu-paper); }
-#radio .vu-lamp-edge { stop-color: var(--vu-edge); }
-#radio .vu-print { color: var(--vu-ink); }
-#radio .vu-red-scale { color: var(--vu-red); }
-#radio .vu-channel { color: #f6dda9; }
-#radio :is(.vu-print, .vu-red-scale, .vu-channel) text {
-    font-family: Arial, sans-serif;
-    font-variant-numeric: tabular-nums;
-}
-#radio .vu-print text { font-weight: 700; }
-#radio .vu-channel text { font-weight: 650; }
-:root[data-theme] #radio .instrument svg .pin {
-    color: var(--vu-needle);
-    filter: drop-shadow(1.9px 2.1px 1.35px #341606a0);
-}
-@media (prefers-contrast: more) {
-    #radio {
-        --vu-ink: #130902;
-        --vu-red: #690a03;
-        --vu-needle: #7f130c;
+@media (min-width: 600px) and (orientation: landscape) {
+    :root[data-theme] #radio #console #gauges {
+        height: 100%;
+        container-type: size;
+    }
+    #radio #console .studio-panel {
+        width: min(100cqw, 359.8cqh, 1440px);
+        border-radius: 12px;
     }
 }
+:root[data-theme] #radio #zoomstage #gauges {
+    flex: none;
+    width: min(96%, 350cqh, 1440px);
+}
+#radio #zoomstage .studio-panel {
+    border-radius: clamp(8px, 1.2vw, 18px);
+    box-shadow: 0 20px 45px #0005;
+}
+:root[data-theme] #radio #gauges .instrument {
+    position: absolute;
+    display: block;
+    padding: 0;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 8%;
+    background: transparent;
+    box-shadow: none;
+    aspect-ratio: auto;
+}
+:root[data-theme] #radio #gauges #center { border-radius: 50%; }
+:root[data-theme] #radio #gauges .instrument > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+}
+:root[data-theme] #radio #gauges .instrument:focus-visible {
+    outline: 3px solid #ffe2a3;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #211914;
+}
+/* Give both windows more room in portrait stereo zoom using crops of the same plate. */
+@media (orientation: portrait), (max-width: 599px) {
+    :root[data-theme] #radio #zoomstage #gauges { width: min(94%, 62cqh, 480px); }
+    #radio #zoomstage .studio-panel {
+        display: grid;
+        gap: 12px;
+        aspect-ratio: auto;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+    :root[data-theme] #radio #zoomstage #gauges .instrument {
+        position: static;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: var(--studio-crop-ratio);
+        border-radius: 10px;
+        background: var(--studio-base) var(--studio-plate) var(--studio-crop-position) / var(--studio-crop-size) no-repeat;
+        box-shadow: 0 7px 19px #100a0770;
+    }
+    :root[data-theme] #radio #zoomstage #gauges #center { display: none; }
+}
+#radio .studio-clock-hand { filter: drop-shadow(.006px .012px .007px #0c0906a0); }
+#radio .studio-needle-shadow { filter: blur(.007px); }
+#radio .peak { filter: drop-shadow(0 0 4px #f93829); }
+#radio .vu-status {
+    font: 550 26px VZ, sans-serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    fill: #f4dfb9;
+    stroke: #18120b;
+    stroke-width: 2px;
+    paint-order: stroke;
+}
+:root[data-theme] #radio #zoomstage #dial.studio-clock {
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--studio-base) var(--studio-plate) 49.980% 47.201% / 553.427% 153.968% no-repeat;
+    box-shadow: 0 10px 28px #0005;
+}
+:root[data-theme] #radio #zoomstage #dial.studio-clock > svg { background: transparent; }
+#radio #dial.studio-clock:not([data-f="0"]) .digital {
+    inset: 8%;
+    border-radius: 50%;
+    color: #fff0cd;
+    background: radial-gradient(circle at 43% 35%, #2a2721, #100e0c 80%);
+}
+#radio #dial.studio-clock .digital strong { color: #ffe1a8; }
+
+:root[data-theme] #radio #engrave {
+    border-color: var(--studio-edge);
+    background: linear-gradient(174deg, #ccb58b12, #17100309 70%), var(--studio-panel);
+}
+:root[data-theme] #radio #keys #pp,
+:root[data-theme] #radio #relay {
+    color: var(--studio-key-ink);
+    border: 1px solid var(--studio-metal);
+    background: linear-gradient(174deg, #f4ffed25, transparent 48%),
+        linear-gradient(180deg, var(--studio-key-top), var(--studio-key-base));
+    box-shadow: inset 0 1px 0 #ffffee4d, inset 0 -2px 3px #070f0966, 0 3px 10px #19150933;
+}
+:root[data-theme] #radio :is(#like, #musicOpen, #studioOpen) {
+    border-color: var(--studio-edge);
+    background: linear-gradient(178deg, #d7b78313, transparent 65%), var(--panel);
+}
+@media (prefers-contrast: more) {
+    #radio :is(.studio-clock-hand, .studio-needle-shadow, .peak) { filter: none; }
+    :root[data-theme] #radio #keys #pp,
+    :root[data-theme] #radio #relay { outline: 1px solid currentColor; }
+}
+
 </style> <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -264,7 +304,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </svg>
         <span>گفت‌وگو در تلگرام</span>
     </a>
-    <div id="soon" hidden><span id="previousLine" class="trackLine" hidden><span id="previousLabel">قبلی</span><b id="previousName" dir="auto"></b></span><span id="nextLine" class="trackLine" hidden><span>پس از این</span><b id="soonName" dir="auto"></b></span></div> <div id="notice" role="status" hidden>اطلاعات برنامه در دسترس نیست.</div> </section> <section id="console" aria-label="ساعت و نشانگرهای صدا"> <div id="gauges" dir="ltr"> <button type="button" class="instrument" id="left" aria-label="بزرگ‌نمایی نشانگر صدای چپ"></button> <button type="button" class="instrument" id="center" aria-label="ساعت محلی و تهران"></button> <button type="button" class="instrument" id="right" aria-label="بزرگ‌نمایی نشانگر صدای راست"></button> </div> <div id="engrave"> <span id="dateprint"><span id="weekday"></span>، <span id="persian"></span></span> <span id="occasion"></span><span id="till"></span> <button type="button" id="weather" hidden title="دمای محل با اجازهٔ مکان و دمای تهران"><span id="place"><span>اینجا</span> <b id="here" dir="ltr">＋</b></span><span>تهران <b dir="ltr" id="tehrantemp"></b></span></button> <span hidden id="localtime"></span><span hidden id="irantime"></span><span hidden id="greg"></span> </div> </section> <section id="enlarge" hidden aria-label="نمای بزرگ"> <div id="zoomstage"></div> <div id="zoomtools"> <button type="button" id="back" aria-label="بازگشت به رادیو">×</button> <button type="button" id="adjust">تنظیم ساعت</button> </div> <div id="zoomname"></div> <button type="button" id="relay" aria-label="پخش"></button> </section> <div id="lower"><div id="stationSchedule" role="group" aria-label="برنامهٔ زمان‌بندی‌شدهٔ رادیو" hidden><b id="scheduleTitle" dir="auto"></b><small id="scheduleWhen"></small></div><div class="tabs" role="tablist" aria-label="فهرست‌ها"> <button type="button" role="tab" id="t-next" data-p="next" aria-selected="false" aria-controls="panel" hidden>پیش‌رو</button> <button type="button" role="tab" id="t-hist" data-p="hist" aria-selected="false" aria-controls="panel" hidden>پخش‌شده</button> <button type="button" role="tab" id="t-fav" data-p="fav" aria-selected="false" aria-controls="panel" hidden><i class="hd" aria-hidden="true"></i>پسندیده‌ها<span id="favn"></span></button> <button type="button" role="tab" id="t-text" data-p="text" aria-selected="false" aria-controls="panel" hidden>متن</button></div> <div id="panel" aria-label="جزئیات برنامه" role="tabpanel" hidden> <section id="words" aria-label="متن برنامه" dir="auto" tabindex="0" data-p="text"></section><ol id="nextl" data-p="next"></ol><ol id="histl" data-p="hist"></ol> <div id="favbox" data-p="fav"><ol id="favl"></ol><button type="button" class="favsh" id="favsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>فرستادن فهرست</span></button></div> </div> <dialog id="musicSheet" aria-labelledby="musicHeading"> <div class="music-head"> <h2 id="musicHeading">جست‌وجوی قطعه</h2> <button type="button" id="musicClose" aria-label="بستن">×</button> </div> <div aria-live="polite" aria-atomic="true"> <p id="musicStatus" dir="auto" hidden></p> <div id="musicTrack" hidden> <p id="musicLabel"></p> <b id="musicTitle" dir="auto"></b> <p id="musicArtist" dir="auto"></p> </div> <p id="musicEmpty" hidden>نام قطعه و هنرمند هنوز از ایستگاه نرسیده است.</p> </div> <ul id="musicApps" aria-label="سرویس‌های موسیقی" hidden> <li><a data-service="apple" title="Apple Music"><img src="music-logos/apple.webp" alt="Apple Music" width="120" height="120" loading="lazy"></a></li> <li><a data-service="soundcloud" title="SoundCloud"><img src="music-logos/soundcloud.webp" alt="SoundCloud" width="120" height="120" loading="lazy"></a></li> <li><a data-service="spotify" title="Spotify"><img src="music-logos/spotify.webp" alt="Spotify" width="120" height="120" loading="lazy"></a></li> <li><a data-service="amazon" title="Amazon Music"><img src="music-logos/amazon.webp" alt="Amazon Music" width="120" height="120" loading="lazy"></a></li> <li><a data-service="youtube" title="YouTube Music"><img src="music-logos/youtube.webp" alt="YouTube Music" width="120" height="120" loading="lazy"></a></li> <li><a data-service="shazam" title="Shazam"><img src="music-logos/shazam.webp" alt="Shazam" width="120" height="120" loading="lazy"></a></li> </ul> </dialog> <button type="button" id="studioOpen" aria-haspopup="dialog" aria-controls="studioSheet" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v9m0 5v4M12 3v3m0 5v10m7-18v10m0 5v3M2 12h6v5H2zM9 6h6v5H9zM16 13h6v5h-6z"/></svg><strong>استریو جاودان</strong><span id="studiost" role="status"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button> <dialog id="studioSheet" aria-labelledby="sth"> <div class="sheetHead"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v9m0 5v4M12 3v3m0 5v10m7-18v10m0 5v3M2 12h6v5H2zM9 6h6v5H9zM16 13h6v5h-6z"/></svg><h2 id="sth">استریو جاودان</h2><button type="button" id="studioClose" aria-label="بستن"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div> <button type="button" hidden id="routeDevice">انتخاب خروجی</button> <div id="devhelp" role="status" hidden></div> <div id="outputs" role="group" aria-label="راهنمای اتصال"><button type="button" aria-expanded="false" aria-label="راهنمای خودرو" aria-controls="guide0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l2-5h12l2 5M3 10h18v8H3zM6 18v2m12-2v2M6 14h2m8 0h2"/></svg>خودرو</button><button type="button" aria-expanded="false" aria-label="راهنمای اپل واچ" aria-controls="guide1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l1-4h6l1 4m-8 12 1 4h6l1-4M9 6h6q4 0 4 4v4q0 4-4 4H9q-4 0-4-4v-4q0-4 4-4zM12 9v3l2 1"/></svg>اپل واچ</button><button type="button" aria-expanded="false" aria-label="راهنمای بلوتوث" aria-controls="guide2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7zM11 18h2M3 8q-2 4 0 8m18-8q2 4 0 8"/></svg>بلوتوث</button><button type="button" aria-expanded="false" aria-label="راهنمای AirPlay" aria-controls="guide3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8q2 0 2 2v14q0 2-2 2H8q-2 0-2-2V5q0-2 2-2zM10 7h4m2 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 15h.1"/></svg>AirPlay</button><button type="button" aria-expanded="false" aria-label="راهنمای وای‌فای" aria-controls="guide4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9q9-9 18 0M6 13q6-6 12 0M9 17q3-3 6 0M12 20h.1"/></svg>وای‌فای</button><button type="button" aria-expanded="false" aria-label="راهنمای Alexa" aria-controls="guide5"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a7 3 0 1 0 14 0 7 3 0 1 0-14 0v10a7 3 0 0 0 14 0V7M11 14h2"/></svg>Alexa</button></div><div aria-live="polite" id="hints"><p hidden id="guide0">پخش را شروع کنید و در خودرو خروجی صدای گوشی را انتخاب کنید. در CarPlay بخش Now Playing را باز کنید. داشبورد افقی روی گوشی نمایش داده می‌شود.</p><p hidden id="guide1">رادیو را روی آیفون پخش کنید. روی ساعت، Now Playing را باز و آیفون را انتخاب کنید.</p><p hidden id="guide2">در تنظیمات بلوتوث گوشی، بلندگو یا خودرو را جفت کنید و آن را به‌عنوان خروجی صدا انتخاب کنید.</p><p hidden id="guide3">آیفون و گیرنده را به یک وای‌فای وصل کنید. در مرکز کنترل، از کارت پخش، AirPlay و سپس گیرنده را بزنید.</p><p hidden id="guide4">بلندگو و گوشی را به یک شبکه وصل کنید. برای Google Cast در Chrome رایانه، از منوی Cast همین زبانه را بفرستید.</p><p hidden id="guide5">بگویید <bdi dir="ltr">Alexa, pair Bluetooth</bdi> و از بلوتوث گوشی وصل شوید. در اپ Alexa از Devices، بلندگو و سپس Bluetooth Devices را انتخاب کنید.</p></div><div id="quick"><button type="button" id="sl" aria-pressed="false"><small>خاموشی خودکار</small><b id="slv">خاموش</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></button> <button type="button" class="act wide" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>فرستادن</button> </div><button type="button" id="inst" class="inst" hidden>افزودن به صفحهٔ گوشی</button> <details id="studioHelp"><summary>راهنما و تنظیمات</summary><div id="iosh" class="hint" hidden>افزودن به صفحهٔ گوشی: Safari ← اشتراک‌گذاری ← <span dir="ltr">Add to Home Screen</span></div> <div>عکس و متن را ایستگاه می‌فرستد. نمایش روی ساعت و خودرو به دستگاه بستگی دارد. برای خاموشی خودکار، دکمه را بزنید تا بین ۳۰ دقیقه، ۶۰ دقیقه و خاموش جابه‌جا شوید. دما از <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a> با مجوز <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> و گرد شده است. برای دمای محل تنها با لمس و اجازهٔ شما، مختصات با دقت یک رقم اعشار فرستاده می‌شود.</div><button type="button" id="wipe">پاک کردن داده‌های جاودان</button> </details></dialog></div></div> </main> <div id="cal" role="dialog" aria-modal="true" aria-labelledby="cday cwd moreCal" hidden> <div class="w"> <div class="khead"><button type="button" class="kicon" id="kclose" aria-label="بستن تقویم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" id="ktoday" hidden>امروز</button></div> <div class="kbig"><div id="kd"></div><div id="km"></div><div id="kw"></div></div> <div class="klines"> <div><small>میلادی</small><span id="ken"></span></div> <div><small>قمری</small><span id="kar"></span></div> <div><small>زرتشتی</small><span id="kzo"></span></div> </div> <div id="kev"></div> <div class="kmon"><button type="button" class="kicon" id="kprev" aria-label="ماه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div><span id="kmt"></span><span id="kms"></span></div><button type="button" class="kicon" id="knext" aria-label="ماه بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div> <div id="kg"></div> </div> </div> <div id="toast" role="status" hidden></div> <audio crossorigin="anonymous" id="a" preload="none"></audio> <script>{const t=t=>document.getElementById(t),e=t=>String(t).replace(/\d/g,t=>"۰۱۲۳۴۵۶۷۸۹"[t]).replace(".","٫"),a=t("a"),n=t("pp"),r=t("st"),o=t("np"),i=t("radio"),s={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>',wait:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></path></svg>'};function ui(e){n.className="on"===e?"on":"wait"===e?"wait":"",t("now").className="now"+("on"===e?" live":"");const a="on"===e?"توقف":"off"===e?"پخش":"net"===e?"منتظر اتصال":"در حال اتصال";n.innerHTML=("on"===e?s.stop:"off"===e?s.play:s.wait)+"<span>"+a+"</span>",n.setAttribute("aria-label","off"===e?"پخش":"توقف"),r.textContent=g&&"on"===e?"در حال پخش روی دستگاه دیگر":"on"===e?"در حال پخش":"wait"===e?"در حال اتصال…":"net"===e?"اینترنت قطع است؛ با برگشتن اتصال خودش وصل می‌شود":idlePlayerStatus()}const c="https://a7.asurahosting.com/",l=c+"hls/radio_javdan/",d={weather:"on"===document.documentElement.dataset.weather,station:"radio_javdan",stationId:502,nowPlaying:c+"api/nowplaying/502",scheduleURL:c+"api/station/502/schedule",qualities:[{id:"auto",label:"خودکار",url:l+"live.m3u8",kbps:0},{id:"mp3",label:"MP3",url:c+"listen/radio_javdan/radio.mp3",kbps:0}]};function read(t){try{return localStorage.getItem("wj."+t)}catch{}}function save(t,e){try{localStorage.setItem("wj."+t,e)}catch{}}let u,h,p,m=!1,f=!1,g=!1,w=0,y=0,v=0,b=0,k=!1;const x=navigator.mediaSession;function state(t){try{x.playbackState=t}catch{}}const L=document.title;function sessionMode(t){try{navigator.audioSession&&navigator.audioSession.type!==t&&(navigator.audioSession.type=t)}catch{}}function refreshSession(){!m||a.paused||f||(state("playing"),metadata())}function start(){m&&!k||(sessionMode("playback"),_=!1,castDraw(),m=!0,v=0,connect(chosen()),artwork(J||R),loadNP())}function stop(){m=!1,b++,clearTimeout(u),clearTimeout(h),f=k=!1,a.pause(),a.removeAttribute("src"),a.load(),state("paused"),sessionMode("auto"),document.title=L,ui("off")}function fail(t){if(m&&b===t&&!f){if(clearTimeout(u),"mp3"!==p.id){if(hlsStarted&&(!hlsRetried||Date.now()-hlsStarted>6e4))return hlsRetried=!0,connect(p);return connect(d.qualities.find(t=>"mp3"===t.id))}b++,f=!0,state("paused"),ui(navigator.onLine?"wait":"net"),navigator.onLine&&(r.textContent="پخش قطع شد، دوباره وصل می‌شویم…"),h=setTimeout(()=>connect(++v%3?p:d.qualities[0]),Math.min(12e3,1e3*2**Math.min(4,v)))}}let hlsStarted=0,hlsRetried=!1,hlsWorks=!1;function connect(t){if(!m)return;hlsStarted=0;clearTimeout(u),clearTimeout(h);const e=++b;p=t,f=k=!1,w=0,y=Date.now(),navigator.onLine?(ui("wait"),state("paused"),a.src=t.url,u=setTimeout(()=>fail(e),"mp3"===t.id?1e4:6e3),a.play().catch(t=>{if(e===b)return"NotAllowedError"===t.name?(stop(),void(r.textContent="برای شروع دوباره پخش را لمس کنید")):void fail(e)})):ui("net")}addEventListener("pageshow",t=>{t.persisted&&(refreshSession(),loadNP(!0))}),document.addEventListener("visibilitychange", () => {
+    <div id="soon" hidden><span id="previousLine" class="trackLine" hidden><span id="previousLabel">قبلی</span><b id="previousName" dir="auto"></b></span><span id="nextLine" class="trackLine" hidden><span>پس از این</span><b id="soonName" dir="auto"></b></span></div> <div id="notice" role="status" hidden>اطلاعات برنامه در دسترس نیست.</div> </section> <section id="console" aria-label="ساعت و نشانگرهای صدا"> <div id="gauges" dir="ltr"><div class="studio-panel"> <button type="button" class="instrument" id="left" aria-label="بزرگ‌نمایی نشانگر صدای چپ"></button> <button type="button" class="instrument" id="center" aria-label="ساعت محلی و تهران"></button> <button type="button" class="instrument" id="right" aria-label="بزرگ‌نمایی نشانگر صدای راست"></button> </div></div> <div id="engrave"> <span id="dateprint"><span id="weekday"></span>، <span id="persian"></span></span> <span id="occasion"></span><span id="till"></span> <button type="button" id="weather" hidden title="دمای محل با اجازهٔ مکان و دمای تهران"><span id="place"><span>اینجا</span> <b id="here" dir="ltr">＋</b></span><span>تهران <b dir="ltr" id="tehrantemp"></b></span></button> <span hidden id="localtime"></span><span hidden id="irantime"></span><span hidden id="greg"></span> </div> </section> <section id="enlarge" hidden aria-label="نمای بزرگ"> <div id="zoomstage"></div> <div id="zoomtools"> <button type="button" id="back" aria-label="بازگشت به رادیو">×</button> <button type="button" id="adjust">تنظیم ساعت</button> </div> <div id="zoomname"></div> <button type="button" id="relay" aria-label="پخش"></button> </section> <div id="lower"><div id="stationSchedule" role="group" aria-label="برنامهٔ زمان‌بندی‌شدهٔ رادیو" hidden><b id="scheduleTitle" dir="auto"></b><small id="scheduleWhen"></small></div><div class="tabs" role="tablist" aria-label="فهرست‌ها"> <button type="button" role="tab" id="t-next" data-p="next" aria-selected="false" aria-controls="panel" hidden>پیش‌رو</button> <button type="button" role="tab" id="t-hist" data-p="hist" aria-selected="false" aria-controls="panel" hidden>پخش‌شده</button> <button type="button" role="tab" id="t-fav" data-p="fav" aria-selected="false" aria-controls="panel" hidden><i class="hd" aria-hidden="true"></i>پسندیده‌ها<span id="favn"></span></button> <button type="button" role="tab" id="t-text" data-p="text" aria-selected="false" aria-controls="panel" hidden>متن</button></div> <div id="panel" aria-label="جزئیات برنامه" role="tabpanel" hidden> <section id="words" aria-label="متن برنامه" dir="auto" tabindex="0" data-p="text"></section><ol id="nextl" data-p="next"></ol><ol id="histl" data-p="hist"></ol> <div id="favbox" data-p="fav"><ol id="favl"></ol><button type="button" class="favsh" id="favsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>فرستادن فهرست</span></button></div> </div> <dialog id="musicSheet" aria-labelledby="musicHeading"> <div class="music-head"> <h2 id="musicHeading">جست‌وجوی قطعه</h2> <button type="button" id="musicClose" aria-label="بستن">×</button> </div> <div aria-live="polite" aria-atomic="true"> <p id="musicStatus" dir="auto" hidden></p> <div id="musicTrack" hidden> <p id="musicLabel"></p> <b id="musicTitle" dir="auto"></b> <p id="musicArtist" dir="auto"></p> </div> <p id="musicEmpty" hidden>نام قطعه و هنرمند هنوز از ایستگاه نرسیده است.</p> </div> <ul id="musicApps" aria-label="سرویس‌های موسیقی" hidden> <li><a data-service="apple" title="Apple Music"><img src="music-logos/apple.webp" alt="Apple Music" width="120" height="120" loading="lazy"></a></li> <li><a data-service="soundcloud" title="SoundCloud"><img src="music-logos/soundcloud.webp" alt="SoundCloud" width="120" height="120" loading="lazy"></a></li> <li><a data-service="spotify" title="Spotify"><img src="music-logos/spotify.webp" alt="Spotify" width="120" height="120" loading="lazy"></a></li> <li><a data-service="amazon" title="Amazon Music"><img src="music-logos/amazon.webp" alt="Amazon Music" width="120" height="120" loading="lazy"></a></li> <li><a data-service="youtube" title="YouTube Music"><img src="music-logos/youtube.webp" alt="YouTube Music" width="120" height="120" loading="lazy"></a></li> <li><a data-service="shazam" title="Shazam"><img src="music-logos/shazam.webp" alt="Shazam" width="120" height="120" loading="lazy"></a></li> </ul> </dialog> <button type="button" id="studioOpen" aria-haspopup="dialog" aria-controls="studioSheet" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v9m0 5v4M12 3v3m0 5v10m7-18v10m0 5v3M2 12h6v5H2zM9 6h6v5H9zM16 13h6v5h-6z"/></svg><strong>استریو جاودان</strong><span id="studiost" role="status"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button> <dialog id="studioSheet" aria-labelledby="sth"> <div class="sheetHead"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v9m0 5v4M12 3v3m0 5v10m7-18v10m0 5v3M2 12h6v5H2zM9 6h6v5H9zM16 13h6v5h-6z"/></svg><h2 id="sth">استریو جاودان</h2><button type="button" id="studioClose" aria-label="بستن"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div> <button type="button" hidden id="routeDevice">انتخاب خروجی</button> <div id="devhelp" role="status" hidden></div> <div id="outputs" role="group" aria-label="راهنمای اتصال"><button type="button" aria-expanded="false" aria-label="راهنمای خودرو" aria-controls="guide0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l2-5h12l2 5M3 10h18v8H3zM6 18v2m12-2v2M6 14h2m8 0h2"/></svg>خودرو</button><button type="button" aria-expanded="false" aria-label="راهنمای اپل واچ" aria-controls="guide1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l1-4h6l1 4m-8 12 1 4h6l1-4M9 6h6q4 0 4 4v4q0 4-4 4H9q-4 0-4-4v-4q0-4 4-4zM12 9v3l2 1"/></svg>اپل واچ</button><button type="button" aria-expanded="false" aria-label="راهنمای بلوتوث" aria-controls="guide2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7zM11 18h2M3 8q-2 4 0 8m18-8q2 4 0 8"/></svg>بلوتوث</button><button type="button" aria-expanded="false" aria-label="راهنمای AirPlay" aria-controls="guide3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8q2 0 2 2v14q0 2-2 2H8q-2 0-2-2V5q0-2 2-2zM10 7h4m2 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 15h.1"/></svg>AirPlay</button><button type="button" aria-expanded="false" aria-label="راهنمای وای‌فای" aria-controls="guide4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9q9-9 18 0M6 13q6-6 12 0M9 17q3-3 6 0M12 20h.1"/></svg>وای‌فای</button><button type="button" aria-expanded="false" aria-label="راهنمای Alexa" aria-controls="guide5"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a7 3 0 1 0 14 0 7 3 0 1 0-14 0v10a7 3 0 0 0 14 0V7M11 14h2"/></svg>Alexa</button></div><div aria-live="polite" id="hints"><p hidden id="guide0">پخش را شروع کنید و در خودرو خروجی صدای گوشی را انتخاب کنید. در CarPlay بخش Now Playing را باز کنید. داشبورد افقی روی گوشی نمایش داده می‌شود.</p><p hidden id="guide1">رادیو را روی آیفون پخش کنید. روی ساعت، Now Playing را باز و آیفون را انتخاب کنید.</p><p hidden id="guide2">در تنظیمات بلوتوث گوشی، بلندگو یا خودرو را جفت کنید و آن را به‌عنوان خروجی صدا انتخاب کنید.</p><p hidden id="guide3">آیفون و گیرنده را به یک وای‌فای وصل کنید. در مرکز کنترل، از کارت پخش، AirPlay و سپس گیرنده را بزنید.</p><p hidden id="guide4">بلندگو و گوشی را به یک شبکه وصل کنید. برای Google Cast در Chrome رایانه، از منوی Cast همین زبانه را بفرستید.</p><p hidden id="guide5">بگویید <bdi dir="ltr">Alexa, pair Bluetooth</bdi> و از بلوتوث گوشی وصل شوید. در اپ Alexa از Devices، بلندگو و سپس Bluetooth Devices را انتخاب کنید.</p></div><div id="quick"><button type="button" id="sl" aria-pressed="false"><small>خاموشی خودکار</small><b id="slv">خاموش</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></button> <button type="button" class="act wide" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>فرستادن</button> </div><button type="button" id="inst" class="inst" hidden>افزودن به صفحهٔ گوشی</button> <details id="studioHelp"><summary>راهنما و تنظیمات</summary><div id="iosh" class="hint" hidden>افزودن به صفحهٔ گوشی: Safari ← اشتراک‌گذاری ← <span dir="ltr">Add to Home Screen</span></div> <div>عکس و متن را ایستگاه می‌فرستد. نمایش روی ساعت و خودرو به دستگاه بستگی دارد. برای خاموشی خودکار، دکمه را بزنید تا بین ۳۰ دقیقه، ۶۰ دقیقه و خاموش جابه‌جا شوید. دما از <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a> با مجوز <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> و گرد شده است. برای دمای محل تنها با لمس و اجازهٔ شما، مختصات با دقت یک رقم اعشار فرستاده می‌شود.</div><button type="button" id="wipe">پاک کردن داده‌های جاودان</button> </details></dialog></div></div> </main> <div id="cal" role="dialog" aria-modal="true" aria-labelledby="cday cwd moreCal" hidden> <div class="w"> <div class="khead"><button type="button" class="kicon" id="kclose" aria-label="بستن تقویم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" id="ktoday" hidden>امروز</button></div> <div class="kbig"><div id="kd"></div><div id="km"></div><div id="kw"></div></div> <div class="klines"> <div><small>میلادی</small><span id="ken"></span></div> <div><small>قمری</small><span id="kar"></span></div> <div><small>زرتشتی</small><span id="kzo"></span></div> </div> <div id="kev"></div> <div class="kmon"><button type="button" class="kicon" id="kprev" aria-label="ماه قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div><span id="kmt"></span><span id="kms"></span></div><button type="button" class="kicon" id="knext" aria-label="ماه بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div> <div id="kg"></div> </div> </div> <div id="toast" role="status" hidden></div> <audio crossorigin="anonymous" id="a" preload="none"></audio> <script>{const t=t=>document.getElementById(t),e=t=>String(t).replace(/\d/g,t=>"۰۱۲۳۴۵۶۷۸۹"[t]).replace(".","٫"),a=t("a"),n=t("pp"),r=t("st"),o=t("np"),i=t("radio"),s={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>',wait:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></path></svg>'};function ui(e){n.className="on"===e?"on":"wait"===e?"wait":"",t("now").className="now"+("on"===e?" live":"");const a="on"===e?"توقف":"off"===e?"پخش":"net"===e?"منتظر اتصال":"در حال اتصال";n.innerHTML=("on"===e?s.stop:"off"===e?s.play:s.wait)+"<span>"+a+"</span>",n.setAttribute("aria-label","off"===e?"پخش":"توقف"),r.textContent=g&&"on"===e?"در حال پخش روی دستگاه دیگر":"on"===e?"در حال پخش":"wait"===e?"در حال اتصال…":"net"===e?"اینترنت قطع است؛ با برگشتن اتصال خودش وصل می‌شود":idlePlayerStatus()}const c="https://a7.asurahosting.com/",l=c+"hls/radio_javdan/",d={weather:"on"===document.documentElement.dataset.weather,station:"radio_javdan",stationId:502,nowPlaying:c+"api/nowplaying/502",scheduleURL:c+"api/station/502/schedule",qualities:[{id:"auto",label:"خودکار",url:l+"live.m3u8",kbps:0},{id:"mp3",label:"MP3",url:c+"listen/radio_javdan/radio.mp3",kbps:0}]};function read(t){try{return localStorage.getItem("wj."+t)}catch{}}function save(t,e){try{localStorage.setItem("wj."+t,e)}catch{}}let u,h,p,m=!1,f=!1,g=!1,w=0,y=0,v=0,b=0,k=!1;const x=navigator.mediaSession;function state(t){try{x.playbackState=t}catch{}}const L=document.title;function sessionMode(t){try{navigator.audioSession&&navigator.audioSession.type!==t&&(navigator.audioSession.type=t)}catch{}}function refreshSession(){!m||a.paused||f||(state("playing"),metadata())}function start(){m&&!k||(sessionMode("playback"),_=!1,castDraw(),m=!0,v=0,connect(chosen()),artwork(J||R),loadNP())}function stop(){m=!1,b++,clearTimeout(u),clearTimeout(h),f=k=!1,a.pause(),a.removeAttribute("src"),a.load(),state("paused"),sessionMode("auto"),document.title=L,ui("off")}function fail(t){if(m&&b===t&&!f){if(clearTimeout(u),"mp3"!==p.id){if(hlsStarted&&(!hlsRetried||Date.now()-hlsStarted>6e4))return hlsRetried=!0,connect(p);return connect(d.qualities.find(t=>"mp3"===t.id))}b++,f=!0,state("paused"),ui(navigator.onLine?"wait":"net"),navigator.onLine&&(r.textContent="پخش قطع شد، دوباره وصل می‌شویم…"),h=setTimeout(()=>connect(++v%3?p:d.qualities[0]),Math.min(12e3,1e3*2**Math.min(4,v)))}}let hlsStarted=0,hlsRetried=!1,hlsWorks=!1;function connect(t){if(!m)return;hlsStarted=0;clearTimeout(u),clearTimeout(h);const e=++b;p=t,f=k=!1,w=0,y=Date.now(),navigator.onLine?(ui("wait"),state("paused"),a.src=t.url,u=setTimeout(()=>fail(e),"mp3"===t.id?1e4:6e3),a.play().catch(t=>{if(e===b)return"NotAllowedError"===t.name?(stop(),void(r.textContent="برای شروع دوباره پخش را لمس کنید")):void fail(e)})):ui("net")}addEventListener("pageshow",t=>{t.persisted&&(refreshSession(),loadNP(!0))}),document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     // Backgrounding can suspend timeupdate even while native playback advances.
     if (m && !a.paused) y = Date.now();
@@ -536,7 +576,7 @@ async function scheduleDay() {
     renderStationSchedule();
 }
 setInterval(scheduleDay, 30000);
-function tick(){if(!window.__cal)return;const a=new Date,n=window.__cal,r=n.todayJ(),o=n.d2j(r);if(t("localtime").textContent=z(a),t("irantime").textContent=e(_t.format(a)),St.matches&&!read("theme")){const{rise:t,set:e}=n.sun(a,Et),r=60*a.getHours()+a.getMinutes();theme(r<t||r>=e?"dark":"light")}if(r!==Nt){Nt=r,t("persian").textContent=e(o.jd)+" "+n.JMF[o.jm-1]+" "+e(o.jy),t("weekday").textContent=n.WD[a.getDay()],t("greg").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(a);const i=n.j2d(o.jy,9,30)-r,s=n.j2d(o.jy+1,1,1)-r;t("till").textContent=i>0&&i<=45?e(i)+" روز تا یلدا":s>0&&s<=100?e(s)+" روز تا نوروز":"",t("occasion").textContent="",Promise.resolve(n.loadEV()).then(()=>{Nt===r&&(t("occasion").textContent=n.events(r).list[0]?.t||"")})}d.weather&&weatherTick()}function mode(){St.matches?(i.scrollTop=0,t("cal").hidden||t("kclose").click()):read("theme")||theme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tick()}St.addEventListener("change",mode),document.addEventListener("DOMContentLoaded",mode),addEventListener("online",()=>{Nt="",tick()}),document.addEventListener("visibilitychange",()=>{document.hidden||tick()}),setInterval(()=>{document.hidden||tick()},1e4),mode();const Tt=matchMedia("(prefers-reduced-motion: reduce)"),Dt=()=>St.matches,jt=t("zoomstage"),Pt=t("enlarge"),zt=t("gauges");let It,Ht,Rt,Ot,$t=0,Ft=!0,Wt=0,meterFailure=null,meterState="";const qt=Boolean((a.captureStream||a.mozCaptureStream)&&window.AudioContext);function copySong(){t("relay").innerHTML=n.innerHTML,t("relay").setAttribute("aria-label",n.getAttribute("aria-label")),t("zoomname").innerHTML="<b></b><small></small>",t("zoomname").firstChild.textContent=shortName(o.textContent)||"رادیو جاودان",t("zoomname").lastChild.textContent=t("ar").textContent}const Zt=new MutationObserver(copySong);for(const ue of[o,n,t("ar")])Zt.observe(ue,{childList:!0,subtree:!0,characterData:!0});t("relay").onclick=()=>n.click();const Bt={};function loadPart(t){return window["jav_"+t]?Promise.resolve():Bt[t]??=new Promise((e,a)=>{const n=document.createElement("script");n.src=t+".js?v="+(t==="hls-meter"?"resume-v3":"square-dials-v1"),n.onload=e,n.onerror=()=>{delete Bt[t],a()},document.head.append(n)})}
+function tick(){if(!window.__cal)return;const a=new Date,n=window.__cal,r=n.todayJ(),o=n.d2j(r);if(t("localtime").textContent=z(a),t("irantime").textContent=e(_t.format(a)),St.matches&&!read("theme")){const{rise:t,set:e}=n.sun(a,Et),r=60*a.getHours()+a.getMinutes();theme(r<t||r>=e?"dark":"light")}if(r!==Nt){Nt=r,t("persian").textContent=e(o.jd)+" "+n.JMF[o.jm-1]+" "+e(o.jy),t("weekday").textContent=n.WD[a.getDay()],t("greg").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(a);const i=n.j2d(o.jy,9,30)-r,s=n.j2d(o.jy+1,1,1)-r;t("till").textContent=i>0&&i<=45?e(i)+" روز تا یلدا":s>0&&s<=100?e(s)+" روز تا نوروز":"",t("occasion").textContent="",Promise.resolve(n.loadEV()).then(()=>{Nt===r&&(t("occasion").textContent=n.events(r).list[0]?.t||"")})}d.weather&&weatherTick()}function mode(){St.matches?(i.scrollTop=0,t("cal").hidden||t("kclose").click()):read("theme")||theme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tick()}St.addEventListener("change",mode),document.addEventListener("DOMContentLoaded",mode),addEventListener("online",()=>{Nt="",tick()}),document.addEventListener("visibilitychange",()=>{document.hidden||tick()}),setInterval(()=>{document.hidden||tick()},1e4),mode();const Tt=matchMedia("(prefers-reduced-motion: reduce)"),Dt=()=>St.matches,jt=t("zoomstage"),Pt=t("enlarge"),zt=t("gauges");let It,Ht,Rt,Ot,$t=0,Ft=!0,Wt=0,meterFailure=null,meterState="";const qt=Boolean((a.captureStream||a.mozCaptureStream)&&window.AudioContext);function copySong(){t("relay").innerHTML=n.innerHTML,t("relay").setAttribute("aria-label",n.getAttribute("aria-label")),t("zoomname").innerHTML="<b></b><small></small>",t("zoomname").firstChild.textContent=shortName(o.textContent)||"رادیو جاودان",t("zoomname").lastChild.textContent=t("ar").textContent}const Zt=new MutationObserver(copySong);for(const ue of[o,n,t("ar")])Zt.observe(ue,{childList:!0,subtree:!0,characterData:!0});t("relay").onclick=()=>n.click();const Bt={};function loadPart(t){return window["jav_"+t]?Promise.resolve():Bt[t]??=new Promise((e,a)=>{const n=document.createElement("script");n.src=t+".js?v="+(t==="hls-meter"?"resume-v3":"studio-v1"),n.onload=e,n.onerror=()=>{delete Bt[t],a()},document.head.append(n)})}
 function canReadSegments() {
     return !qt && !!window.OfflineAudioContext && !!navigator.serviceWorker?.controller &&
         (!m || p?.id === "auto");
@@ -713,144 +753,247 @@ function measure() {
     } catch { noSignal(); }
 }
 
-function sweepHand(t,e){let a=0;function n(){const r=Date.now()%6e4*.006;t.setAttribute("transform","rotate("+r+" "+e+" "+e+")"),a=requestAnimationFrame(n)}return{start(){a||Tt.matches||document.hidden||n()},stop(){cancelAnimationFrame(a),a=0}}}function indices(){return'<g class="goldHours">'+[0,90,270].map(t=>`<g transform="rotate(${t} 150 150)"><path d="M146 20H154L153 57H147Z" fill="var(--index)" stroke="var(--indexEdge)" stroke-width=".85"/><path d="M147 21H150V55H148Z" fill="var(--indexLight)"/></g>`).join("")+"</g>"}
-function bezel(id) {
-    const finishes = `<defs>
-      <linearGradient id="gold${id}" x1="18%" y1="0%" x2="83%" y2="100%">
-        <stop stop-color="#5c492f"/><stop offset=".15" stop-color="#fff4cb"/>
-        <stop offset=".28" stop-color="#b29460"/><stop offset=".56" stop-color="#4c3920"/>
-        <stop offset=".82" stop-color="#e8c78c"/><stop offset=".9" stop-color="#fff2c9"/>
-        <stop offset="1" stop-color="#76552b"/>
-      </linearGradient>
-      <linearGradient id="case${id}" x1="17%" y1="0%" x2="89%" y2="100%">
-        <stop stop-color="#806944"/><stop offset=".13" stop-color="#e7d0a0"/>
-        <stop offset=".25" stop-color="#a88d60"/><stop offset=".46" stop-color="#564332"/>
-        <stop offset=".66" stop-color="#8d764f"/><stop offset=".82" stop-color="#bba075"/>
-        <stop offset=".90" stop-color="#e6cd9d"/><stop offset="1" stop-color="#635038"/>
-      </linearGradient>
-      <pattern id="brush${id}" width="2" height="3" patternUnits="userSpaceOnUse">
-        <path d="M0 .5H2" stroke="#ffedc8" stroke-opacity=".19" stroke-width=".3"/>
-        <path d="M0 2.1H2" stroke="#1e160e" stroke-opacity=".25" stroke-width=".45"/>
-      </pattern>
-    </defs>`;
-    return finishes + `
-      <circle cx="150" cy="150" r="149" fill="#241c14" stroke="#312619"/>
-      <circle class="instrument-case" cx="150" cy="150" r="146.5" fill="url(#case${id})"/>
-      <circle cx="150" cy="150" r="145" fill="url(#brush${id})" opacity=".6"/>
-      <circle cx="150" cy="150" r="142" fill="none" stroke="#efd8a2" stroke-width="1.1"/>
-      <circle cx="150" cy="150" r="139" fill="#31261a" stroke="url(#gold${id})" stroke-width="2.4"/>
-      <circle class="instrument-face" cx="150" cy="150" r="135.5" fill="#000" stroke="#6c5030" stroke-opacity=".6"/>
-    `;
+// The coordinate frames below are projected from the Canva scene's orthographic camera.
+const studioWidth = 1400, studioHeight = 389;
+const studioLayout = {
+    "left": {
+        "box": [
+            68.152,
+            50.312,
+            435.509,
+            322.524
+        ],
+        "needle": [
+            143.732,
+            0.072,
+            0.0,
+            143.479,
+            285.842,
+            274.426
+        ],
+        "shadow": [
+            143.732,
+            0.072,
+            0.0,
+            143.479,
+            287.652,
+            276.255
+        ],
+        "peak": [
+            359.241,
+            333.749
+        ],
+        "label": [
+            285.938,
+            333.712
+        ]
+    },
+    "right": {
+        "box": [
+            896.049,
+            50.726,
+            435.508,
+            322.524
+        ],
+        "needle": [
+            143.732,
+            0.072,
+            0.0,
+            143.479,
+            1113.739,
+            274.84
+        ],
+        "shadow": [
+            143.732,
+            0.072,
+            0.0,
+            143.479,
+            1115.549,
+            276.668
+        ],
+        "peak": [
+            1187.138,
+            334.162
+        ],
+        "label": [
+            1113.835,
+            334.125
+        ]
+    },
+    "center": {
+        "box": [
+            573.288,
+            64.359,
+            252.969,
+            252.65
+        ],
+        "needle": [
+            143.732,
+            0.072,
+            0.0,
+            143.479,
+            699.669,
+            191.424
+        ],
+        "tehran": [
+            143.732,
+            0.072,
+            0.0,
+            143.479,
+            699.701,
+            239.696
+        ]
+    }
+};
 
+function studioFrame(name, content) {
+    return `<g transform="matrix(${name.join(" ")})">${content}</g>`;
 }
 
-function hub(t,e){return`<g transform="translate(150 ${e})"><circle cy="2" r="10" fill="#140d05" opacity=".45"/><circle r="9" fill="url(#gold${t})" stroke="#4c3a1e" stroke-width="1"/><circle r="5.7" fill="#112922"/><circle r="3" fill="url(#gold${t})"/></g>`}function iranSub(t){return`<g class="iranSub"><circle cx="150" cy="218" r="51" fill="#000" opacity=".25"/><circle cx="150" cy="218" r="49" fill="#000" stroke="var(--subGold)" stroke-width="3.5"/>\n <circle cx="150" cy="218" r="45" stroke="#e7cea1" stroke-width=".7" stroke-opacity=".48" fill="none"/>\n <text x="150" y="244" text-anchor="middle" fill="#ffebc4">TEHRAN</text>\n <g stroke-linejoin="round" stroke="#0b1712" stroke-width="1.2"><g id="${t}th"><path d="M146.1 222L146.8 196L150 190L153.2 196L153.9 222Z" fill="#ffd27c"/></g><g id="${t}tm"><path d="M147.4 223L148 182L150 177L152 182L152.6 223Z" fill="#fff"/></g></g>\n <circle cx="150" cy="218" r="4.4" fill="#f7cb80" stroke="#0c1b18" stroke-width="1.4"/></g>`}function iranHands(e,a){const[n,r]=_t.format(e).split(":").map(Number),o=r+e.getSeconds()/60;for(const[e,r]of[["th",30*n+o/2],["tm",6*o]])t(a+e).setAttribute("transform","rotate("+r+" 150 218)")}const Jt={bezel:bezel,hub:hub,indices:indices,iranSub:iranSub,iranHands:iranHands,sweepHand:sweepHand,$:t,fa:e,hm:z,read:read,save:save,car:Dt,reduced:Tt,measure:measure,weather:weatherTick,weatherView:weatherView,sun:()=>window.__cal?.sun(new Date,Et),data:()=>Mt,clean:P,shortName:shortName};function radial(t,e,a=150){const n=Math.PI*t/180;return[150+Math.sin(n)*e,a-Math.cos(n)*e]}function stroke(t,e,a,n,r=150,o="currentColor"){return'<path d="M'+radial(t,e,r)+"L"+radial(t,a,r)+'" stroke="'+o+'" stroke-width="'+n+'"/>'}function lettering(t,e,a,n=24,r="currentColor"){return'<text x="'+t+'" y="'+e+'" text-anchor="middle" fill="'+r+'" font-size="'+n+'" font-weight="700">'+a+"</text>"}const Ut=t=>114*Math.min(1,Math.max(0,t/10**.15))-57;
-const vuPivot = 196;
-
-function vuArtwork(id, channel) {
-    const scaleLabels = new Set([-20, -10, -7, -5, -3, 0, 3]);
-    const scale = [[], []];
-    for (let db = -20; db <= 3; db++) {
-        if (db < -10 && db % 2) continue;
-        const major = scaleLabels.has(db);
-        const angle = Ut(10 ** (db / 20));
-        const section = scale[Number(db > 0)];
-        section.push(stroke(angle, major ? 116 : 121, 128, major ? 1.9 : 1.15, vuPivot));
-        if (major) {
-            const [numberX, y] = radial(angle, 146, vuPivot);
-            const x = Math.max(41, Math.min(259, numberX));
-            section.push(lettering(x, y + 5, db > 0 ? "+3" : String(db).replace("-", "−"), 16));
-        }
-    }
-    const zero = Ut(1);
-    const arc = (from, to, radius, width) =>
-        `<path d="M${radial(from, radius, vuPivot)}A${radius} ${radius} 0 0 1 ${radial(to, radius, vuPivot)}" stroke="currentColor" stroke-width="${width}"/>`;
-    const reflection = `url(#vu-glass-${id})`;
-    return `
-      <defs>
-        <linearGradient id="vu-metal-${id}" x1="0" x2=".21" y1="0" y2="1">
-          <stop stop-color="#6b6254"/><stop offset=".15" stop-color="#35312c"/>
-          <stop offset=".45" stop-color="#211e1a"/><stop offset=".83" stop-color="#121110"/>
-          <stop offset="1" stop-color="#544b3f"/>
-        </linearGradient>
-        <radialGradient id="vu-paper-${id}" cx=".51" cy=".88" r=".87">
-          <stop class="vu-lamp-core"/><stop class="vu-lamp-paper" offset=".46"/>
-          <stop class="vu-lamp-edge" offset="1"/>
-        </radialGradient>
-        <radialGradient id="vu-bulb-${id}" cx=".5" cy="1" r="1">
-          <stop stop-color="#fffcc9" stop-opacity=".78"/><stop offset=".49" stop-color="#ffe092" stop-opacity=".18"/>
-          <stop offset="1" stop-color="#ffb33f" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="vu-glass-${id}" x1="0" x2=".36" y1="0" y2="1">
-          <stop stop-color="#fffbef" stop-opacity=".42"/><stop offset=".42" stop-color="#fff6e2" stop-opacity=".11"/>
-          <stop offset="1" stop-color="#fff6e2" stop-opacity="0"/>
-        </linearGradient>
-        <pattern id="vu-grain-${id}" width="3" height="4" patternUnits="userSpaceOnUse">
-          <path d="M0 .5H3M0 2.5H2" stroke="#fff8e2" stroke-opacity=".2" stroke-width=".36"/>
-          <path d="M.5 1.5h1m.7 2h.6" stroke="#1d1007" stroke-opacity=".49" stroke-width=".42"/>
-        </pattern>
-        <clipPath id="vu-window-${id}"><rect x="23" y="30" width="254" height="169" rx="4"/></clipPath>
-      </defs>
-      <rect x="1" y="1" width="298" height="298" rx="20" fill="#161411" stroke="#171512"/>
-      <rect x="3.5" y="3.5" width="293" height="293" rx="17" fill="url(#vu-metal-${id})" stroke="#968068" stroke-width=".75"/>
-      <rect x="5" y="5" width="290" height="290" rx="15" fill="url(#vu-grain-${id})" opacity=".45"/>
-      <rect x="13" y="19" width="274" height="190" rx="11" fill="#0a0806" stroke="#777066"/>
-      <rect x="17" y="24" width="266" height="180" rx="8" fill="#28190f" stroke="#040302" stroke-width="2.6"/>
-      <g clip-path="url(#vu-window-${id})">
-        <rect class="instrument-face" x="23" y="30" width="254" height="169" rx="4" fill="url(#vu-paper-${id})"/>
-        <rect x="23" y="30" width="254" height="169" fill="url(#vu-grain-${id})" opacity=".24"/>
-        <ellipse cx="80" cy="173" rx="56" ry="38" fill="url(#vu-bulb-${id})"/>
-        <ellipse cx="221" cy="173" rx="54" ry="35" fill="url(#vu-bulb-${id})"/>
-        <g class="vu-print">${scale[0].join("")}${arc(-57, zero, 115, 2)}
-          ${lettering(150, 149, "VU", 20)}
-          <path d="M116 166h14m40 0h14" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/>
-        </g>
-        <g class="vu-red-scale">${scale[1].join("")}${arc(zero, 57, 115, 4.5)}</g>
-        <g class="pin" opacity="0">
-          <path d="M149 63L150.45 63L152.2 202H147.8Z" fill="currentColor" />
-          <path d="M149 64h.55L149.2 195h-1.2Z" fill="#ffb47a" opacity=".62"/>
-        </g>
-        <path d="M23 192H122Q150 171 178 192H277V199H23Z" fill="#20160e"/>
-        <circle cx="150" cy="196" r="4.1" fill="#815332" stroke="#110d09" stroke-width="1.8"/>
-        <path d="M23 30H277v15C220 49 123 34 23 73Z" fill="${reflection}" opacity=".44"/>
-        <path d="M26 32v158m248-154v156M27 34h246" fill="none" stroke="${reflection}" stroke-width="3"/>
-        <path d="M26 190v6h248v-6" fill="none" stroke="#fff0b4" stroke-opacity=".48" stroke-width="1.5"/>
-      </g>
-      <rect x="22" y="29" width="256" height="171" rx="5.4" fill="none" stroke="#170e08" stroke-opacity=".72" stroke-width="2"/>
-      <path d="M19 221h262m-262 2h262" stroke="#8c7355" stroke-opacity=".31" stroke-width=".8"/>
-      <g fill="#3f372d" stroke="#837161" stroke-width=".85">
-        <circle cx="33" cy="250" r="6"/><circle cx="267" cy="250" r="6"/>
-      </g>
-      <path d="m30 250 6-1m228 1 6-1" stroke="#15110e" stroke-width="1.5" stroke-linecap="round"/>
-      <g class="vu-channel">${lettering(150, 253, channel, 29)}</g>
-      <circle cx="226" cy="247" r="5.9" fill="#1b0e0a" stroke="#5a3728"/>
-      <circle cx="226" cy="247" r="4.2" class="peak" opacity="0"/>
-      <text class="vu-status" x="150" y="281" text-anchor="middle" direction="rtl"></text>`;
+function studioHand(id, length, width, color, tail = .09) {
+    return `<g id="${id}" class="studio-clock-hand" fill="${color}">
+      <path d="M${-width} ${tail} L${-width * .55} -.12 L-.002 ${-length} H.002 L${width * .55} -.12 L${width} ${tail}Z"/>
+      <path d="M0 ${tail} V${-length} L${width * .55} -.12 L${width} ${tail}Z" fill="#ffebba" opacity=".22"/>
+    </g>`;
 }
 
-function drawInstrument(button, channel) {
-    let face = '<svg aria-hidden="true" viewBox="0 0 300 300" fill="none">';
-    if (channel) {
-        face += vuArtwork(button.id, channel);
-    } else {
-        face += bezel(button.id) + indices() + iranSub("") + `<g id="lh" class="hand">
-          <path d="M150 83L154.5 146L152 163H148L145.5 146Z"/>
-          <path d="M150 83L154.5 146L152 163H150Z" fill="var(--glint)"/>
-        </g><g id="lm" class="hand">
-          <path d="M150 37L153 146L151.5 165H148.5L147 146Z"/>
-          <path d="M150 37L153 146L151.5 165H150Z" fill="var(--glint)"/>
-        </g><g id="ls">
-          <path d="M149 178V37L146 42L150 19L154 42L151 37V178L155 184V191L150 186L145 191V184Z"/>
-        </g>`;
+function studioClockHands(prefix = "") {
+    const {needle, tehran} = studioLayout.center;
+    return studioFrame(needle,
+        studioHand(prefix + "lh", .38, .023, "#edce9a") +
+        studioHand(prefix + "lm", .546, .014, "#fff0ca") +
+        studioHand(prefix + "ls", .668, .0065, "#b53526") +
+        '<circle r=".037" fill="#743e26" stroke="#d7b685" stroke-width=".013"/><circle r=".012" fill="#e8c189"/>'
+    ) + studioFrame(tehran,
+        studioHand(prefix + "th", .077, .0065, "#ebcf9d", .011) +
+        studioHand(prefix + "tm", .116, .0045, "#fff0cc", .013) +
+        '<circle r=".01" fill="#dfbb7b"/>'
+    );
+}
+
+function studioDial() {
+    return `<svg viewBox="${studioLayout.center.box.join(" ")}" aria-hidden="true">
+      <g class="analog">${studioClockHands("big")}</g>
+    </svg>`;
+}
+
+function studioClockTime(date, prefix = "") {
+    const minutes = date.getMinutes() + date.getSeconds()/60;
+    const [tehranHour, tehranMinute] = _t.format(date).split(":").map(Number);
+    const iranMinutes = tehranMinute + date.getSeconds()/60;
+    for (const [hand, degree] of [
+        ["lh", 30*date.getHours() + minutes/2], ["lm", 6*minutes],
+        ["th", 30*tehranHour + iranMinutes/2], ["tm", 6*iranMinutes],
+    ]) t(prefix + hand).setAttribute("transform", `rotate(${degree})`);
+    if (Tt.matches) t(prefix + "ls").setAttribute("transform", `rotate(${6*date.getSeconds()})`);
+}
+
+function sweepHand(hand, center) {
+    let frame = 0;
+    function draw() {
+        hand.setAttribute("transform", `rotate(${Date.now()%60000*.006} ${center} ${center})`);
+        frame = requestAnimationFrame(draw);
     }
-    if (!channel) face += hub(button.id, 150);
-    face += "</svg>";
-    button.innerHTML = face + '<span class="reader"></span>';
+    return {
+        start() { if (!frame && !Tt.matches && !document.hidden) draw(); },
+        stop() { cancelAnimationFrame(frame); frame = 0; },
+    };
+}
+
+const meterNeedle = "M-.016 .093L-.009 -.17L-.004 -.934H.004L.009 -.17L.016 .093Z";
+function studioMeterFace({needle, shadow, peak, label}) {
+    return studioFrame(shadow,
+        `<g class="studio-needle-shadow" opacity="0"><path d="${meterNeedle}" fill="#321207"/></g>`
+    ) + studioFrame(needle,
+        `<g class="pin" opacity="0">
+          <path d="${meterNeedle}" fill="#982d20" stroke="#672016" stroke-width=".003"/>
+          <path d="M-.002 -.926L-.005 -.17L-.012 .07" fill="none" stroke="#e87957" stroke-opacity=".78" stroke-width=".004"/>
+        </g>`
+    ) + `
+      <circle class="peak" fill="#ff5b48" cx="${peak[0]}" cy="${peak[1]}" r="4.8" opacity="0"/>
+      <text class="vu-status" x="${label[0]}" y="${label[1]+27}" text-anchor="middle" direction="rtl"></text>`;
+}
+
+function drawInstrument(button) {
+    const item = studioLayout[button.id];
+    const [left, top, width, height] = item.box;
+    Object.assign(button.style, {
+        left: `${left / studioWidth * 100}%`,
+        top: `${top / studioHeight * 100}%`,
+        width: `${width / studioWidth * 100}%`,
+        height: `${height / studioHeight * 100}%`,
+    });
+
+    button.style.setProperty("--studio-crop-ratio", `${width} / ${height}`);
+    button.style.setProperty("--studio-crop-size", `${studioWidth / width * 100}% ${studioHeight / height * 100}%`);
+    button.style.setProperty("--studio-crop-position",
+        `${left / (studioWidth - width) * 100}% ${top / (studioHeight - height) * 100}%`);
+    const face = button.id === "center" ? studioClockHands() : studioMeterFace(item);
+    button.innerHTML = `<svg aria-hidden="true" viewBox="${item.box.join(" ")}">${face}</svg><span class="reader"></span>`;
     button.lastChild.textContent = button.getAttribute("aria-label");
     button.removeAttribute("aria-label");
 }
 
-drawInstrument(t("center"));const Vt=["left","right"].map((e,a)=>{const n=t(e);return drawInstrument(n,a?"R":"L"),{b:n,p:n.querySelector(".pin"),light:n.querySelector(".peak"),label:n.lastChild.textContent,status:n.querySelector(".vu-status"),x:0,v:0,peak:0}}),Gt=sweepHand(t("ls"),150);function clockTick(){const a=new Date,n=a.getMinutes()+a.getSeconds()/60;iranHands(a,"");for(const[e,r]of[["lh",30*a.getHours()+n/2],["lm",6*n]])t(e).setAttribute("transform","rotate("+r+" 150 150)");t("center").lastChild.textContent="ساعت اینجا "+z(a)+"، تهران "+e(_t.format(a))+"، بزرگ‌نمایی"}const Qt={rest(){for(const t of Vt)t.x=t.v=t.peak=0,t.p.setAttribute("opacity",0),t.light.setAttribute("opacity",0)},sample(t,e,a,n){Vt.forEach((a,r)=>{const[o,i]=t[r],s=Math.min(1.435,o*10**.9),c=a.x-s,l=(a.v+10.8*c)/8.1,d=e/1e3,u=Math.cos(8.1*d),h=Math.sin(8.1*d),p=Math.exp(-10.8*d);a.x=s+p*(c*u+l*h),a.v=p*(a.v*u-(10.8*l+8.1*c)*h),n||(a.p.setAttribute("opacity",1),a.p.setAttribute("transform","rotate("+Ut(a.x).toFixed(2)+" 150 "+vuPivot+")")),a.peak=i>.89?1:a.peak*Math.exp(-e/350),a.light.setAttribute("opacity",n?0:a.peak.toFixed(2))})}};
+const Jt = {
+    studioDial, studioClockTime, sweepHand, $:t, fa:e, hm:z, read, save, car:Dt,
+    reduced:Tt, measure, weather:weatherTick, weatherView, sun:()=>window.__cal?.sun(new Date,Et),
+    data:()=>Mt, clean:P, shortName
+};
+
+drawInstrument(t("center"));
+const Vt = ["left","right"].map(id => {
+    const button = t(id);
+    drawInstrument(button);
+    return {
+        b:button, p:button.querySelector(".pin"), shadow:button.querySelector(".studio-needle-shadow"),
+        light:button.querySelector(".peak"), label:button.lastChild.textContent,
+        status:button.querySelector(".vu-status"), x:0, v:0, peak:0,
+    };
+});
+const Gt = sweepHand(t("ls"), 0);
+
+function clockTick() {
+    const now = new Date();
+    studioClockTime(now);
+    t("center").lastChild.textContent = "ساعت اینجا " + z(now) + "، تهران " + e(_t.format(now)) + "، بزرگ‌نمایی";
+}
+
+const vuScaleTop = 10 ** .15;
+const Qt = {
+    rest() {
+        for (const meter of Vt) {
+            meter.x = meter.v = meter.peak = 0;
+            for (const element of [meter.p, meter.shadow, meter.light]) element.setAttribute("opacity", 0);
+        }
+    },
+    sample(levels, elapsed, _now, still) {
+        const duration = elapsed / 1000;
+        const decay = Math.exp(-10.8*duration);
+        const cosine = Math.cos(8.1*duration);
+        const sine = Math.sin(8.1*duration);
+        for (const [index, meter] of Vt.entries()) {
+            const [rms, peak] = levels[index];
+            const target = Math.min(1.435, rms * 10 ** .9);
+            const error = meter.x - target;
+            const velocity = (meter.v + 10.8*error) / 8.1;
+            meter.x = target + decay * (error*cosine + velocity*sine);
+            meter.v = decay * (meter.v*cosine - (10.8*velocity + 8.1*error)*sine);
+
+            if (!still) {
+                const amplitude = Math.max(.1, Math.min(vuScaleTop, meter.x));
+                const angle = 124 * (amplitude - .1) / (vuScaleTop - .1) - 62;
+                for (const [element, opacity] of [[meter.p, 1], [meter.shadow, .27]]) {
+                    element.setAttribute("opacity", opacity);
+                    element.setAttribute("transform", `rotate(${angle.toFixed(2)})`);
+                }
+            }
+            meter.peak = peak > .89 ? 1 : meter.peak * Math.exp(-elapsed/350);
+            meter.light.setAttribute("opacity", still ? 0 : meter.peak.toFixed(2));
+        }
+    },
+};
+
+
 function availability() {
     if (unavailableMeterReason()) clearAudio();
     else if (meterState !== "active") renderMeterState(m && !a.paused ? "waiting" : "idle");
@@ -859,4 +1002,4 @@ function noSignal() {
     meterFailure = a.currentSrc || a.src || "";
     clearAudio();
 }
-function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function thaw(){!document.hidden&&t("cal").hidden&&(clearInterval(Rt),!$t&&Ft&&(Gt.start(),clockTick(),Rt=setInterval(clockTick,1e3)),It?.resume(),measure())}function returnRadio(){Wt++,freeze(),It?.close(),It=null,1===$t&&(zt.prepend(t("left")),zt.append(t("right"))),$t=0,Pt.hidden=!0,delete i.dataset.zoom;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!1;t("keys").inert=!1,Ot?.isConnected&&Ot.focus({preventScroll:!0}),thaw()}async function expand(e,a){if($t)return returnRadio();const n=++Wt;if(2===e)try{await loadPart("clock")}catch{return void alert("ساعت بزرگ بارگیری نشد. اتصال اینترنت را بررسی کنید.")}if(n===Wt){Ot=a,freeze(),$t=e,i.dataset.zoom=e;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!0;t("keys").inert=!Dt(),Pt.hidden=!1,t("adjust").hidden=2!==e,copySong(),1===e?jt.append(t("left"),t("right")):It=window.jav_clock(jt,Jt),thaw(),t("back").focus({preventScroll:!0})}}window.returnRadio=returnRadio;for(const{b:he}of Vt)he.onclick=()=>expand(1,he);t("center").onclick=()=>expand(2,t("center")),t("back").onclick=returnRadio,document.addEventListener("keydown",t=>{$t&&"Escape"===t.key&&!document.querySelector("dialog[open]")&&returnRadio()}),St.addEventListener("change",()=>{Wt++,$t&&returnRadio(),i.scrollTop=0}),a.addEventListener("playing",()=>{meterFailure=null;measure()});for(const pe of["pause","emptied","ended","error"])a.addEventListener(pe,clearAudio);Tt.addEventListener("change",()=>{freeze(),availability(),thaw()}),document.addEventListener("visibilitychange",()=>document.hidden?freeze():thaw()),addEventListener("pagehide",freeze),addEventListener("pageshow",t=>{t.persisted&&thaw()}),new MutationObserver(()=>{t("cal").hidden?thaw():freeze()}).observe(t("cal"),{attributes:!0,attributeFilter:["hidden"]}),window.IntersectionObserver&&new IntersectionObserver(t=>{const e=t[0].isIntersecting;e!==Ft&&(Ft=e,$t||(e?thaw():freeze()))}).observe(zt),availability(),thaw();{const me=t("musicOpen"),fe=t("musicSheet"),ge=t("musicApps"),we=[...ge.querySelectorAll("a")],ye={apple:{search:t=>"https://music.apple.com/search?term="+t,hosts:["music.apple.com"],track:/^\/[a-z]{2}\/(?:album|song)\//},soundcloud:{search:t=>"https://soundcloud.com/search/sounds?q="+t,hosts:["soundcloud.com"],track:/^\/[\w-]+\/(?!sets(?:\/|$))[\w-]+\/?$/},spotify:{search:t=>"https://open.spotify.com/search/"+t,hosts:["open.spotify.com"],track:/^\/(?:intl-[a-z-]+\/)?track\/[a-z0-9]{22}\/?$/i},amazon:{search:t=>"https://music.amazon.com/search/"+t,hosts:["music.amazon.com","music.amazon.de","music.amazon.co.uk","music.amazon.fr","music.amazon.it"],track:/^\/(?:tracks\/[A-Z0-9]+\/?$|albums\/[A-Z0-9]+\/?$)/i},youtube:{search:t=>"https://music.youtube.com/search?q="+t,hosts:["music.youtube.com"],track:/^\/watch$/},shazam:{search:()=>"https://www.shazam.com/",hosts:["www.shazam.com","shazam.com"],track:/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?song\/\d+(?:\/[^/]+)?\/?$/i}};function searchTrack(t,e){if(!t||"string"!=typeof t.title||"string"!=typeof t.artist)return null;const a=shortName(t.title),n=P(t.artist),r=t=>t.toLowerCase().replace(/[\s\u200c\u200e\u200f|]+/g,""),o=r(n);return!a||!o||["رادیوجاودان","radiojavdan","رادیوجاودانradiojavdan","radiojavdanرادیوجاودان","unknown","ناشناس","نامشخص"].includes(o)||r(a)===o||r(a)===r(P(e))||/^شناسهٔ?\s+رادیو/.test(a)?null:{title:a,artist:n,links:t.custom_fields?.music_links}}function exactTrackUrl(t,e){try{const a="string"==typeof e?JSON.parse(e):e,n=new URL(a?.[t]),r=ye[t];return"https:"!==n.protocol||n.port||n.username||n.password||!r.hosts.includes(n.hostname)||!r.track.test(n.pathname)?"":"youtube"!==t||/^[\w-]{11}$/.test(n.searchParams.get("v")||"")?"apple"===t&&n.pathname.includes("/album/")&&!/^\d+$/.test(n.searchParams.get("i")||"")?"":n.href:""}catch{return""}}let ve="";function drawMusicLinks(){const e=Mt?.now_playing,a=searchTrack(e?.song,e?.playlist),n=a||(Mt?.song_history||[]).map(t=>searchTrack(t.song,t.playlist)).find(Boolean),r=shortName(e?.song?.title||e?.song?.text||""),o=!a&&r?"در حال پخش: "+r:"",i=JSON.stringify([!!a,o,n]);if(i===ve)return;if(ve=i,t("musicStatus").hidden=!o,t("musicStatus").textContent=o,t("musicEmpty").hidden=!!n,t("musicTrack").hidden=!n,ge.hidden=!n,!n)return;t("musicLabel").textContent=a?"در حال پخش":"آخرین قطعه با نام و هنرمند",t("musicTitle").textContent=n.title,t("musicArtist").textContent=n.artist;const s=new URLSearchParams({q:n.title+" "+n.artist}).toString().slice(2).replace(/\+/g,"%20");for(const t of we){const e=t.dataset.service;t.href=exactTrackUrl(e,n.links)||ye[e].search(s),t.target="_blank",t.rel="noopener noreferrer"}}document.addEventListener("javdan:nowplaying",()=>{fe.open&&drawMusicLinks()}),me.addEventListener("click",()=>{drawMusicLinks();const t=read("music.service");for(const e of we){const a=e.parentElement;a.toggleAttribute("data-recent",e.dataset.service===t),ge.append(a)}const e=ge.querySelector("[data-recent]");e&&ge.prepend(e),fe.showModal(),me.setAttribute("aria-expanded","true"),performance.now()-W>3e3&&loadNP(!0)}),t("musicClose").addEventListener("click",()=>fe.close()),fe.addEventListener("close",()=>me.setAttribute("aria-expanded","false"));for(const be of we)be.addEventListener("click",()=>save("music.service",be.dataset.service));St.addEventListener("change",t=>{t.matches&&fe.open&&fe.close()})}artwork(R),timeline(),loadNP(),scheduleDay(),"1"===new URLSearchParams(location.search).get("play")&&n.focus(),"serviceWorker"in navigator&&"file:"!==location.protocol&&navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{})}</script> <script src="cal.js" defer></script> </body> </html>
+function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function thaw(){!document.hidden&&t("cal").hidden&&(clearInterval(Rt),($t===1||!$t&&Ft)&&(Gt.start(),clockTick(),Rt=setInterval(clockTick,1e3)),It?.resume(),measure())}function returnRadio(){Wt++,freeze(),It?.close(),It=null,1===$t&&t("console").prepend(zt),$t=0,Pt.hidden=!0,delete i.dataset.zoom;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!1;t("keys").inert=!1,Ot?.isConnected&&Ot.focus({preventScroll:!0}),thaw()}async function expand(e,a){if($t)return returnRadio();const n=++Wt;if(2===e)try{await loadPart("clock")}catch{return void alert("ساعت بزرگ بارگیری نشد. اتصال اینترنت را بررسی کنید.")}if(n===Wt){Ot=a,freeze(),$t=e,i.dataset.zoom=e;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!0;t("keys").inert=!Dt(),Pt.hidden=!1,t("adjust").hidden=2!==e,copySong(),1===e?jt.append(zt):It=window.jav_clock(jt,Jt),thaw(),t("back").focus({preventScroll:!0})}}window.returnRadio=returnRadio;for(const{b:he}of Vt)he.onclick=()=>expand(1,he);t("center").onclick=()=>expand(2,t("center")),t("back").onclick=returnRadio,document.addEventListener("keydown",t=>{$t&&"Escape"===t.key&&!document.querySelector("dialog[open]")&&returnRadio()}),St.addEventListener("change",()=>{Wt++,$t&&returnRadio(),i.scrollTop=0}),a.addEventListener("playing",()=>{meterFailure=null;measure()});for(const pe of["pause","emptied","ended","error"])a.addEventListener(pe,clearAudio);Tt.addEventListener("change",()=>{freeze(),availability(),thaw()}),document.addEventListener("visibilitychange",()=>document.hidden?freeze():thaw()),addEventListener("pagehide",freeze),addEventListener("pageshow",t=>{t.persisted&&thaw()}),new MutationObserver(()=>{t("cal").hidden?thaw():freeze()}).observe(t("cal"),{attributes:!0,attributeFilter:["hidden"]}),window.IntersectionObserver&&new IntersectionObserver(t=>{const e=t[0].isIntersecting;e!==Ft&&(Ft=e,$t||(e?thaw():freeze()))}).observe(zt),availability(),thaw();{const me=t("musicOpen"),fe=t("musicSheet"),ge=t("musicApps"),we=[...ge.querySelectorAll("a")],ye={apple:{search:t=>"https://music.apple.com/search?term="+t,hosts:["music.apple.com"],track:/^\/[a-z]{2}\/(?:album|song)\//},soundcloud:{search:t=>"https://soundcloud.com/search/sounds?q="+t,hosts:["soundcloud.com"],track:/^\/[\w-]+\/(?!sets(?:\/|$))[\w-]+\/?$/},spotify:{search:t=>"https://open.spotify.com/search/"+t,hosts:["open.spotify.com"],track:/^\/(?:intl-[a-z-]+\/)?track\/[a-z0-9]{22}\/?$/i},amazon:{search:t=>"https://music.amazon.com/search/"+t,hosts:["music.amazon.com","music.amazon.de","music.amazon.co.uk","music.amazon.fr","music.amazon.it"],track:/^\/(?:tracks\/[A-Z0-9]+\/?$|albums\/[A-Z0-9]+\/?$)/i},youtube:{search:t=>"https://music.youtube.com/search?q="+t,hosts:["music.youtube.com"],track:/^\/watch$/},shazam:{search:()=>"https://www.shazam.com/",hosts:["www.shazam.com","shazam.com"],track:/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?song\/\d+(?:\/[^/]+)?\/?$/i}};function searchTrack(t,e){if(!t||"string"!=typeof t.title||"string"!=typeof t.artist)return null;const a=shortName(t.title),n=P(t.artist),r=t=>t.toLowerCase().replace(/[\s\u200c\u200e\u200f|]+/g,""),o=r(n);return!a||!o||["رادیوجاودان","radiojavdan","رادیوجاودانradiojavdan","radiojavdanرادیوجاودان","unknown","ناشناس","نامشخص"].includes(o)||r(a)===o||r(a)===r(P(e))||/^شناسهٔ?\s+رادیو/.test(a)?null:{title:a,artist:n,links:t.custom_fields?.music_links}}function exactTrackUrl(t,e){try{const a="string"==typeof e?JSON.parse(e):e,n=new URL(a?.[t]),r=ye[t];return"https:"!==n.protocol||n.port||n.username||n.password||!r.hosts.includes(n.hostname)||!r.track.test(n.pathname)?"":"youtube"!==t||/^[\w-]{11}$/.test(n.searchParams.get("v")||"")?"apple"===t&&n.pathname.includes("/album/")&&!/^\d+$/.test(n.searchParams.get("i")||"")?"":n.href:""}catch{return""}}let ve="";function drawMusicLinks(){const e=Mt?.now_playing,a=searchTrack(e?.song,e?.playlist),n=a||(Mt?.song_history||[]).map(t=>searchTrack(t.song,t.playlist)).find(Boolean),r=shortName(e?.song?.title||e?.song?.text||""),o=!a&&r?"در حال پخش: "+r:"",i=JSON.stringify([!!a,o,n]);if(i===ve)return;if(ve=i,t("musicStatus").hidden=!o,t("musicStatus").textContent=o,t("musicEmpty").hidden=!!n,t("musicTrack").hidden=!n,ge.hidden=!n,!n)return;t("musicLabel").textContent=a?"در حال پخش":"آخرین قطعه با نام و هنرمند",t("musicTitle").textContent=n.title,t("musicArtist").textContent=n.artist;const s=new URLSearchParams({q:n.title+" "+n.artist}).toString().slice(2).replace(/\+/g,"%20");for(const t of we){const e=t.dataset.service;t.href=exactTrackUrl(e,n.links)||ye[e].search(s),t.target="_blank",t.rel="noopener noreferrer"}}document.addEventListener("javdan:nowplaying",()=>{fe.open&&drawMusicLinks()}),me.addEventListener("click",()=>{drawMusicLinks();const t=read("music.service");for(const e of we){const a=e.parentElement;a.toggleAttribute("data-recent",e.dataset.service===t),ge.append(a)}const e=ge.querySelector("[data-recent]");e&&ge.prepend(e),fe.showModal(),me.setAttribute("aria-expanded","true"),performance.now()-W>3e3&&loadNP(!0)}),t("musicClose").addEventListener("click",()=>fe.close()),fe.addEventListener("close",()=>me.setAttribute("aria-expanded","false"));for(const be of we)be.addEventListener("click",()=>save("music.service",be.dataset.service));St.addEventListener("change",t=>{t.matches&&fe.open&&fe.close()})}artwork(R),timeline(),loadNP(),scheduleDay(),"1"===new URLSearchParams(location.search).get("play")&&n.focus(),"serviceWorker"in navigator&&"file:"!==location.protocol&&navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{})}</script> <script src="cal.js" defer></script> </body> </html>
