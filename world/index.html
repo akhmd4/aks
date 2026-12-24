@@ -496,8 +496,57 @@ async function scheduleDay() {
 }
 setInterval(scheduleDay, 30000);
 function tick(){if(!window.__cal)return;const a=new Date,n=window.__cal,r=n.todayJ(),o=n.d2j(r);if(t("localtime").textContent=z(a),t("irantime").textContent=e(_t.format(a)),St.matches&&!read("theme")){const{rise:t,set:e}=n.sun(a,Et),r=60*a.getHours()+a.getMinutes();theme(r<t||r>=e?"dark":"light")}if(r!==Nt){Nt=r,t("persian").textContent=e(o.jd)+" "+n.JMF[o.jm-1]+" "+e(o.jy),t("weekday").textContent=n.WD[a.getDay()],t("greg").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(a);const i=n.j2d(o.jy,9,30)-r,s=n.j2d(o.jy+1,1,1)-r;t("till").textContent=i>0&&i<=45?e(i)+" روز تا یلدا":s>0&&s<=100?e(s)+" روز تا نوروز":"",t("occasion").textContent="",Promise.resolve(n.loadEV()).then(()=>{Nt===r&&(t("occasion").textContent=n.events(r).list[0]?.t||"")})}d.weather&&weatherTick()}function mode(){St.matches?(i.scrollTop=0,t("cal").hidden||t("kclose").click()):read("theme")||theme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tick()}St.addEventListener("change",mode),document.addEventListener("DOMContentLoaded",mode),addEventListener("online",()=>{Nt="",tick()}),document.addEventListener("visibilitychange",()=>{document.hidden||tick()}),setInterval(()=>{document.hidden||tick()},1e4),mode();const Tt=matchMedia("(prefers-reduced-motion: reduce)"),Dt=()=>St.matches,jt=t("zoomstage"),Pt=t("enlarge"),zt=t("gauges");let It,Ht,Rt,Ot,$t=0,Ft=!0,Wt=0,meterFailure=null,meterState="";const qt=Boolean((a.captureStream||a.mozCaptureStream)&&window.AudioContext);function copySong(){t("relay").innerHTML=n.innerHTML,t("relay").setAttribute("aria-label",n.getAttribute("aria-label")),t("zoomname").innerHTML="<b></b><small></small>",t("zoomname").firstChild.textContent=shortName(o.textContent)||"رادیو جاودان",t("zoomname").lastChild.textContent=t("ar").textContent}const Zt=new MutationObserver(copySong);for(const ue of[o,n,t("ar")])Zt.observe(ue,{childList:!0,subtree:!0,characterData:!0});t("relay").onclick=()=>n.click();const Bt={};function loadPart(t){return window["jav_"+t]?Promise.resolve():Bt[t]??=new Promise((e,a)=>{const n=document.createElement("script");n.src=t+".js?v=square-dials-v1",n.onload=e,n.onerror=()=>{delete Bt[t],a()},document.head.append(n)})}
+function canReadSegments() {
+    return !qt && !!window.OfflineAudioContext && !!navigator.serviceWorker?.controller &&
+        (!m || p?.id === "auto");
+}
+
+let meterSession = 0, segmentRecipient;
+function observeSegments(recipient) {
+    if (segmentRecipient === recipient) return;
+    clearAudio();
+    segmentRecipient = recipient;
+    const session = ++meterSession;
+    let cleanup;
+    function notifyWorker(value) {
+        try {
+            navigator.serviceWorker.controller?.postMessage({type: "javdan-meter", session: value});
+        } catch { /* A worker update can briefly remove the controller. */ }
+    }
+    const subscribe = () => notifyWorker(session);
+    const refresh = setInterval(subscribe, 5000);
+    Ht = () => {
+        clearInterval(refresh);
+        cleanup?.();
+        segmentRecipient = null;
+        recipient.rest();
+        notifyWorker(0);
+    };
+    const active = Ht;
+    function startMeter() {
+        if (active !== Ht) return;
+        cleanup = window["jav_hls-meter"](a, session, (levels, elapsed, now) => {
+            renderMeterState("active");
+            recipient.sample(levels, elapsed, now, false);
+        }, unavailable => {
+            recipient.rest();
+            renderMeterState(unavailable ? "signal" : "waiting");
+        });
+        subscribe();
+    }
+    loadPart("hls-meter").then(startMeter).catch(() => {
+        delete Bt["hls-meter"];
+        if (active === Ht) noSignal();
+    });
+}
+
+if (!qt) {
+    a.addEventListener("play", measure);
+    navigator.serviceWorker?.addEventListener("controllerchange", measure);
+}
+
 function unavailableMeterReason() {
-    if (!qt) return "browser";
+    if (!qt && !canReadSegments()) return "browser";
     if (g) return "remote";
     if (Tt.matches) return "reduced";
     if (meterFailure !== null && meterFailure === (a.currentSrc || a.src || "")) return "signal";
@@ -534,10 +583,11 @@ function clearAudio() {
 }
 
 function measure() {
-    clearAudio();
     const recipient = $t === 2 ? It : (Ft || $t === 1) ? Qt : null;
     if (unavailableMeterReason() || !recipient?.sample || !t("cal").hidden ||
-        document.hidden || a.paused || !m) return;
+        document.hidden || a.paused || !m) return clearAudio();
+    if (canReadSegments()) return observeSegments(recipient);
+    clearAudio();
     const capture = a.captureStream || a.mozCaptureStream;
     let context, captured, frame;
     const nodes = [];
