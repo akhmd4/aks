@@ -61,9 +61,7 @@
         return {duration: buffer.duration, rows};
     }
 
-    // Keep the numeric envelope across a synchronous move into or out of stereo zoom.
-    let handoff;
-    window["jav_hls-meter"] = function (player, session, onLevel, onGap) {
+    window["jav_hls-meter"] = function (player, session, timing, onLevel, onGap) {
         let decoder, idleTimer;
         let closed = false, last = 0, frame, current = false;
         function bufferEnd() {
@@ -71,11 +69,13 @@
             return ranges.length ? ranges.end(ranges.length - 1) : 0;
         }
 
-        let queue = handoff?.queue || [], pending = [];
-        let anchor = handoff?.anchor, latest = handoff?.latest;
-        let initialEdge = bufferEnd();
+        const playhead = player.currentTime;
+        const sameTimeline = !Number.isFinite(timing.time) || playhead >= timing.time - 1;
+        let queue = sameTimeline ? (timing.queue || []).filter(item => item.end > playhead) : [];
+        let anchor = sameTimeline ? timing.anchor : undefined;
+        let latest = sameTimeline ? timing.latest : undefined;
+        let pending = [], initialEdge = bufferEnd();
         let lastTime = -1, advancedAt = 0;
-        handoff = null;
         let failedAt = 0;
         const meterGapGrace = 750;
 
@@ -130,7 +130,11 @@
             while (pending[0]?.rows) {
                 const item = pending[0];
                 const start = timelineStart(item);
-                if (latest && item.sequence === latest.sequence + 1 && Math.abs(start - latest.end) > .75) {
+                const isNew = latest && item.sequence > latest.sequence;
+                const discontinuity = isNew && item.sequence === latest.sequence + 1 &&
+                    Math.abs(start - latest.end) > .75;
+                const outsideLiveWindow = isNew && (start < player.currentTime - 8 || start > player.currentTime + 60);
+                if (discontinuity || outsideLiveWindow) {
                     // A new timestamp epoch requires a fresh buffer anchor. Never reuse old levels.
                     anchor = latest = undefined;
                     queue = [];
@@ -190,10 +194,13 @@
             clearTimeout(idleTimer);
             cancelAnimationFrame(frame);
             navigator.serviceWorker.removeEventListener("message", receive);
-            if (!document.hidden && !player.paused && queue.length) {
-                handoff = {queue, anchor, latest};
-                setTimeout(() => { handoff = null; }, 0);
-            }
+            // Retain timestamps and levels only. A short lock can end inside a segment
+            // the player downloaded earlier, before any new fetch is available to observe.
+            const time = player.currentTime;
+            Object.assign(timing, {
+                anchor, latest, time,
+                queue: queue.filter(item => item.end > time && item.start <= time + 60)
+            });
             pending = [];
             queue = [];
         };
