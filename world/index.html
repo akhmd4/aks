@@ -43,9 +43,18 @@
     --studio-panel: #efede6;
     --studio-edge: #baa77f;
     --studio-metal: #d7bd7c;
-    --studio-key-top: #26715b;
-    --studio-key-base: #124433;
+    --studio-key-top: #225f4c;
+    --studio-key-base: #143f34;
     --studio-key-ink: #fff9e9;
+    --studio-key-sheen: #f4ffed14;
+    --studio-clock-paper: #fff5d7;
+    --studio-clock-edge: #d9bb77;
+    --studio-clock-ring: #79511d;
+    --studio-clock-hands: #183128;
+    --studio-clock-second: #a63125;
+    --studio-digital-paper: #fff4d9;
+    --studio-digital-ink: #153d30;
+    --studio-digital-accent: #6f4a20;
 }
 :root[data-theme="dark"] #radio {
     --studio-plate: url("studio-night.webp?v=dark-lacquer-1");
@@ -55,6 +64,15 @@
     --studio-metal: #9e8048;
     --studio-key-top: #216c53;
     --studio-key-base: #082b20;
+    --studio-key-sheen: #f4ffed25;
+    --studio-clock-paper: #050505;
+    --studio-clock-edge: #050505;
+    --studio-clock-ring: #b88231;
+    --studio-clock-hands: #fff0ca;
+    --studio-clock-second: #ff5237;
+    --studio-digital-paper: #06100c;
+    --studio-digital-ink: #fff0cd;
+    --studio-digital-accent: #ffe1a8;
 }
 
 :root[data-theme] #radio #console {
@@ -88,6 +106,47 @@
     background: var(--studio-plate) center / 100% 100% no-repeat;
     clip-path: inset(5.5% 1.65% 5.4% round 1.05% / 3.7%);
     pointer-events: none;
+}
+/* A compact playback header gives the instrument plate more height on wide screens. */
+@media (min-width: 720px) and (orientation: landscape) {
+    :root[data-theme] #radio:not([data-zoom]) .w {
+        grid-template-rows: clamp(116px, 31vh, 240px) minmax(0, 1fr);
+    }
+    :root[data-theme] #radio:not([data-zoom]) #now {
+        --seal: clamp(62px, 11vw, 136px);
+        --photo: clamp(44px, min(8.4vw, 11vh), 96px);
+        grid-template-columns: var(--seal) minmax(0, 1fr) clamp(194px, 26vw, 400px);
+        grid-template-rows: minmax(22px, .2fr) minmax(0, 1fr) minmax(22px, .25fr);
+        column-gap: clamp(12px, 1.55vw, 28px);
+        row-gap: 3px;
+    }
+    :root[data-theme] #radio:not([data-zoom]) #stationSeal {
+        grid-area: 1 / 1 / 4 / 2;
+        width: 100%;
+        height: 100%;
+    }
+    :root[data-theme] #radio:not([data-zoom]) #stw {
+        position: static;
+        grid-area: 1 / 2 / 2 / 3;
+        justify-self: start;
+        max-width: 100%;
+        align-self: center;
+    }
+    :root[data-theme] #radio:not([data-zoom]) #song {
+        grid-area: 2 / 2 / 3 / 3;
+        padding-top: 0;
+    }
+    :root[data-theme] #radio:not([data-zoom]) #now #art { grid-area: 2 / 2 / 3 / 3; }
+    :root[data-theme] #radio:not([data-zoom]) #keys {
+        grid-area: 1 / 3 / 4 / 4;
+        height: var(--ctl);
+        align-self: center;
+        gap: clamp(8px, 1vw, 16px);
+    }
+    :root[data-theme] #radio:not([data-zoom]) #soon { grid-area: 3 / 2 / 4 / 3; }
+}
+@media (orientation: portrait), (max-width: 599px) {
+    :root[data-theme] #radio #console { margin-inline: -8px; }
 }
 @media (min-width: 600px) and (orientation: landscape) {
     /* The outline is on the device itself, rather than the entire dashboard row. */
@@ -188,10 +247,7 @@
     font: 550 26px VZ, sans-serif;
     direction: rtl;
     unicode-bidi: isolate;
-    fill: #f4dfb9;
-    stroke: #18120b;
-    stroke-width: 2px;
-    paint-order: stroke;
+    fill: var(--studio-vu-ink);
 }
 :root[data-theme] #radio #zoomstage #dial.studio-clock {
     border-radius: 50%;
@@ -203,10 +259,10 @@
 #radio #dial.studio-clock:not([data-f="0"]) .digital {
     inset: 8%;
     border-radius: 50%;
-    color: #fff0cd;
-    background: radial-gradient(circle at 46% 36%, #10241b, #030504 78%);
+    color: var(--studio-digital-ink);
+    background: var(--studio-digital-paper);
 }
-#radio #dial.studio-clock .digital strong { color: #ffe1a8; }
+#radio #dial.studio-clock .digital strong { color: var(--studio-digital-accent); }
 
 :root[data-theme] #radio #engrave {
     border-color: var(--studio-edge);
@@ -227,7 +283,7 @@
 :root[data-theme] #radio #relay {
     color: var(--studio-key-ink);
     border: 1px solid var(--studio-metal);
-    background: linear-gradient(174deg, #f4ffed25, transparent 48%),
+    background: linear-gradient(174deg, var(--studio-key-sheen), transparent 48%),
         linear-gradient(180deg, var(--studio-key-top), var(--studio-key-base));
     box-shadow: inset 0 1px 0 #ffffee4d, inset 0 -2px 3px #070f0966, 0 3px 10px #19150933;
 }
@@ -244,10 +300,10 @@
 #radio {
     --studio-vu-lamp: #fff0c8;
     --studio-vu-plate: #ebcd8a;
-    --studio-vu-edge: #b6874f;
+    --studio-vu-edge: #d2ac72;
     --studio-vu-ink: #27180e;
-    --studio-vu-red: #9e2e21;
-    --studio-vu-needle: #9c281c;
+    --studio-vu-red: #7a2319;
+    --studio-vu-needle: #92241d;
 }
 :root[data-theme="dark"] #radio {
     --studio-vu-lamp: #37220d;
@@ -863,10 +919,6 @@ const studioLayout = {
         "peak": [
             370.237,
             355.362
-        ],
-        "label": [
-            285.938,
-            355.32
         ]
     },
     "right": {
@@ -895,10 +947,6 @@ const studioLayout = {
         "peak": [
             1198.134,
             355.775
-        ],
-        "label": [
-            1113.835,
-            355.733
         ]
     },
     "center": {
@@ -947,9 +995,14 @@ function studioClockMark(angle) {
 
 function studioClockHands(prefix = "") {
     const {needle, tehran} = studioLayout.center;
+    const dialGradient = prefix + "studio-clock-paper";
     return studioFrame(needle,
-        `<circle r=".744" fill="#050505"/>
-          <circle r=".722" fill="none" stroke="#b88231" stroke-width=".010" class="studio-mark-light"/>
+        `<defs><radialGradient id="${dialGradient}" cx=".47" cy=".43" r=".68">
+          <stop offset=".5" stop-color="var(--studio-clock-paper)"/>
+          <stop offset="1" stop-color="var(--studio-clock-edge)"/>
+        </radialGradient></defs>
+          <circle r=".744" class="studio-clock-paper" fill="url(#${dialGradient})"/>
+          <circle r=".722" fill="none" stroke="var(--studio-clock-ring)" stroke-width=".010" class="studio-mark-light"/>
           <circle r=".708" fill="none" stroke="#ffda83" stroke-opacity=".56" stroke-width=".0037"/>
           ${[0,90,270].map(studioClockMark).join("")}`
     ) + studioFrame(tehran,
@@ -957,9 +1010,9 @@ function studioClockHands(prefix = "") {
         '<circle cy=".018" r=".175" fill="none" stroke="#52aa87" stroke-opacity=".60" stroke-width=".004"/>' +
         '<text x="0" y=".132" text-anchor="middle" fill="#ffe2a3" class="studio-tehran-label">TEHRAN</text>'
     ) + studioFrame(needle,
-        studioHand(prefix + "lh", .38, .030, "#f4d28b") +
-        studioHand(prefix + "lm", .546, .021, "#fff0ca") +
-        studioHand(prefix + "ls", .668, .009, "#ff5237") +
+        studioHand(prefix + "lh", .38, .030, "var(--studio-clock-hands)") +
+        studioHand(prefix + "lm", .546, .021, "var(--studio-clock-hands)") +
+        studioHand(prefix + "ls", .668, .009, "var(--studio-clock-second)") +
         '<circle r=".037" fill="#743e26" stroke="#d7b685" stroke-width=".013"/><circle r=".012" fill="#e8c189"/>'
     ) + studioFrame(tehran,
         studioHand(prefix + "th", .077, .0065, "#ebcf9d", .011) +
@@ -1043,7 +1096,7 @@ function meterScale(id) {
       <circle r=".041" fill="#312218" stroke="#b58a47" stroke-width=".010"/>
     `;
 }
-function studioMeterFace({needle, shadow, peak, label}, id) {
+function studioMeterFace({needle, shadow, peak}, id) {
     return studioFrame(needle,meterScale(id)) + studioFrame(shadow,
         `<g class="studio-needle-shadow" opacity="0"><path d="${meterNeedle}" fill="#200d08"/></g>`
     ) + studioFrame(needle,
@@ -1053,7 +1106,7 @@ function studioMeterFace({needle, shadow, peak, label}, id) {
         </g>`
     ) + `
       <circle class="peak" fill="#ff5b48" cx="${peak[0]}" cy="${peak[1]}" r="4.8" opacity="0"/>
-      <text class="vu-status" x="${label[0]}" y="${label[1]+19}" text-anchor="middle" direction="rtl"></text>`;
+      <text class="vu-status" x="${needle[4]}" y="${needle[5]-16}" text-anchor="middle" direction="rtl"></text>`;
 }
 
 function drawInstrument(button) {
