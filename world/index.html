@@ -78,9 +78,25 @@
     width: 100%;
     aspect-ratio: 1400 / 389;
     position: relative;
-    background: var(--studio-base) var(--studio-plate) center / 100% 100% no-repeat;
+    background: #000;
+}
+/* Mask the studio backdrop so the device has a solid black surround in either theme. */
+#radio .studio-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--studio-plate) center / 100% 100% no-repeat;
+    clip-path: inset(5.5% 1.65% 5.4% round 1.05% / 3.7%);
+    pointer-events: none;
 }
 @media (min-width: 600px) and (orientation: landscape) {
+    /* The outline is on the device itself, rather than the entire dashboard row. */
+    :root[data-theme] #radio #console {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        overflow: visible;
+    }
     :root[data-theme] #radio #console #gauges {
         height: 100%;
         container-type: size;
@@ -88,6 +104,7 @@
     #radio #console .studio-panel {
         width: min(100cqw, 359.8cqh, 1440px);
         border-radius: 12px;
+        box-shadow: inset 0 0 0 1px #28241f, 0 3px 12px #0004;
     }
 }
 :root[data-theme] #radio #zoomstage #gauges {
@@ -114,8 +131,20 @@
     aspect-ratio: auto;
 }
 :root[data-theme] #radio #gauges #center { border-radius: 50%; }
+#radio #gauges :is(#left,#right)::before {
+    content: "";
+    position: absolute;
+    left: var(--studio-face-left);
+    top: var(--studio-face-top);
+    width: var(--studio-face-width);
+    height: var(--studio-face-height);
+    border-radius: 2%;
+    background: var(--studio-vu-edge);
+    pointer-events: none;
+}
 :root[data-theme] #radio #gauges .instrument > svg {
     display: block;
+    position: relative;
     width: 100%;
     height: 100%;
     overflow: visible;
@@ -139,8 +168,10 @@
         background: none;
         box-shadow: none;
     }
+    #radio #zoomstage .studio-panel::before { content: none; }
     :root[data-theme] #radio #zoomstage #gauges .instrument {
-        position: static;
+        position: relative;
+        inset: auto !important;
         width: 100% !important;
         height: auto !important;
         aspect-ratio: var(--studio-crop-ratio);
@@ -180,6 +211,17 @@
 :root[data-theme] #radio #engrave {
     border-color: var(--studio-edge);
     background: linear-gradient(174deg, #ccb58b12, #17100309 70%), var(--studio-panel);
+}
+@media (min-width: 600px) and (orientation: landscape) {
+    :root[data-theme] #radio #engrave {
+        width: fit-content;
+        max-width: 100%;
+        justify-self: center;
+        padding-inline: clamp(12px, 1.6vw, 26px);
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+    }
 }
 :root[data-theme] #radio #keys #pp,
 :root[data-theme] #radio #relay {
@@ -993,7 +1035,7 @@ function meterScale(id) {
           <stop offset="1" class="studio-vu-edge"/>
         </radialGradient>
       </defs>
-      <rect x="-1.302" y="-1.254" width="2.604" height="1.342" rx=".046" fill="url(#studio-light-${id})" stroke="#b88b45" stroke-opacity=".58" stroke-width=".009"/>
+      <path d="M-1.256 -1.254H1.256Q1.302 -1.254 1.302 -1.208V.042Q1.302 .088 1.256 .088H-1.256Q-1.302 .088 -1.302 .042V-1.208Q-1.302 -1.254 -1.256 -1.254Z" fill="url(#studio-light-${id})" stroke="#b88b45" stroke-opacity=".58" stroke-width=".009"/>
       <path d="M-1.267 -1.216H1.267" stroke="#ffdeb0" stroke-opacity=".25" stroke-width=".010"/>
       <path d="${meterArc(.785,-62,zero)}" class="vu-ink" fill="none" stroke="currentColor" stroke-width=".016"/>
       <path d="${meterArc(.785,zero,62)}" class="vu-red" fill="none" stroke="currentColor" stroke-width=".033"/>
@@ -1028,6 +1070,14 @@ function drawInstrument(button) {
     button.style.setProperty("--studio-crop-size", `${studioWidth / width * 100}% ${studioHeight / height * 100}%`);
     button.style.setProperty("--studio-crop-position",
         `${left / (studioWidth - width) * 100}% ${top / (studioHeight - height) * 100}%`);
+    if (button.id !== "center") {
+        // Solid backing for the glass: the scale's translucent light cannot reveal the old print.
+        const [scaleX, , , scaleY, pivotX, pivotY] = item.needle;
+        button.style.setProperty("--studio-face-left", `${100*(pivotX - 1.309*scaleX - left)/width}%`);
+        button.style.setProperty("--studio-face-top", `${100*(pivotY - 1.26*scaleY - top)/height}%`);
+        button.style.setProperty("--studio-face-width", `${100*(2.618*scaleX)/width}%`);
+        button.style.setProperty("--studio-face-height", `${100*(1.354*scaleY)/height}%`);
+    }
     const face = button.id === "center" ? studioClockHands() : studioMeterFace(item,button.id);
     button.innerHTML = `<svg aria-hidden="true" viewBox="${item.box.join(" ")}">${face}</svg><span class="reader"></span>`;
     button.lastChild.textContent = button.getAttribute("aria-label");
