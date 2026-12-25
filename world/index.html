@@ -61,11 +61,6 @@
     --studio-digital-accent: #ffe1a8;
 }
 
-:root[data-theme] #radio #console {
-    background: var(--studio-panel);
-    border-color: var(--studio-edge);
-    box-shadow: inset 0 1px 0 #f2d7a630, 0 6px 17px #34251624;
-}
 /* Fit the panel inside the console's grid cell. */
 :root[data-theme] #radio #gauges {
     position: relative;
@@ -77,36 +72,23 @@
     min-height: 0;
     container-type: normal;
 }
-/* Piano-black panel. The instruments paint themselves; see "The instruments are painted" below. */
 #radio .studio-panel {
     flex: none;
     width: 100%;
     aspect-ratio: 1400 / 389;
     position: relative;
-    border-radius: 1.15% / 4.1%;
-    background: linear-gradient(176deg, #2b2c2d 0, #111212 9%, #060606 46%, #000 72%, #0d0d0d 100%);
-    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 1px #ffffff2e, 0 3px 12px #0004;
-}
-/* One hairline of inlaid gold. */
-#radio .studio-panel::before {
-    content: "";
-    position: absolute;
-    inset: 2.6% .72%;
-    border: 1px solid #c39a50;
-    border-radius: .9% / 3.2%;
-    opacity: .62;
-    pointer-events: none;
 }
 /* A compact playback header gives the instrument plate more height on wide screens. */
-@media (min-width: 720px) and (orientation: landscape) {
+@media (min-width: 600px) and (orientation: landscape) {
     :root[data-theme] #radio:not([data-zoom]) .w {
-        grid-template-rows: clamp(116px, 31vh, 240px) minmax(0, 1fr);
+        --head: clamp(124px, 32vh, 240px);
+        grid-template-rows: var(--head) minmax(0, 1fr);
     }
     :root[data-theme] #radio:not([data-zoom]) #now {
-        --seal: clamp(62px, 11vw, 136px);
+        --seal: var(--head);
         --photo: clamp(44px, min(8.4vw, 11vh), 96px);
-        grid-template-columns: var(--seal) minmax(0, 1fr) clamp(194px, 26vw, 400px);
-        grid-template-rows: minmax(22px, .2fr) minmax(0, 1fr) minmax(22px, .25fr);
+        grid-template-columns: var(--seal) minmax(0, 1fr) clamp(194px, 27vw, 400px);
+        grid-template-rows: auto minmax(0, 1fr) auto;
         column-gap: clamp(12px, 1.55vw, 28px);
         row-gap: 3px;
     }
@@ -265,33 +247,6 @@
 }
 #radio #dial.studio-clock .digital strong { color: var(--studio-digital-accent); }
 
-:root[data-theme] #radio #engrave {
-    border-color: var(--studio-edge);
-    background: linear-gradient(174deg, #ccb58b12, #17100309 70%), var(--studio-panel);
-}
-@media (min-width: 600px) and (orientation: landscape) {
-    :root[data-theme] #radio #engrave {
-        width: fit-content;
-        max-width: 100%;
-        justify-self: center;
-        padding-inline: clamp(12px, 1.6vw, 26px);
-        border: 0;
-        border-radius: 10px;
-        background: transparent;
-    }
-}
-:root[data-theme] #radio #keys #pp,
-:root[data-theme] #radio #relay {
-    color: var(--studio-key-ink);
-    border: 1px solid var(--studio-metal);
-    background: linear-gradient(174deg, var(--studio-key-sheen), transparent 48%),
-        linear-gradient(180deg, var(--studio-key-top), var(--studio-key-base));
-    box-shadow: inset 0 1px 0 #ffffee4d, inset 0 -2px 3px #070f0966, 0 3px 10px #19150933;
-}
-:root[data-theme] #radio :is(#like, #musicOpen, #studioOpen) {
-    border-color: var(--studio-edge);
-    background: linear-gradient(178deg, #d7b78313, transparent 65%), var(--panel);
-}
 @media (prefers-contrast: more) {
     :root[data-theme] #radio #keys #pp,
     :root[data-theme] #radio #relay { outline: 1px solid currentColor; }
@@ -318,49 +273,277 @@
 @media (min-width: 600px) and (min-height: 571px) and (orientation: landscape) {
     :root[data-theme] #radio[data-zoom] #keys { top: 16px; left: max(262px, 21vw); }
 }
-/* On phones the console's own rounded corners frame the panel. */
-@media (orientation: portrait), (max-width: 599px) {
-    #radio #console .studio-panel { border-radius: 0; box-shadow: none; }
-    #radio #console .studio-panel::before { inset: 3px; border-radius: 16px 16px 3px 3px; }
+
+/* One radio: the song display, the keys, the instruments and the date share one piano-black cabinet
+   with an inlaid gold line. Every key and frame is made of the same metal as the meters. */
+:root[data-theme] {
+    --gilt: linear-gradient(118deg, #6b4a1c, #f8e3a8 20%, #c2964a 38%, #fff3cd 54%, #a5782f 70%, #e4c37c 85%, #7b5722);
+    --lacquer: linear-gradient(176deg, #3a3b3c 0, #191a1a 14%, #080808 52%, #000 74%, #141414 100%);
+    --enamel: radial-gradient(ellipse 70% 90% at 50% 108%, #35a37a66, transparent 72%),
+        linear-gradient(178deg, #3b8f70 0, #166149 16%, #0a4634 55%, #052a1f 100%);
+    --lettering: #f3dca6;
+    --key-rim: clamp(2px, .3 * var(--frame, 8px), 5px);
+    --cabinet-line: #c39a509e;
+}
+:root[data-theme="dark"] {
+    --gilt: linear-gradient(118deg, #2f210d, #d3b069 20%, #7d5c28 38%, #f7dfa2 54%, #66481c 70%, #b18f4e 85%, #3a2911);
+}
+:root[data-theme="light"] #radio { background: linear-gradient(180deg, #fffefa, #f3ecdc); }
+#now > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#now > :not(canvas) { z-index: 1; }
+
+/* Lettering behind the glass, by day and by lamplight. */
+:root[data-theme] #radio #now {
+    --ink: #241a10;
+    --mut: #594528;
+    --line: #a5782f66;
+    --gline: #a5782f;
+    --green2: #07553e;
+}
+:root[data-theme="dark"] #radio #now {
+    --ink: #ffedc4;
+    --mut: #dcbf8a;
+    --line: #d3b06947;
+    --gline: #7d5c28;
+    --green2: #9be8c4;
+}
+
+/* Keys. */
+:root[data-theme] #radio :is(#keys #pp, #relay, #like, #musicOpen, #listenerContact, #studioOpen, #theme, #calchip, #back, #adjust, #studioClose, #musicClose, #routeDevice, #outputs button, .favsh) {
+    border: var(--key-rim) solid transparent;
+    color: var(--lettering);
+    background: var(--lacquer) padding-box, var(--gilt) border-box;
+    box-shadow: 0 0 0 1px #000c, inset 0 0 0 1px #000b, inset 0 2px 1px #ffffff2b, 0 3px 9px #0005;
+    text-shadow: none;
+}
+:root[data-theme] #radio :is(#keys #pp, #relay, #routeDevice, #outputs button[aria-expanded="true"]) {
+    color: #fff9e9;
+    background: var(--enamel) padding-box, var(--gilt) border-box;
+}
+:root[data-theme] #radio :is(#listenerContact, #theme, #calchip, #back, #adjust, #studioClose, #musicClose, #outputs button, .favsh) { --key-rim: 2px; }
+:root[data-theme] #radio :is(#calchip b, #calchip small, #studioOpen svg, #studioOpen strong, #studiost, #outputs svg, #studioClose svg) { color: inherit; }
+:root[data-theme] #radio :is(#keys #pp, #relay, #like, #musicOpen, #listenerContact, #studioOpen, #theme, #calchip, #back, #adjust, #studioClose, #musicClose, #routeDevice, #outputs button, .favsh):active {
+    filter: brightness(.86);
+    box-shadow: 0 0 0 1px #000c, inset 0 0 0 1px #000b, inset 0 3px 7px #000c;
+}
+:root[data-theme] #radio #keys #like[aria-pressed="true"] {
+    color: #ff8d80;
+    background: radial-gradient(ellipse at 50% 100%, #8c2a22, #1c0a09 78%) padding-box, var(--gilt) border-box;
+}
+:root[data-theme] #radio #calchip { min-height: 44px; padding: 0 16px; border-radius: 14px; }
+@media (hover: hover) {
+    :root[data-theme] #radio :is(#pp, #relay, #like, #musicOpen, #listenerContact, #studioOpen, #theme, #calchip, #back, #adjust):hover { filter: brightness(1.12); }
+}
+
+:root[data-theme] #cal :is(#ktoday, .kicon) {
+    border: 2px solid transparent;
+    color: var(--lettering);
+    background: var(--lacquer) padding-box, var(--gilt) border-box;
+    box-shadow: 0 0 0 1px #000c, 0 3px 9px #0004;
+}
+:root[data-theme] #cal #kg button.s {
+    background: var(--enamel) padding-box, var(--gilt) border-box;
+    border: 2px solid transparent;
+    box-shadow: 0 0 0 1px #000c;
+}
+:root[data-theme] #cal #kg button.s :is(em, small) { color: #fff9e9; }
+
+/* The date is engraved in the cabinet. */
+:root[data-theme] #radio #console { border: 0; background: none; box-shadow: none; }
+:root[data-theme] #radio #engrave {
+    --ink: #ecd199;
+    --green2: #9be8c4;
+    --gline: #c39a5070;
+    border: 0;
+    background: none;
+    color: var(--ink);
+}
+:root[data-theme] #radio #engrave .weather-icon { color: #efc775; }
+
+/* The enlarged instruments stay in the same cabinet. */
+:root[data-theme] #radio #enlarge {
+    --bg: #060606;
+    --ink: #ffedc4;
+    --mut: #dcbf8a;
+    --green2: #9be8c4;
+    --line: #c39a5059;
+    color: var(--ink);
+    background: linear-gradient(176deg, #2b2c2d 0, #111212 5%, #060606 40%, #000 76%, #0d0d0d 100%);
+}
+#radio #enlarge .studio-panel { box-shadow: none; }
+
+/* Lists below the cabinet. */
+:root[data-theme] #radio #lower .tabs {
+    gap: 4px;
+    margin-top: 16px;
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background: var(--lacquer) padding-box, var(--gilt) border-box;
+    box-shadow: 0 0 0 1px #000c, 0 3px 9px #0004;
+}
+:root[data-theme] #radio #lower .tabs:not(:has(> :not([hidden]))) { display: none; }
+:root[data-theme] #radio #lower .tabs [role="tab"] { flex: 1; justify-content: center; border: 0; border-radius: 10px; color: #dcbf8a; }
+:root[data-theme] #radio #lower .tabs [aria-selected="true"] { color: #fff9e9; background: var(--enamel); box-shadow: inset 0 0 0 1px #000a, inset 0 1px 1px #ffffff40; }
+:root[data-theme] #radio #favn { color: inherit; }
+:root[data-theme] #radio #panel { border: 2px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--gilt) border-box; }
+:root[data-theme] #radio :is(#studioSheet, #musicSheet) { border: 2px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--gilt) border-box; }
+
+/* Phone: the display with the emblem on top, then the keys, then the instruments. */
+@media not all and (min-width: 600px) and (orientation: landscape) {
+    :root[data-theme] #radio .top { border: 0; height: 60px; }
+    :root[data-theme] #radio #now {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        align-content: start;
+        gap: 0;
+        min-height: 0;
+        margin: 4px -8px 0;
+        padding: 14px 14px 0;
+        border-radius: 22px 22px 0 0;
+        background: linear-gradient(176deg, #2b2c2d 0, #111212 6%, #060606 40%);
+    }
+    :root[data-theme] #radio #now::before, :root[data-theme] #radio #console::before {
+        content: "";
+        position: absolute;
+        inset: 4px 4px 0;
+        border: 1px solid var(--cabinet-line);
+        border-bottom: 0;
+        border-radius: 18px 18px 0 0;
+        pointer-events: none;
+    }
+    #radio #now #sealGlass { display: none; }
+    #radio #now #songGlass { grid-area: 1 / 1 / 5 / 2; }
+    #radio #now #art { grid-area: 1 / 1; justify-self: center; margin: calc(var(--frame, 10px) + 12px) 0 8px; }
+    #radio #now #stw { grid-area: 2 / 1; padding: 0 calc(var(--frame, 10px) + 10px); justify-self: stretch; }
+    #radio #now #song { grid-area: 3 / 1; padding: 4px calc(var(--frame, 10px) + 12px) calc(var(--frame, 10px) + 10px); }
+    #radio #now:has(#soon:not([hidden])) #song { padding-bottom: 8px; }
+    #radio #now #soon {
+        grid-area: 4 / 1;
+        width: auto;
+        margin: 0 calc(var(--frame, 10px) + 12px) calc(var(--frame, 10px) + 10px);
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+    }
+    #radio #now #keys { grid-area: 5 / 1; margin-top: 14px; gap: 10px; }
+    #radio #now #listenerContact { grid-area: 6 / 1; justify-self: stretch; margin-top: 10px; border-radius: 14px; }
+    #radio #now #notice { grid-area: 7 / 1; justify-self: center; margin-top: 8px; color: #dcbf8a; }
+    :root[data-theme] #radio #console {
+        position: relative;
+        margin: 0 -8px;
+        padding: 6px 6px 4px;
+        border-radius: 0 0 22px 22px;
+        background: linear-gradient(180deg, #060606, #000 60%, #0f0f0f);
+        box-shadow: 0 16px 20px -10px #0006;
+    }
+    :root[data-theme] #radio #console::before {
+        inset: 0 4px 4px;
+        border: 1px solid var(--cabinet-line);
+        border-top: 0;
+        border-radius: 0 0 18px 18px;
+    }
+    #radio #studioOpen { --key-rim: 2px; min-height: 54px; }
+}
+
+/* Wide screens: the cabinet holds the display and keys above, the instruments below. */
+@media (min-width: 600px) and (orientation: landscape) {
+    :root[data-theme] #radio:not([data-zoom]) .w {
+        position: relative;
+        background: linear-gradient(176deg, #2b2c2d 0, #111212 5%, #060606 40%, #000 76%, #0d0d0d 100%);
+    }
+    :root[data-theme] #radio:not([data-zoom]) .w::before {
+        content: "";
+        position: absolute;
+        inset: calc(.4 * var(--edge-gap, 8px));
+        border: 1px solid var(--cabinet-line);
+        border-radius: 10px;
+        pointer-events: none;
+    }
+    #radio #now #sealGlass { grid-area: 1 / 1 / 4 / 2; }
+    #radio #now #songGlass { grid-area: 1 / 2 / 4 / 3; }
+    :root[data-theme] #radio:not([data-zoom]) #now #stationSeal { width: calc(100% - 2.7 * var(--frame, 10px)); height: calc(100% - 2.7 * var(--frame, 10px)); }
+    :root[data-theme] #radio:not([data-zoom]) #now :is(#stw, #song, #soon) { width: auto; min-width: 0; margin-inline: calc(var(--frame, 10px) * 2.1); }
+    :root[data-theme] #radio:not([data-zoom]) #now #stw { margin-top: calc(var(--frame, 10px) * 1.35); }
+    :root[data-theme] #radio:not([data-zoom]) #now #soon { margin-bottom: calc(var(--frame, 10px) * 1.3); line-height: 1.3; }
+    :root[data-theme] #radio:not([data-zoom]) #now #art { margin-left: calc(var(--frame, 10px) * 2.1); }
+    /* The notice takes the place of the track lines. */
+    #radio #now #notice { position: static; grid-area: 3 / 2; margin: 0 calc(var(--frame, 10px) * 2.1) calc(var(--frame, 10px) * 1.3); line-height: 1.3; background: none; }
+    #radio #now:has(#notice:not([hidden])) #soon { display: none; }
+}
+/* The lettering keeps its share of the display on every landscape screen, from phone to car. */
+@media (min-width: 600px) and (orientation: landscape) {
+    :root[data-theme] #radio:not([data-zoom]) #now {
+        --sm: max(14px, .105 * var(--head));
+        --mid: max(19px, .15 * var(--head));
+        --big: calc(.22 * var(--head));
+        row-gap: 0;
+    }
+    :root[data-theme] #radio:not([data-zoom]) #now :is(#np, #ar, #stw, #st, #soon) { line-height: 1.25; }
+    :root[data-theme] #radio:not([data-zoom]) #now #np.long {
+        font-size: max(15px, .12 * var(--head));
+        line-height: 1.22;
+        -webkit-line-clamp: 2;
+    }
+    :root[data-theme] #radio:not([data-zoom]) #now #ar { min-height: 1.25em; margin-top: 0; }
+    :root[data-theme] #radio:not([data-zoom]) #song.paired :is(#showTitle, #trackTitle) { font-size: max(15px, .13 * var(--head)); line-height: 1.3; }
+    :root[data-theme] #radio:not([data-zoom]) #now #keys { height: calc(.56 * var(--head)); }
+    :root[data-theme] #radio:not([data-zoom]) #now #like { aspect-ratio: .84; }
+}
+@media (forced-colors: active) {
+    #radio #now > canvas { display: none; }
+    :root[data-theme] #radio :is(button, #listenerContact) { border-color: ButtonText; }
+}
+@media (prefers-contrast: more) {
+    :root[data-theme] #radio #now { --mut: var(--ink); }
 }
 /* On a computer the whole radio is one composition. Every part is a share of --stage, the widest
    size that fits the window both ways, so nothing drifts apart or stays small on a large screen.
    Touch screens such as car displays keep the layout above. */
 @media (min-width: 900px) and (min-height: 571px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+    :root[data-theme] #radio:not([data-zoom]) { display: grid; align-items: center; }
     :root[data-theme] #radio:not([data-zoom]) .w {
         --stage: min(94vw, 184vh);
         /* The header takes up spare height in squarer windows. */
-        --header: clamp(.112 * var(--stage), 46vh - .16 * var(--stage), .2 * var(--stage));
-        --big: calc(.33 * var(--header));
-        --mid: calc(.34 * var(--ctl));
-        --sm: max(13px, .12 * var(--header));
-        --ctl: min(.6 * var(--header), .082 * var(--stage));
+        --header: clamp(.145 * var(--stage), 46vh - .15 * var(--stage), .18 * var(--stage));
+        /* The same margin that the instruments keep inside their panel. */
+        --edge-gap: calc(27 / 1400 * var(--stage));
+        --head: var(--header);
         width: var(--stage);
         margin-inline: auto;
-        padding: 0;
+        height: auto;
+        padding: var(--edge-gap) 0 0;
         grid-template-rows: var(--header) auto;
-        align-content: center;
-        gap: calc(.026 * var(--stage));
+        gap: 0;
+        border-radius: calc(.014 * var(--stage));
+        box-shadow: 0 0 0 1px #000, inset 0 1px 0 1px #ffffff2e, 0 calc(.012 * var(--stage)) calc(.03 * var(--stage)) #0005;
     }
     :root[data-theme] #radio:not([data-zoom]) #now {
         --seal: var(--header);
-        --photo: calc(.5 * var(--header));
-        grid-template-columns: var(--seal) minmax(0, 1fr) min(2.1 * var(--header), .27 * var(--stage));
+        --big: calc(.25 * var(--header));
+        --mid: min(.24 * var(--header), .034 * var(--stage));
+        --sm: max(13px, .105 * var(--header));
+        --photo: calc(.4 * var(--header));
+        /* The keys stand over the left meter; the display begins where the clock begins. */
+        width: calc(100% - 2 * var(--edge-gap));
+        margin-inline: auto;
+        grid-template-columns: var(--seal) minmax(0, 1fr) calc(500 / 1400 * var(--stage));
         grid-template-rows: auto minmax(0, 1fr) auto;
-        column-gap: calc(.018 * var(--stage));
+        column-gap: calc(13.5 / 1400 * var(--stage));
         row-gap: calc(.02 * var(--header));
     }
-    :root[data-theme] #radio:not([data-zoom]) #now #np.long { font-size: calc(.17 * var(--header)); line-height: 1.24; }
+    :root[data-theme] #radio:not([data-zoom]) #now #np.long { font-size: min(.12 * var(--header), .0175 * var(--stage)); line-height: 1.2; }
     :root[data-theme] #radio:not([data-zoom]) #now :is(#np, #ar, #performer, #stw) { line-height: 1.24; }
-    :root[data-theme] #radio:not([data-zoom]) #now #ar { margin-top: 0; }
-    :root[data-theme] #radio:not([data-zoom]) #song.paired #showTitle { font-size: calc(.24 * var(--header)); line-height: 1.3; }
-    :root[data-theme] #radio:not([data-zoom]) #song.paired #trackTitle { font-size: calc(.15 * var(--header)); line-height: 1.4; }
-    :root[data-theme] #radio:not([data-zoom]) #soon { height: auto; padding-top: calc(.05 * var(--header)); }
-    :root[data-theme] #radio:not([data-zoom]) #keys { gap: calc(.012 * var(--stage)); }
-    :root[data-theme] #radio:not([data-zoom]) #keys :is(#pp, #like) { border-radius: calc(.2 * var(--ctl)); }
+    :root[data-theme] #radio:not([data-zoom]) #now #ar { min-height: 1.24em; margin-top: 0; }
+    :root[data-theme] #radio:not([data-zoom]) #song.paired #showTitle { font-size: calc(.17 * var(--header)); line-height: 1.3; }
+    :root[data-theme] #radio:not([data-zoom]) #song.paired #trackTitle { font-size: calc(.12 * var(--header)); line-height: 1.4; }
+    :root[data-theme] #radio:not([data-zoom]) #soon { height: auto; padding-top: calc(.025 * var(--header)); }
+    :root[data-theme] #radio:not([data-zoom]) #now #keys { height: 100%; gap: calc(13.5 / 1400 * var(--stage)); }
+    :root[data-theme] #radio:not([data-zoom]) #keys :is(#pp, #like) { border-radius: calc(.09 * var(--header)); }
+    :root[data-theme] #radio:not([data-zoom]) #now #keys #like { aspect-ratio: .72; }
     :root[data-theme] #radio:not([data-zoom]) #console {
         grid-template-rows: auto auto;
-        gap: calc(.014 * var(--stage));
+        gap: 0;
     }
     :root[data-theme] #radio:not([data-zoom]) #console #gauges {
         height: calc(var(--stage) * 389 / 1400);
@@ -368,7 +551,8 @@
     }
     :root[data-theme] #radio:not([data-zoom]) #console .studio-panel { width: 100%; }
     :root[data-theme] #radio:not([data-zoom]) #engrave {
-        min-height: calc(.04 * var(--stage));
+        min-height: calc(.036 * var(--stage));
+        padding-bottom: calc(.012 * var(--stage));
         font-size: max(14px, .0142 * var(--stage));
     }
 }
@@ -483,7 +667,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
- --> </head> <body> <main id="radio"> <svg aria-hidden="true" width="0" height="0" class="brandFx" xmlns="http://www.w3.org/2000/svg"> <defs><filter id="sealNight" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feFlood x=".19" y=".774" width=".62" height=".098" flood-color="#ffe6b3" result="letters"/> <feComposite in="letters" in2="ink" operator="in" result="wordmark"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/><feMergeNode in="wordmark"/></feMerge> </filter><filter id="sealDay" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/></feMerge> </filter></defs></svg> <div class="w"> <div class="top"> <img id="badge" src="icon-512.png?v=83ea98e030" alt="رادیو جاودان" width="52" height="52"><button type="button" id="calchip" aria-labelledby="cday cwd moreCal" aria-haspopup="dialog"><b id="cday">&nbsp;</b><small id="cwd">تقویم</small><span id="moreCal" hidden>تقویم</span></button> <div class="tr"><button type="button" class="round" id="theme" aria-label="حالت شب"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg></button> </div></div><section id="now" class="now" aria-label="پخش زنده"> <img id="stationSeal" width="512" height="512" alt="رادیو جاودان" src="icon-512.png?v=83ea98e030"> <img id="art" class="stationArt" alt="" src="icon-512.png?v=83ea98e030" width="320" height="320"> <div id="stw"><i id="dot"></i><span id="st" role="status">آمادهٔ پخش</span><small id="stationSource" hidden></small><small id="voice" hidden>صدای مصنوعی</small></div> <div id="song"><div id="pair" aria-live="polite" aria-atomic="true"><h1><bdi id="showTitle">رادیو جاودان</bdi> <bdi id="trackTitle"></bdi></h1><div id="performer" dir="auto"></div></div><h1 id="np" aria-live="polite" aria-atomic="true">رادیو جاودان</h1><div id="ar"></div></div> <div id="keys"> <button type="button" id="pp" aria-label="پخش"></button> <button type="button" id="like" class="like" aria-pressed="false" aria-label="پسندیدن این آهنگ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.3-9.4C1.6 7.6 3.7 4.4 7.1 4.4c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.2 4.4 6.5-1.7 4.8-9.3 9.4-9.3 9.4z"/></svg></button> <button type="button" id="musicOpen" aria-label="جست‌وجوی آهنگ" title="جست‌وجوی آهنگ" aria-haspopup="dialog" aria-controls="musicSheet" aria-expanded="false"> <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5m-12-8.2h.7c.9 0 1.5-.5 1.5-1.2V6.9l2.2.9"/></svg> </button> </div>
+ --> </head> <body> <main id="radio"> <svg aria-hidden="true" width="0" height="0" class="brandFx" xmlns="http://www.w3.org/2000/svg"> <defs><filter id="sealNight" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feFlood x=".19" y=".774" width=".62" height=".098" flood-color="#ffe6b3" result="letters"/> <feComposite in="letters" in2="ink" operator="in" result="wordmark"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/><feMergeNode in="wordmark"/></feMerge> </filter><filter id="sealDay" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/></feMerge> </filter></defs></svg> <div class="w"> <div class="top"> <img id="badge" src="icon-512.png?v=83ea98e030" alt="رادیو جاودان" width="52" height="52"><button type="button" id="calchip" aria-labelledby="cday cwd moreCal" aria-haspopup="dialog"><b id="cday">&nbsp;</b><small id="cwd">تقویم</small><span id="moreCal" hidden>تقویم</span></button> <div class="tr"><button type="button" class="round" id="theme" aria-label="حالت شب"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg></button> </div></div><section id="now" class="now" aria-label="پخش زنده"> <canvas data-paint="glass" data-side="seal" id="sealGlass" aria-hidden="true"></canvas><canvas data-paint="glass" data-side="song" id="songGlass" aria-hidden="true"></canvas> <img id="stationSeal" width="512" height="512" alt="رادیو جاودان" src="icon-512.png?v=83ea98e030"> <img id="art" class="stationArt" alt="" src="icon-512.png?v=83ea98e030" width="320" height="320"> <div id="stw"><i id="dot"></i><span id="st" role="status">آمادهٔ پخش</span><small id="stationSource" hidden></small><small id="voice" hidden>صدای مصنوعی</small></div> <div id="song"><div id="pair" aria-live="polite" aria-atomic="true"><h1><bdi id="showTitle">رادیو جاودان</bdi> <bdi id="trackTitle"></bdi></h1><div id="performer" dir="auto"></div></div><h1 id="np" aria-live="polite" aria-atomic="true">رادیو جاودان</h1><div id="ar"></div></div> <div id="keys"> <button type="button" id="pp" aria-label="پخش"></button> <button type="button" id="like" class="like" aria-pressed="false" aria-label="پسندیدن این آهنگ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.3-9.4C1.6 7.6 3.7 4.4 7.1 4.4c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.2 4.4 6.5-1.7 4.8-9.3 9.4-9.3 9.4z"/></svg></button> <button type="button" id="musicOpen" aria-label="جست‌وجوی آهنگ" title="جست‌وجوی آهنگ" aria-haspopup="dialog" aria-controls="musicSheet" aria-expanded="false"> <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5m-12-8.2h.7c.9 0 1.5-.5 1.5-1.2V6.9l2.2.9"/></svg> </button> </div>
     <a id="listenerContact" href="https://t.me/RadioJavdanAudioBot"
        target="_blank" rel="noopener noreferrer"
        aria-label="گفت‌وگو با رادیو جاودان در تلگرام">
@@ -1039,24 +1223,44 @@ function dialText(ctx, text, x, y, size, weight = 600, spacing = 0) {
     ctx.fillText(text, x + spacing/2, y);
 }
 
+// A bright outer chamfer, a satin flat and a dark inner chamfer. `unit` is the size of one of the meter's own units.
+function goldFrame(ctx, colors, width, height, unit = 1) {
+    const layer = (inset, radius, fill) => {
+        roundedPath(ctx, inset*unit, inset*unit, width - 2*inset*unit, height - 2*inset*unit, radius*unit);
+        ctx.fillStyle = fill;
+        ctx.fill();
+    };
+    layer(0, 30, "#000");
+    layer(3, 27, ramp(ctx.createLinearGradient(0, 0, width*.55, height), colors.gold));
+    layer(7, 23, ramp(ctx.createLinearGradient(width, 0, width*.35, height), colors.gold));
+    layer(17, 15, ramp(ctx.createLinearGradient(0, height, 0, 0), [colors.gold[1], colors.gold[4], colors.gold[0]]));
+    layer(20, 13, colors.lip);
+}
+// The song display and the emblem sit in the same framed, lit windows as the meters.
+function paintGlass(ctx, colors, {id, width, height, frame}) {
+    const unit = frame/26;
+    goldFrame(ctx, colors, width, height, unit);
+    ctx.save();
+    roundedPath(ctx, frame, frame, width - 2*frame, height - 2*frame, 9*unit);
+    ctx.clip();
+    ctx.save();
+    // The light spreads with the shape of the window.
+    ctx.translate(width/2, height*(id === "seal" ? .5 : .96));
+    ctx.scale(width*.62, height*(id === "seal" ? .62 : 1.02));
+    ctx.fillStyle = ramp(ctx.createRadialGradient(0, 0, 0, 0, 0, 1), colors.face);
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+    const recess = ctx.createLinearGradient(0, frame, 0, frame*2.4);
+    recess.addColorStop(0, `rgba(20,10,0,${colors.recess})`);
+    recess.addColorStop(1, "rgba(20,10,0,0)");
+    ctx.fillStyle = recess;
+    ctx.fillRect(0, frame, width, frame*1.4);
+    ctx.restore();
+}
+
 function paintMeterFace(ctx, colors, {id, small}) {
     const {width, height, pivotX, pivotY} = meterFace;
-    // Gold frame: a bright outer chamfer, a satin flat and a dark inner chamfer.
-    roundedPath(ctx, 0, 0, width, height, 30);
-    ctx.fillStyle = "#000";
-    ctx.fill();
-    roundedPath(ctx, 3, 3, width - 6, height - 6, 27);
-    ctx.fillStyle = ramp(ctx.createLinearGradient(0, 0, width*.55, height), colors.gold);
-    ctx.fill();
-    roundedPath(ctx, 7, 7, width - 14, height - 14, 23);
-    ctx.fillStyle = ramp(ctx.createLinearGradient(width, 0, width*.35, height), colors.gold);
-    ctx.fill();
-    roundedPath(ctx, 17, 17, width - 34, height - 34, 15);
-    ctx.fillStyle = ramp(ctx.createLinearGradient(0, height, 0, 0), [colors.gold[1], colors.gold[4], colors.gold[0]]);
-    ctx.fill();
-    roundedPath(ctx, 20, 20, width - 40, height - 40, 13);
-    ctx.fillStyle = colors.lip;
-    ctx.fill();
+    goldFrame(ctx, colors, width, height);
 
     // Window, lit from the lamp at the foot of the scale.
     ctx.save();
@@ -1320,9 +1524,24 @@ const facePainters = {
     second: [24, paintSecondHand], secondShadow: [24, paintSecondShadow],
 };
 const facesInUse = new Set();
+function paintWindow(canvas, width, height) {
+    // As thick as the frame of a meter of this height, and never thicker than the real meters'.
+    const meter = t("left").offsetWidth * 26/meterFace.width;
+    const frame = Math.max(5, Math.min(.078*Math.min(width, height), meter || Infinity));
+    if (canvas.id === "songGlass") t("now").style.setProperty("--frame", frame.toFixed(1) + "px");
+    const ratio = Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width*ratio);
+    canvas.height = Math.round(height*ratio);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(ratio, ratio);
+    const dark = document.documentElement.dataset.theme === "dark";
+    paintGlass(ctx, studioPalettes[dark ? "dark" : "light"], {id: canvas.dataset.side, width, height, frame});
+}
 function paintFace(canvas) {
     const cssWidth = canvas.offsetWidth, cssHeight = canvas.offsetHeight;
     if (!cssWidth || !cssHeight) return;
+    if (canvas.dataset.paint === "glass") return paintWindow(canvas, cssWidth, cssHeight);
     const [units, painter] = facePainters[canvas.dataset.paint];
     const ratio = Math.min(3, window.devicePixelRatio || 1);
     const width = Math.round(cssWidth * ratio), height = Math.round(cssHeight * ratio);
@@ -1358,6 +1577,7 @@ function watchFaces(root) {
         faceSizes?.observe(canvas);
     }
 }
+watchFaces(t("now"));
 if (!faceSizes) addEventListener("resize", repaintFaces);
 new MutationObserver(repaintFaces).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 document.fonts?.load('600 20px Dial', "VU+−0123456789").then(repaintFaces, () => {});
