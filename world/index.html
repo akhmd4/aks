@@ -487,6 +487,11 @@
     }
     :root[data-theme] #radio:not([data-zoom]) #now #ar { min-height: 1.25em; margin-top: 0; }
     :root[data-theme] #radio:not([data-zoom]) #song.paired :is(#showTitle, #trackTitle) { font-size: max(15px, .13 * var(--head)); line-height: 1.3; }
+    /* A long programme name and a long track name take two lines each beside the cover. */
+    :root[data-theme] #radio:not([data-zoom]) #now #song.wideName #showTitle { font-size: max(14px, .115 * var(--head)); line-height: 1.25; }
+    :root[data-theme] #radio:not([data-zoom]) #now #song.lengthy #trackTitle { font-size: max(13px, .1 * var(--head)); line-height: 1.25; -webkit-line-clamp: 2; }
+    :root[data-theme] #radio:not([data-zoom]) #now #pair h1 { gap: calc(.07 * var(--head)); }
+    :root[data-theme] #radio:not([data-zoom]) #now #performer { line-height: 1.25; }
     :root[data-theme] #radio:not([data-zoom]) #now #keys { height: calc(.56 * var(--head)); }
     :root[data-theme] #radio:not([data-zoom]) #now #like { aspect-ratio: .84; }
 }
