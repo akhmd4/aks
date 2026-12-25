@@ -718,6 +718,15 @@ window.javdanPlayer = {
         if (channel) channel = {...channel, track};
         metadata();
     },
+    /** Seconds into a "now playing" entry of the mood, as the listener hears it. */
+    position({played_at: begun, elapsed}) {
+        if (!(begun > 1e9)) return elapsed;
+        try {
+            const from = a.getStartDate?.().getTime(); // Safari knows when the sound was broadcast.
+            if (!a.paused && from > 1e12) return from / 1000 + a.currentTime - begun;
+        } catch {}
+        return stationNow() / 1000 - begun;
+    },
 };
 function connect(t){if(!m)return;hlsStarted=0;clearTimeout(u),clearTimeout(h);const e=++b;p=t,f=k=!1,w=0,y=Date.now(),navigator.onLine?(ui("wait"),state("paused"),a.src=streamURL(t),u=setTimeout(()=>fail(e),"mp3"===t.id?1e4:6e3),a.play().catch(t=>{if(e===b)return"NotAllowedError"===t.name?(stop(),void(r.textContent="برای شروع دوباره پخش را لمس کنید")):void fail(e)})):ui("net")}addEventListener("pageshow",t=>{t.persisted&&(refreshSession(),loadNP(!0))}),document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;

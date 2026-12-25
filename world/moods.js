@@ -174,6 +174,20 @@
     const nameOf = key => moods.find(([name]) => name === key)?.[1] || "";
     const description = () => ({title: track.title || nameOf(mood), artist: track.artist || "رادیو جاودان", album: nameOf(mood)});
 
+    /**
+     * A long mix can carry its songs in the custom field `tracklist`, as programmes on the antenna do:
+     * [{"start": 0, "end": 245, "title": "…", "artist": "…"}, …] in seconds. Otherwise the mix has one title.
+     */
+    function songOf({song, ...entry}) {
+        const whole = {title: song.title || song.text || "", artist: song.artist || ""};
+        try {
+            const list = song.custom_fields?.tracklist, position = player.position(entry);
+            const part = (typeof list === "string" ? JSON.parse(list) : list)
+                ?.find(({start, end}) => start <= position && position < end);
+            return part?.title ? {title: String(part.title), artist: String(part.artist || whole.artist)} : whole;
+        } catch { return whole; }
+    }
+
     /** Asks the mood's station every ten seconds for its song, as long as the mood is chosen. */
     async function follow() {
         clearTimeout(poll);
@@ -182,10 +196,10 @@
         if (player.wanted) try {
             const response = await fetch(`${address}?t=${Date.now()}`,
                 {cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000)});
-            const song = response.ok && (await response.json()).now_playing?.song;
+            const entry = response.ok && (await response.json()).now_playing;
             if (asked !== mood) return;
-            if (song) {
-                track = {title: song.title || song.text || "", artist: song.artist || ""};
+            if (entry?.song) {
+                track = songOf(entry);
                 player.describe(description());
                 show();
             }
