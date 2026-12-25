@@ -14,7 +14,7 @@
     function extractAAC(bytes) {
         if (!bytes.length || bytes.length % 188) throw Error("Incomplete TS");
         const audio = new Uint8Array(bytes.length);
-        let pid = -1, length = 0, pts;
+        let pid = -1, length = 0, pts, tag;
         for (let pos = 0; pos < bytes.length; pos += 188) {
             if (bytes[pos] !== 0x47) throw Error("TS sync");
             const flags = bytes[pos + 3];
@@ -24,6 +24,10 @@
             if (flags & 32) start += bytes[start] + 1;
             if (start >= pos + 188) continue;
             if (bytes[pos + 1] & 64) {
+                // The song title travels as a timed tag (private stream 1). Safari reports the
+                // same tag on the player's own clock, which ties the two clocks together.
+                if (!bytes[start] && !bytes[start + 1] && bytes[start + 2] === 1 &&
+                    bytes[start + 3] === 0xbd && (bytes[start + 7] & 128)) tag ??= readPTS(bytes, start + 9);
                 // MPEG audio PES stream ids are 0xc0–0xdf. Skip PAT, PMT and ID3.
                 if (bytes[start] || bytes[start + 1] || bytes[start + 2] !== 1 ||
                     (bytes[start + 3] & 224) !== 192) continue;
@@ -39,7 +43,7 @@
         }
         if (length < 7 || audio[0] !== 255 || (audio[1] & 246) !== 240) throw Error("Missing ADTS");
         if (!Number.isFinite(pts)) throw Error("Missing audio timestamp");
-        return {pts, audio: audio.buffer.slice(0, length)};
+        return {pts, tag, audio: audio.buffer.slice(0, length)};
     }
 
     // Store only the per-channel average and peak for each 20 ms of playback.
@@ -82,7 +86,7 @@
         let votes = sameTimeline ? timing.votes || [] : [];
         let newest, edge = bufferEnd(), edgeSince = performance.now();
         let lastTime = -1, advancedAt = 0, clock, heardUntil;
-        let failedAt = 0;
+        let failedAt = 0, received = 0, tagShift;
         const meterGapGrace = 750;
 
         function receive(event) {
@@ -93,6 +97,7 @@
                 !Number.isSafeInteger(packet.sequence) || packet.sequence < (latest?.sequence ?? 0) - 12 ||
                 queue.some(item => item.sequence === packet.sequence) ||
                 pending.some(item => item.sequence === packet.sequence) || pending.length >= 8) return;
+            received++;
             const item = {sequence: packet.sequence, received: performance.now()};
             pending.push(item);
             if (!newest || item.sequence > newest.sequence) newest = item;
@@ -102,9 +107,9 @@
             }
             try {
                 decoder ??= new OfflineAudioContext(2, 1, 48000);
-                const {audio, pts} = extractAAC(new Uint8Array(packet.bytes));
+                const {audio, pts, tag} = extractAAC(new Uint8Array(packet.bytes));
                 decoder.decodeAudioData(audio)
-                    .then(buffer => { if (!closed) Object.assign(item, envelope(buffer), {pts}); })
+                    .then(buffer => { if (!closed) Object.assign(item, envelope(buffer), {pts, tag}); })
                     .catch(() => { item.invalid = true; });
             } catch { item.invalid = true; }
         }
@@ -114,6 +119,21 @@
             if (ticks < -ptsCycle / 2) ticks += ptsCycle;
             if (ticks > ptsCycle / 2) ticks -= ptsCycle;
             return ticks / ptsRate;
+        }
+        // The buffer tells which segment is playing; the timed tags then give its exact place.
+        function byTag(item, start) {
+            if (item.tag === undefined) return start;
+            const place = start + secondsBetween(item.pts, item.tag);
+            let shift = Infinity;
+            for (const track of player.textTracks || []) {
+                if (track.kind !== "metadata") continue;
+                for (const cue of track.cues || []) {
+                    const difference = cue.startTime - place;
+                    if (Math.abs(difference) < Math.abs(shift)) shift = difference;
+                }
+            }
+            tagShift = shift;
+            return Math.abs(shift) < .75 ? start + shift : start;
         }
         const startOf = (item, reference) => reference.start + secondsBetween(reference.pts, item.pts);
 
@@ -129,7 +149,7 @@
             if (!newest?.rows || newest.voted || !Number.isFinite(end) || end <= 0 ||
                 now - newest.received < 1200 || now - edgeSince < 700) return;
             newest.voted = true;
-            votes = [...votes, {pts: newest.pts, start: end - newest.duration}].slice(-5);
+            votes = [...votes, {pts: newest.pts, start: byTag(newest, end - newest.duration)}].slice(-5);
             const support = vote => votes.filter(other =>
                 Math.abs(startOf(vote, other) - vote.start) < .12).length;
             const best = votes.reduce((a, b) => support(b) >= support(a) ? b : a);
@@ -234,11 +254,38 @@
             }
         }
 
+        // Opened with ?meter, the page writes down what the needles are working from on this device.
+        let report, reportTimer;
+        if (new URLSearchParams(location.search).has("meter")) {
+            report = document.createElement("pre");
+            report.id = "meterReport";
+            report.dir = "ltr";
+            report.style.cssText = "position:fixed;inset:auto 0 0;z-index:999;margin:0;padding:10px 14px;" +
+                "background:#000;color:#fff;font:13px/1.5 monospace;white-space:pre-wrap";
+            document.body.append(report);
+            const number = value => Number.isFinite(value) ? value.toFixed(2) : "none";
+            reportTimer = setInterval(() => {
+                const cues = Array.from(player.textTracks || []).filter(track => track.kind === "metadata")
+                    .flatMap(track => Array.from(track.cues || [], cue => cue.startTime));
+                const live = queue.find(item => item.start <= clock && item.end > clock);
+                report.textContent = [
+                    "version vu-v5",
+                    `segments ${received}  waiting ${pending.length}  ready ${queue.length}`,
+                    `player ${number(player.currentTime)}  clock ${number(clock)}  buffer ${number(bufferEnd())}`,
+                    `playing segment ${live ? `${live.sequence} from ${number(live.start)}` : "none"}`,
+                    `votes ${votes.map(vote => number(anchor ? vote.start - startOf(vote, anchor) : NaN)).join(" ")}`,
+                    `tags ${cues.length}  last ${number(cues.at(-1))}  shift ${number(tagShift)}`
+                ].join("\n");
+            }, 500);
+        }
+
         navigator.serviceWorker.addEventListener("message", receive);
         frame = requestAnimationFrame(sample);
         return () => {
             closed = true;
             clearTimeout(idleTimer);
+            clearInterval(reportTimer);
+            report?.remove();
             cancelAnimationFrame(frame);
             navigator.serviceWorker.removeEventListener("message", receive);
             // Retain timestamps and levels only. A short lock can end inside a segment
