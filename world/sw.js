@@ -1,5 +1,5 @@
 // پوستهٔ اپ برای باز شدن بدون اینترنت. صدا و داده‌های زنده هرگز ذخیره نمی‌شوند.
-const V='javdan-world-cabinet-v2';
+const V='javdan-world-cabinet-v3';
 const SHELL=['./','manifest.webmanifest?v=83ea98e030','icon-192.png?v=83ea98e030','icon-512.png?v=83ea98e030','vazir.woff2','cal.js','ev.json','clock.js?v=studio-v1'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('javdan-world-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -12,8 +12,9 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();const x=r.clone();e.waitUntil(caches.open(V).then(c=>c.put(new URL(u.pathname,u).href,x)).catch(()=>{}));return r}).catch(async()=>await (await caches.open(V)).match(e.request,{ignoreSearch:true})||Response.error()));
 });
 
-// Only observe short, same-station segments the visible player already requested.
-// The native player gets the original response as soon as its headers arrive.
+// Only tell the visible player's page which same-station segment the player asks for.
+// The sound itself never passes through this worker: the browser may stop a worker at any
+// moment, and a response it was still handing over would break off and cut the radio.
 const meters = new Map();
 self.addEventListener("message", event => {
   const {type, session} = event.data || {};
@@ -29,24 +30,14 @@ self.addEventListener("fetch", event => {
   if (!entry || entry.until < Date.now() || event.request.method !== "GET" ||
       event.request.mode !== "cors") return;
   const url = new URL(event.request.url);
-  if (url.origin !== "https://a7.asurahosting.com") return;
+  if (url.origin !== "https://a7.asurahosting.com" || url.search) return;
   const segment = url.pathname.match(/^\/hls\/radio_javdan\/aac_(?:lofi|midfi|hifi)_\d+_\d+_(\d+)\.ts$/);
   if (!segment) return;
 
-  const response = fetch(event.request);
-  // Register the clone before respondWith consumes the response body.
-  event.waitUntil(response.then(async result => {
-    if (![200, 206].includes(result.status) || result.type === "opaque" ||
-        Number(result.headers.get("content-length")) > 512000) return;
-    const copy = result.clone();
-    const bytes = await copy.arrayBuffer();
-    if (bytes.byteLength > 512000) return;
-    const client = await self.clients.get(event.clientId);
-    if (!client || client.visibilityState === "hidden" ||
-        meters.get(client.id)?.session !== entry.session) return;
+  event.waitUntil(self.clients.get(event.clientId).then(client => {
+    if (!client || client.visibilityState === "hidden") return;
     client.postMessage({
-      type: "javdan-ts", session: entry.session, sequence: Number(segment[1]), bytes
-    }, [bytes]);
+      type: "javdan-segment", session: entry.session, sequence: Number(segment[1]), url: url.href
+    });
   }).catch(() => {}));
-  event.respondWith(response);
 });

@@ -1,4 +1,4 @@
-// Read only the AAC packets already delivered to the native HLS player.
+// Measure the same segments that the native HLS player plays, without touching its sound.
 (() => {
     const ptsCycle = 2 ** 33;
     const ptsRate = 90000;
@@ -86,32 +86,97 @@
         let votes = sameTimeline ? timing.votes || [] : [];
         let newest, edge = bufferEnd(), edgeSince = performance.now();
         let lastTime = -1, advancedAt = 0, clock, heardUntil;
-        let failedAt = 0, received = 0, tagShift;
+        let failedAt = 0, received = 0, filled = 0, tagShift;
+        const downloading = new Set();
+        let filling = false, uncoveredSince = 0, fillAfter = 0;
         const meterGapGrace = 750;
 
+        // The service worker names each segment the player asks for.
         function receive(event) {
             const packet = event.data;
             if (closed || event.source !== navigator.serviceWorker.controller ||
-                packet?.type !== "javdan-ts" || packet.session !== session ||
-                !(packet.bytes instanceof ArrayBuffer) || packet.bytes.byteLength > 512000 ||
-                !Number.isSafeInteger(packet.sequence) || packet.sequence < (latest?.sequence ?? 0) - 12 ||
-                queue.some(item => item.sequence === packet.sequence) ||
-                pending.some(item => item.sequence === packet.sequence) || pending.length >= 8) return;
+                packet?.type !== "javdan-segment" || packet.session !== session ||
+                !Number.isSafeInteger(packet.sequence) || packet.sequence < (latest?.sequence ?? 0) - 12) return;
+            if (!newest || packet.sequence > newest.sequence)
+                newest = {sequence: packet.sequence, requested: performance.now()};
+            download(packet.sequence, packet.url).catch(() => {});
+        }
+
+        function known(sequence) {
+            return downloading.has(sequence) || queue.some(item => item.sequence === sequence) ||
+                pending.some(item => item.sequence === sequence);
+        }
+
+        // The lightest stream carries the same sound in the same segments, with the same numbers
+        // and timestamps, so the needles cost a slow connection as little as possible.
+        const options = {cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer"};
+        async function download(sequence, address) {
+            if (known(sequence) || pending.length + downloading.size >= 8) return;
+            const url = new URL(address, player.currentSrc);
+            url.pathname = url.pathname.replace(/aac_(?:midfi|hifi)_/, "aac_lofi_");
+            url.search = "meter"; // Tells the service worker that this is not the player's request.
+            downloading.add(sequence);
+            try {
+                const response = await fetch(url, {...options, signal: AbortSignal.timeout(8000)});
+                if (!response.ok) return;
+                const bytes = await response.arrayBuffer();
+                if (!closed && bytes.byteLength <= 512000) add(sequence, bytes);
+            } finally { downloading.delete(sequence); }
+        }
+
+        function add(sequence, bytes) {
+            const item = {sequence, received: performance.now()};
             received++;
-            const item = {sequence: packet.sequence, received: performance.now()};
             pending.push(item);
-            if (!newest || item.sequence > newest.sequence) newest = item;
             if (!frame) {
                 clearTimeout(idleTimer);
                 frame = requestAnimationFrame(sample);
             }
             try {
                 decoder ??= new OfflineAudioContext(2, 1, 48000);
-                const {audio, pts, tag} = extractAAC(new Uint8Array(packet.bytes));
+                const {audio, pts, tag} = extractAAC(new Uint8Array(bytes));
                 decoder.decodeAudioData(audio)
                     .then(buffer => { if (!closed) Object.assign(item, envelope(buffer), {pts, tag}); })
                     .catch(() => { item.invalid = true; });
             } catch { item.invalid = true; }
+        }
+
+        // The browser may stop the service worker at any moment, and what the player asks for until
+        // it is back is never reported. One missed segment would rest the needles for four
+        // seconds, so look it up in the station's list.
+        function fillGaps(now) {
+            if (!anchor || !latest || filling || player.paused || now < fillAfter) return;
+            const until = Math.min(bufferEnd(), player.currentTime + 8) - .1;
+            let covered = player.currentTime;
+            for (const item of [...queue].sort((a, b) => a.start - b.start))
+                if (item.start <= covered + .1 && item.end > covered) covered = item.end;
+            if (covered >= until) {
+                uncoveredSince = 0;
+                return;
+            }
+            // The copy for the needles arrives a moment after the player's.
+            uncoveredSince ||= now;
+            if (now - uncoveredSince < 600) return;
+            fillAfter = now + 2000;
+            filling = true;
+            const sequenceAt = time =>
+                latest.sequence + (time - (latest.end - latest.duration)) / latest.duration;
+            fetchSegments(Math.floor(sequenceAt(covered) - .1), Math.ceil(sequenceAt(until) + .1))
+                .catch(() => {}).finally(() => { filling = false; });
+        }
+
+        async function fetchSegments(first, last) {
+            const list = new URL("aac_lofi.m3u8", player.currentSrc);
+            const response = await fetch(list, {...options, signal: AbortSignal.timeout(8000)});
+            if (!response.ok) return;
+            const names = (await response.text()).match(/^aac_lofi_\d+_\d+_\d+\.ts$/gm) || [];
+            await Promise.all(names.map(name => {
+                const sequence = Number(name.match(/(\d+)\.ts$/)[1]);
+                if (sequence >= first && sequence <= last && !known(sequence)) {
+                    filled++;
+                    return download(sequence, name);
+                }
+            }));
         }
 
         function secondsBetween(from, to) {
@@ -139,17 +204,20 @@
 
         // The end of the buffer is the end of the newest segment, but only once the player has
         // taken that segment in. Reading it too early puts the needles a whole segment away
-        // from the music, so wait for a steady buffer and check again with every segment.
+        // from the music, so wait until the buffer has grown since the player asked for the
+        // segment and is steady again, and check again with every segment.
         function settle(now) {
             const end = bufferEnd();
             if (Math.abs(end - edge) > .02) {
                 edge = end;
                 edgeSince = now;
             }
-            if (!newest?.rows || newest.voted || !Number.isFinite(end) || end <= 0 ||
-                now - newest.received < 1200 || now - edgeSince < 700) return;
+            if (!newest || newest.voted || !Number.isFinite(end) || end <= 0 ||
+                edgeSince < newest.requested || now - edgeSince < 700) return;
+            const segment = [...queue, ...pending].find(item => item.sequence === newest.sequence);
+            if (!segment?.rows) return;
             newest.voted = true;
-            votes = [...votes, {pts: newest.pts, start: byTag(newest, end - newest.duration)}].slice(-5);
+            votes = [...votes, {pts: segment.pts, start: byTag(segment, end - segment.duration)}].slice(-5);
             const support = vote => votes.filter(other =>
                 Math.abs(startOf(vote, other) - vote.start) < .12).length;
             const best = votes.reduce((a, b) => support(b) >= support(a) ? b : a);
@@ -223,6 +291,7 @@
             const passed = now - last, elapsed = Math.min(passed, 100);
             last = now;
             align(now);
+            fillGaps(now);
             const reported = player.currentTime;
             if (reported !== lastTime) {
                 lastTime = reported;
@@ -269,8 +338,8 @@
                     .flatMap(track => Array.from(track.cues || [], cue => cue.startTime));
                 const live = queue.find(item => item.start <= clock && item.end > clock);
                 report.textContent = [
-                    "version vu-v5",
-                    `segments ${received}  waiting ${pending.length}  ready ${queue.length}`,
+                    "version vu-v6",
+                    `segments ${received}  filled ${filled}  waiting ${pending.length}  ready ${queue.length}`,
                     `player ${number(player.currentTime)}  clock ${number(clock)}  buffer ${number(bufferEnd())}`,
                     `playing segment ${live ? `${live.sequence} from ${number(live.start)}` : "none"}`,
                     `votes ${votes.map(vote => number(anchor ? vote.start - startOf(vote, anchor) : NaN)).join(" ")}`,
