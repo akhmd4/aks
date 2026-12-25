@@ -36,10 +36,8 @@
 #soon .trackLine>:first-child{flex:none;min-width:4.6em}
 }
 
-/* The approved Canva photograph is the lighted panel, behind the live instruments. */
+/* Studio colours, day and night. */
 #radio {
-    --studio-plate: url("studio-day.webp?v=dark-lacquer-1");
-    --studio-base: #d1ccc1;
     --studio-panel: #efede6;
     --studio-edge: #baa77f;
     --studio-metal: #d7bd7c;
@@ -47,29 +45,17 @@
     --studio-key-base: #143f34;
     --studio-key-ink: #fff9e9;
     --studio-key-sheen: #f4ffed14;
-    --studio-clock-paper: #fff5d7;
-    --studio-clock-edge: #d9bb77;
-    --studio-clock-ring: #79511d;
-    --studio-clock-hands: #183128;
-    --studio-clock-second: #a63125;
     --studio-digital-paper: #fff4d9;
     --studio-digital-ink: #153d30;
     --studio-digital-accent: #6f4a20;
 }
 :root[data-theme="dark"] #radio {
-    --studio-plate: url("studio-night.webp?v=dark-lacquer-1");
-    --studio-base: #121414;
     --studio-panel: #171a1a;
     --studio-edge: #6e5c35;
     --studio-metal: #9e8048;
     --studio-key-top: #216c53;
     --studio-key-base: #082b20;
     --studio-key-sheen: #f4ffed25;
-    --studio-clock-paper: #050505;
-    --studio-clock-edge: #050505;
-    --studio-clock-ring: #b88231;
-    --studio-clock-hands: #fff0ca;
-    --studio-clock-second: #ff5237;
     --studio-digital-paper: #06100c;
     --studio-digital-ink: #fff0cd;
     --studio-digital-accent: #ffe1a8;
@@ -80,7 +66,7 @@
     border-color: var(--studio-edge);
     box-shadow: inset 0 1px 0 #f2d7a630, 0 6px 17px #34251624;
 }
-/* Fit the photographic plate inside the console's grid cell. */
+/* Fit the panel inside the console's grid cell. */
 :root[data-theme] #radio #gauges {
     position: relative;
     display: flex;
@@ -91,20 +77,24 @@
     min-height: 0;
     container-type: normal;
 }
+/* Piano-black panel. The instruments paint themselves; see "The instruments are painted" below. */
 #radio .studio-panel {
     flex: none;
     width: 100%;
     aspect-ratio: 1400 / 389;
     position: relative;
-    background: #000;
+    border-radius: 1.15% / 4.1%;
+    background: linear-gradient(176deg, #2b2c2d 0, #111212 9%, #060606 46%, #000 72%, #0d0d0d 100%);
+    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 1px #ffffff2e, 0 3px 12px #0004;
 }
-/* Mask the studio backdrop so the device has a solid black surround in either theme. */
+/* One hairline of inlaid gold. */
 #radio .studio-panel::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: var(--studio-plate) center / 100% 100% no-repeat;
-    clip-path: inset(5.5% 1.65% 5.4% round 1.05% / 3.7%);
+    inset: 2.6% .72%;
+    border: 1px solid #c39a50;
+    border-radius: .9% / 3.2%;
+    opacity: .62;
     pointer-events: none;
 }
 /* A compact playback header gives the instrument plate more height on wide screens. */
@@ -162,8 +152,6 @@
     }
     #radio #console .studio-panel {
         width: min(100cqw, 359.8cqh, 1440px);
-        border-radius: 12px;
-        box-shadow: inset 0 0 0 1px #28241f, 0 3px 12px #0004;
     }
 }
 :root[data-theme] #radio #zoomstage #gauges {
@@ -171,8 +159,7 @@
     width: min(96%, 350cqh, 1440px);
 }
 #radio #zoomstage .studio-panel {
-    border-radius: clamp(8px, 1.2vw, 18px);
-    box-shadow: 0 20px 45px #0005;
+    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 1px #ffffff2e, 0 20px 45px #0005;
 }
 :root[data-theme] #radio #gauges .instrument {
     position: absolute;
@@ -190,33 +177,12 @@
     aspect-ratio: auto;
 }
 :root[data-theme] #radio #gauges #center { border-radius: 50%; }
-#radio #gauges :is(#left,#right)::before {
-    content: "";
-    position: absolute;
-    left: var(--studio-face-left);
-    top: var(--studio-face-top);
-    width: var(--studio-face-width);
-    height: var(--studio-face-height);
-    border-radius: 2%;
-    background: var(--studio-vu-edge);
-    pointer-events: none;
-}
-:root[data-theme] #radio #gauges .instrument > svg {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    background: transparent;
-    box-shadow: none;
-    pointer-events: none;
-}
 :root[data-theme] #radio #gauges .instrument:focus-visible {
     outline: 3px solid #ffe2a3;
     outline-offset: 2px;
     box-shadow: 0 0 0 5px #211914;
 }
-/* Give both windows more room in portrait stereo zoom using crops of the same plate. */
+/* Give both windows more room in portrait stereo zoom. */
 @media (orientation: portrait), (max-width: 599px) {
     :root[data-theme] #radio #zoomstage #gauges { width: min(94%, 62cqh, 480px); }
     #radio #zoomstage .studio-panel {
@@ -233,29 +199,64 @@
         inset: auto !important;
         width: 100% !important;
         height: auto !important;
-        aspect-ratio: var(--studio-crop-ratio);
-        border-radius: 10px;
-        background: var(--studio-base) var(--studio-plate) var(--studio-crop-position) / var(--studio-crop-size) no-repeat;
+        aspect-ratio: 500 / 335;
+        border-radius: 6% / 9%;
         box-shadow: 0 7px 19px #100a0770;
     }
     :root[data-theme] #radio #zoomstage #gauges #center { display: none; }
 }
-#radio .studio-clock-hand { filter: drop-shadow(.006px .012px .007px #0c0906a0); }
-#radio .studio-needle-shadow { filter: blur(.007px); }
-#radio .peak { filter: drop-shadow(0 0 4px #f93829); }
-#radio .vu-status {
-    font: 550 26px VZ, sans-serif;
-    direction: rtl;
-    unicode-bidi: isolate;
-    fill: var(--studio-vu-ink);
+#radio .studio-face { position: absolute; inset: 0; display: block; container-type: inline-size; pointer-events: none; }
+#radio .studio-face > * { position: absolute; left: 0; top: 0; display: block; }
+#radio .studio-face > canvas { width: 100%; height: 100%; }
+#radio .studio-face > .studio-second {
+    left: 46.2382%; top: 13.6364%; width: 7.5235%; height: 47.0219%;
+    transform-origin: 50% 77.3333%;
+    will-change: transform;
+}
+#radio .studio-face > .studio-second.shadow { left: 46.8%; top: 14.7%; }
+#radio .studio-face > .studio-needle {
+    left: 48.4%; top: 24.4776%; width: 3.2%; height: 61.4925%;
+    transform-origin: 50% 100%;
+    will-change: transform;
+}
+#radio .studio-face > .studio-needle.shadow { left: 49.3%; top: 25.9%; }
+/* The hub hides the needle's foot. */
+#radio .studio-needle { clip-path: inset(0 0 14.6% 0); }
+#radio .instrument:not([data-meter="active"]) .studio-needle { transition: transform .5s cubic-bezier(.3,.1,.3,1); }
+#radio .studio-lamp {
+    width: 89.6%; height: 84.5%; left: 5.2%; top: 7.8%;
+    border-radius: 2%;
+    background: radial-gradient(ellipse 72% 92% at 50% 100%, #ffc65e60, #ffb84a20 55%, transparent);
+    /* The lamp is behind the hub cover. */
+    -webkit-mask: radial-gradient(circle 7.1cqw at 50% 94.7%, transparent 97%, #000);
+    mask: radial-gradient(circle 7.1cqw at 50% 94.7%, transparent 97%, #000);
+    opacity: 0;
+    transition: opacity .7s;
+}
+#radio .instrument[data-meter="active"] .studio-lamp { opacity: 1; }
+#radio .studio-peak {
+    width: 6.4%; aspect-ratio: 1; left: 86%; top: 13.73%;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, #ffd9cb 10%, #ff4a35 34%, #ff3a2a66 48%, transparent);
+    opacity: 0;
+}
+#radio .studio-face > .vu-status {
+    top: 60.5%; width: 100%;
+    text-align: center;
+    font: 560 max(11px, 4.7cqw)/1.2 VZ, sans-serif;
+    color: var(--studio-vu-ink);
 }
 :root[data-theme] #radio #zoomstage #dial.studio-clock {
     border-radius: 50%;
-    overflow: hidden;
-    background: var(--studio-base) var(--studio-plate) 49.979% 46.124% / 481.242% 133.885% no-repeat;
+    background: none;
     box-shadow: 0 10px 28px #0005;
 }
-:root[data-theme] #radio #zoomstage #dial.studio-clock > svg { background: transparent; }
+@container (max-width: 210px) {
+    #radio .studio-face > .vu-status { top: 49.5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #radio :is(.studio-needle, .studio-lamp) { transition: none !important; }
+}
 #radio #dial.studio-clock:not([data-f="0"]) .digital {
     inset: 8%;
     border-radius: 50%;
@@ -292,49 +293,35 @@
     background: linear-gradient(178deg, #d7b78313, transparent 65%), var(--panel);
 }
 @media (prefers-contrast: more) {
-    #radio :is(.studio-clock-hand, .studio-needle-shadow, .peak) { filter: none; }
     :root[data-theme] #radio #keys #pp,
     :root[data-theme] #radio #relay { outline: 1px solid currentColor; }
 }
 
 #radio {
-    --studio-vu-lamp: #fff0c8;
-    --studio-vu-plate: #ebcd8a;
-    --studio-vu-edge: #d2ac72;
     --studio-vu-ink: #27180e;
-    --studio-vu-red: #7a2319;
-    --studio-vu-needle: #92241d;
 }
 :root[data-theme="dark"] #radio {
-    --studio-vu-lamp: #37220d;
-    --studio-vu-plate: #151009;
-    --studio-vu-edge: #050505;
     --studio-vu-ink: #ffe4a1;
-    --studio-vu-red: #ff6150;
-    --studio-vu-needle: #ed503b;
 }
-#radio .studio-vu-lamp { stop-color: var(--studio-vu-lamp); }
-#radio .studio-vu-plate { stop-color: var(--studio-vu-plate); }
-#radio .studio-vu-edge { stop-color: var(--studio-vu-edge); }
-#radio .vu-ink { color: var(--studio-vu-ink); }
-#radio .vu-red { color: var(--studio-vu-red); }
-#radio :is(.studio-vu-number,.studio-vu-legend,.studio-tehran-label) {
-    font-family: system-ui, sans-serif;
-    text-anchor: middle;
-    font-weight: 660;
+/* In the enlarged landscape views the keys share the header row, so the instruments get the height. */
+@media (min-width: 600px) and (orientation: landscape) {
+    :root[data-theme] #radio[data-zoom] #keys {
+        position: fixed;
+        top: calc(env(safe-area-inset-top) + 6px);
+        left: calc(env(safe-area-inset-left) + 224px);
+        width: clamp(230px, 30vw, 420px);
+        height: 76px;
+    }
+    :root[data-theme] #radio[data-zoom] #zoomstage { top: 96px; bottom: 8px; }
+    :root[data-theme] #radio[data-zoom] #zoomname { top: 8px; right: 24px; max-width: calc(100% - 520px); }
 }
-#radio .studio-vu-number { font-size: .151px; fill: currentColor; }
-#radio .studio-vu-legend { font-size: .157px; fill: currentColor; }
-#radio .studio-tehran-label { font-size: .052px; }
-:root[data-theme="dark"] #radio .vu-ink { filter: drop-shadow(0 0 .016px #ffbb4dbb); }
-:root[data-theme="dark"] #radio .vu-red { filter: drop-shadow(0 0 .012px #fc584080); }
-#radio .studio-mark-light { filter: drop-shadow(0 0 .017px #ffba3eaf); }
-@media (max-width: 480px) and (orientation: portrait) {
-    #radio #console .studio-vu-detail { display: none; }
+@media (min-width: 600px) and (min-height: 571px) and (orientation: landscape) {
+    :root[data-theme] #radio[data-zoom] #keys { top: 16px; left: max(262px, 21vw); }
 }
-@media (prefers-contrast: more) {
-    #radio .studio-mark-light,
-    :root[data-theme="dark"] #radio :is(.vu-ink,.vu-red) { filter: none; }
+/* On phones the console's own rounded corners frame the panel. */
+@media (orientation: portrait), (max-width: 599px) {
+    #radio #console .studio-panel { border-radius: 0; box-shadow: none; }
+    #radio #console .studio-panel::before { inset: 3px; border-radius: 16px 16px 3px 3px; }
 }
 </style> <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -890,251 +877,461 @@ function measure() {
     } catch { noSignal(); }
 }
 
-// The coordinate frames below are projected from the Canva scene's orthographic camera.
+// The instruments are painted at the screen's own resolution, so no photograph is downloaded.
+// Everything still is one canvas; only the needles and second hands move, and the compositor
+// turns those without repainting. All coordinates are in panel units (1400 × 389).
 const studioWidth = 1400, studioHeight = 389;
-const studioLayout = {
-    "left": {
-        "box": [
-            35.076,
-            32.594,
-            501.661,
-            342.627
-        ],
-        "needle": [
-            165.292,
-            0.082,
-            0.0,
-            165.001,
-            285.842,
-            287.038
-        ],
-        "shadow": [
-            165.292,
-            0.082,
-            0.0,
-            165.001,
-            287.91,
-            289.233
-        ],
-        "peak": [
-            370.237,
-            355.362
-        ]
-    },
-    "right": {
-        "box": [
-            862.973,
-            33.007,
-            501.661,
-            342.627
-        ],
-        "needle": [
-            165.292,
-            0.082,
-            0.0,
-            165.001,
-            1113.739,
-            287.451
-        ],
-        "shadow": [
-            165.292,
-            0.082,
-            0.0,
-            165.001,
-            1115.808,
-            289.646
-        ],
-        "peak": [
-            1198.134,
-            355.775
-        ]
-    },
-    "center": {
-        "box": [
-            554.315,
-            45.41,
-            290.914,
-            290.547
-        ],
-        "needle": [
-            165.292,
-            0.082,
-            0.0,
-            165.001,
-            699.669,
-            191.424
-        ],
-        "tehran": [
-            165.292,
-            0.082,
-            0.0,
-            165.001,
-            699.701,
-            246.97
-        ]
-    }
+const meterFace = {width: 500, height: 335, pivotX: 250, pivotY: 288, sweep: 50};
+const clockFace = {width: 319, height: 319};
+const studioBoxes = {
+    left: [27, 27, meterFace.width, meterFace.height],
+    center: [540.5, 35, clockFace.width, clockFace.height],
+    right: [873, 27, meterFace.width, meterFace.height],
 };
 
-function studioFrame(name, content) {
-    return `<g transform="matrix(${name.join(" ")})">${content}</g>`;
+const studioPalettes = {
+    light: {
+        gold: ["#6b4a1c", "#f8e3a8", "#c2964a", "#fff3cd", "#a5782f", "#e4c37c", "#7b5722"],
+        lip: "#14110d", face: ["#fffdf3", "#fbeecb", "#e6cb92"],
+        ink: "#241a10", red: "#a3211b", needle: ["#c2281f", "#7d1510"], jewel: "#5d1a16",
+        dial: ["#fffdf5", "#fdf3da", "#ead5a6"], track: "#4a3418", hands: ["#2f5a49", "#0f2a20"],
+        baton: ["#d3a249", "#94661f", "#5c3c10"], brand: "#5a3f17", recess: .30, glow: 0,
+    },
+    dark: {
+        gold: ["#2f210d", "#d3b069", "#7d5c28", "#f7dfa2", "#66481c", "#b18f4e", "#3a2911"],
+        lip: "#050504", face: ["#4a2a0c", "#1c1108", "#070504"],
+        ink: "#ffe4a6", red: "#ff6350", needle: ["#ff6a50", "#c52d20"], jewel: "#3d0f0c",
+        dial: ["#1b1d1c", "#0c0d0d", "#030303"], track: "#d9b872", hands: ["#fffaf0", "#cbb27c"],
+        baton: ["#fff0c0", "#cda253", "#7d5c28"], brand: "#e9cb8a", recess: .75, glow: 7,
+    },
+};
+
+const meterRange = 10 ** .15;
+// The left stop is a little below −20, where a real needle rests.
+function studioVUAngle(amplitude) {
+    const position = (Math.max(.025, Math.min(meterRange, amplitude)) - .1) / (meterRange - .1);
+    return meterFace.sweep * (2*position - 1);
 }
 
-function studioHand(id, length, width, color, tail = .09) {
-    return `<g id="${id}" class="studio-clock-hand" fill="${color}">
-      <path d="M${-width} ${tail} L${-width * .55} -.12 L-.002 ${-length} H.002 L${width * .55} -.12 L${width} ${tail}Z"/>
-      <path d="M0 ${tail} V${-length} L${width * .55} -.12 L${width} ${tail}Z" fill="#ffebba" opacity=".22"/>
-    </g>`;
+function ramp(gradient, colors) {
+    colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color));
+    return gradient;
+}
+function roundedPath(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + width, y, x + width, y + height, radius);
+    ctx.arcTo(x + width, y + height, x, y + height, radius);
+    ctx.arcTo(x, y + height, x, y, radius);
+    ctx.arcTo(x, y, x + width, y, radius);
+    ctx.closePath();
+}
+function disc(ctx, x, y, radius, fill) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2*Math.PI);
+    ctx.fillStyle = fill;
+    ctx.fill();
+}
+function ring(ctx, x, y, radius, width, stroke) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2*Math.PI);
+    ctx.lineWidth = width;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+}
+function dialText(ctx, text, x, y, size, weight = 600, spacing = 0) {
+    ctx.font = `${weight} ${size}px Dial, system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    if ("letterSpacing" in ctx) ctx.letterSpacing = spacing + "px";
+    ctx.fillText(text, x + spacing/2, y);
 }
 
-function studioClockMark(angle) {
-    return `<g transform="rotate(${angle})">
-      <rect x="-.033" y="-.718" width=".066" height=".162" rx=".013" fill="#cc963c" class="studio-mark-light"/>
-      <rect x="-.019" y="-.704" width=".038" height=".128" rx=".008" fill="#238362" stroke="#a0dca6" stroke-width=".005"/>
-    </g>`;
-}
+function paintMeterFace(ctx, colors, {id, small}) {
+    const {width, height, pivotX, pivotY} = meterFace;
+    // Gold frame: a bright outer chamfer, a satin flat and a dark inner chamfer.
+    roundedPath(ctx, 0, 0, width, height, 30);
+    ctx.fillStyle = "#000";
+    ctx.fill();
+    roundedPath(ctx, 3, 3, width - 6, height - 6, 27);
+    ctx.fillStyle = ramp(ctx.createLinearGradient(0, 0, width*.55, height), colors.gold);
+    ctx.fill();
+    roundedPath(ctx, 7, 7, width - 14, height - 14, 23);
+    ctx.fillStyle = ramp(ctx.createLinearGradient(width, 0, width*.35, height), colors.gold);
+    ctx.fill();
+    roundedPath(ctx, 17, 17, width - 34, height - 34, 15);
+    ctx.fillStyle = ramp(ctx.createLinearGradient(0, height, 0, 0), [colors.gold[1], colors.gold[4], colors.gold[0]]);
+    ctx.fill();
+    roundedPath(ctx, 20, 20, width - 40, height - 40, 13);
+    ctx.fillStyle = colors.lip;
+    ctx.fill();
 
-function studioClockHands(prefix = "") {
-    const {needle, tehran} = studioLayout.center;
-    const dialGradient = prefix + "studio-clock-paper";
-    return studioFrame(needle,
-        `<defs><radialGradient id="${dialGradient}" cx=".47" cy=".43" r=".68">
-          <stop offset=".5" stop-color="var(--studio-clock-paper)"/>
-          <stop offset="1" stop-color="var(--studio-clock-edge)"/>
-        </radialGradient></defs>
-          <circle r=".744" class="studio-clock-paper" fill="url(#${dialGradient})"/>
-          <circle r=".722" fill="none" stroke="var(--studio-clock-ring)" stroke-width=".010" class="studio-mark-light"/>
-          <circle r=".708" fill="none" stroke="#ffda83" stroke-opacity=".56" stroke-width=".0037"/>
-          ${[0,90,270].map(studioClockMark).join("")}`
-    ) + studioFrame(tehran,
-        '<circle cy=".018" r=".191" fill="#06291f" stroke="#e1b456" stroke-width=".010"/>' +
-        '<circle cy=".018" r=".175" fill="none" stroke="#52aa87" stroke-opacity=".60" stroke-width=".004"/>' +
-        '<text x="0" y=".132" text-anchor="middle" fill="#ffe2a3" class="studio-tehran-label">TEHRAN</text>'
-    ) + studioFrame(needle,
-        studioHand(prefix + "lh", .38, .030, "var(--studio-clock-hands)") +
-        studioHand(prefix + "lm", .546, .021, "var(--studio-clock-hands)") +
-        studioHand(prefix + "ls", .668, .009, "var(--studio-clock-second)") +
-        '<circle r=".037" fill="#743e26" stroke="#d7b685" stroke-width=".013"/><circle r=".012" fill="#e8c189"/>'
-    ) + studioFrame(tehran,
-        studioHand(prefix + "th", .077, .0065, "#ebcf9d", .011) +
-        studioHand(prefix + "tm", .116, .0045, "#fff0cc", .013) +
-        '<circle r=".01" fill="#dfbb7b"/>'
-    );
-}
+    // Window, lit from the lamp at the foot of the scale.
+    ctx.save();
+    roundedPath(ctx, 26, 26, width - 52, height - 52, 9);
+    ctx.clip();
+    ctx.fillStyle = ramp(ctx.createRadialGradient(pivotX, pivotY - 6, 10, pivotX, pivotY - 40, 330), colors.face);
+    ctx.fillRect(0, 0, width, height);
+    const recess = ctx.createLinearGradient(0, 26, 0, 62);
+    recess.addColorStop(0, `rgba(20,10,0,${colors.recess})`);
+    recess.addColorStop(1, "rgba(20,10,0,0)");
+    ctx.fillStyle = recess;
+    ctx.fillRect(26, 26, width - 52, 36);
 
-function studioDial() {
-    return `<svg viewBox="${studioLayout.center.box.join(" ")}" aria-hidden="true">
-      <g class="analog">${studioClockHands("big")}</g>
-    </svg>`;
-}
-
-function studioClockTime(date, prefix = "") {
-    const minutes = date.getMinutes() + date.getSeconds()/60;
-    const [tehranHour, tehranMinute] = _t.format(date).split(":").map(Number);
-    const iranMinutes = tehranMinute + date.getSeconds()/60;
-    for (const [hand, degree] of [
-        ["lh", 30*date.getHours() + minutes/2], ["lm", 6*minutes],
-        ["th", 30*tehranHour + iranMinutes/2], ["tm", 6*iranMinutes],
-    ]) t(prefix + hand).setAttribute("transform", `rotate(${degree})`);
-    if (Tt.matches) t(prefix + "ls").setAttribute("transform", `rotate(${6*date.getSeconds()})`);
-}
-
-function sweepHand(hand, center) {
-    let frame = 0;
-    function draw() {
-        hand.setAttribute("transform", `rotate(${Date.now()%60000*.006} ${center} ${center})`);
-        frame = requestAnimationFrame(draw);
+    ctx.save();
+    ctx.translate(pivotX, pivotY);
+    ctx.shadowBlur = colors.glow * ctx.getTransform().a;
+    const inner = 186, start = -Math.PI/2;
+    const turn = degrees => degrees * Math.PI/180;
+    const zero = studioVUAngle(1);
+    const arc = (color, from, to, weight, radius = inner) => {
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, start + turn(from), start + turn(to));
+        ctx.lineWidth = weight;
+        ctx.strokeStyle = ctx.shadowColor = color;
+        ctx.stroke();
+    };
+    arc(colors.ink, studioVUAngle(.1), zero, small ? 4 : 2.6);
+    arc(colors.red, zero, studioVUAngle(meterRange), small ? 11 : 8, inner + (small ? 3.5 : 2.7));
+    const labels = small ? [-20, -10, -5, 0, 3] : [-20, -10, -7, -5, -3, 0, 3];
+    for (let level = -20; level <= 3; level++) {
+        const major = labels.includes(level);
+        if (!major && (small || level < -10 && level % 2)) continue;
+        const angle = turn(studioVUAngle(10 ** (level/20)));
+        const color = level > 0 ? colors.red : colors.ink;
+        ctx.save();
+        ctx.rotate(angle);
+        ctx.strokeStyle = ctx.shadowColor = color;
+        ctx.lineWidth = major ? (small ? 5 : 3.4) : 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -inner);
+        ctx.lineTo(0, -inner - (major ? 23 : 14));
+        ctx.stroke();
+        ctx.restore();
+        if (!major) continue;
+        // The end labels are wide; keep them clear of their marks.
+        const radius = inner + (small ? 50 : 41) + (level === -20 || level === 3 ? 8 : 0);
+        const size = small ? 37 : level === -7 || level === -3 ? 20 : 26;
+        ctx.fillStyle = ctx.shadowColor = color;
+        dialText(ctx, level === 3 ? "+3" : String(level).replace("-", "−"),
+            radius*Math.sin(angle), -radius*Math.cos(angle) + size*.36, size, 620);
     }
+    ctx.fillStyle = ctx.shadowColor = colors.ink;
+    dialText(ctx, "VU", 0, small ? -134 : -112, small ? 38 : 34, 560, 3);
+    if (!small) {
+        ctx.globalAlpha = .72;
+        dialText(ctx, id === "left" ? "L" : "R", -196, -8, 19, 640);
+        dialText(ctx, "PEAK", 168, -222, 11, 640, 1.4);
+    }
+    ctx.restore();
+
+    // Hub cover, under which the needle disappears.
+    const hub = ctx.createRadialGradient(pivotX - 9, pivotY - 24, 2, pivotX, pivotY, 38);
+    ramp(hub, ["#4b4944", "#191816", "#070706"]);
+    ctx.shadowColor = "#0008";
+    ctx.shadowBlur = 8 * ctx.getTransform().a;
+    disc(ctx, pivotX, pivotY + 6, 34, hub);
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = "transparent";
+    ring(ctx, pivotX, pivotY + 6, 33, 2.4, ramp(ctx.createLinearGradient(pivotX - 34, pivotY - 30, pivotX + 34, pivotY + 20), colors.gold));
+    ctx.restore();
+
+    disc(ctx, 446, 62, 8.5, colors.baton[1]);
+    disc(ctx, 446, 62, 6, colors.jewel);
+}
+
+function needlePath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-3.6, 0);
+    ctx.lineTo(-1.1, -206);
+    ctx.lineTo(1.1, -206);
+    ctx.lineTo(3.6, 0);
+    ctx.closePath();
+}
+function paintNeedle(ctx, colors, {small}) {
+    ctx.translate(8, 206);
+    if (small) ctx.scale(1.55, 1);
+    needlePath(ctx);
+    ctx.fillStyle = colors.needle[0];
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -206);
+    ctx.lineTo(1.1, -206);
+    ctx.lineTo(3.6, 0);
+    ctx.fillStyle = colors.needle[1];
+    ctx.fill();
+}
+function paintNeedleShadow(ctx) {
+    ctx.translate(8, 206);
+    for (const [spread, alpha] of [[2.1, .10], [1.5, .13], [1, .16]]) {
+        ctx.save();
+        ctx.scale(spread, 1);
+        needlePath(ctx);
+        ctx.fillStyle = `rgba(30,12,0,${alpha})`;
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+function baton(ctx, colors, angle, length, width, offset = 0, inlay = false) {
+    ctx.save();
+    ctx.rotate(angle);
+    const x = offset - width/2, y = -110;
+    ctx.fillStyle = "rgba(20,10,0,.28)";
+    ctx.fillRect(x + 1, y + 1.4, width, length);
+    ctx.fillStyle = ramp(ctx.createLinearGradient(x, 0, x + width, 0), [colors.baton[0], colors.baton[1], colors.baton[2]]);
+    ctx.fillRect(x, y, width, length);
+    if (inlay) {
+        ctx.fillStyle = ramp(ctx.createLinearGradient(x, 0, x + width, 0), ["#3fae83", "#0d5a40"]);
+        ctx.fillRect(x + width*.24, y + width*.24, width*.52, length - width*.48);
+    }
+    ctx.restore();
+}
+function paintClockFace(ctx, colors, {small}) {
+    ctx.translate(clockFace.width/2, clockFace.height/2);
+    const metal = (radius, turn = 0) => {
+        const [dark, light, mid, bright, shade, warm] = colors.gold;
+        const tones = [mid, bright, warm, dark, mid, light, warm, dark, shade, bright, light, dark, mid];
+        return ctx.createConicGradient ? ramp(ctx.createConicGradient(turn, 0, 0), tones) :
+            ramp(ctx.createLinearGradient(-radius, -radius, radius, radius), colors.gold);
+    };
+    disc(ctx, 0, 0, 159, "#000");
+    disc(ctx, 0, 0, 156, metal(156, -2.2));
+    // Coin edge.
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(25,14,0,.55)";
+    ctx.beginPath();
+    if (!small) for (let index = 0; index < 180; index++) {
+        const angle = index * Math.PI/90, x = Math.sin(angle), y = Math.cos(angle);
+        ctx.moveTo(x*150.5, y*150.5);
+        ctx.lineTo(x*156, y*156);
+    }
+    ctx.stroke();
+    disc(ctx, 0, 0, 150, colors.gold[0]);
+    disc(ctx, 0, 0, 148.6, metal(149, .7));
+    disc(ctx, 0, 0, 138, ramp(ctx.createLinearGradient(0, -138, 0, 138), [colors.gold[0], colors.gold[4], colors.gold[1]]));
+    disc(ctx, 0, 0, 135, colors.lip);
+    disc(ctx, 0, 0, 131, ramp(ctx.createRadialGradient(-22, -30, 12, 0, 0, 132), colors.dial));
+
+    ctx.save();
+    ctx.shadowColor = colors.track;
+    ctx.shadowBlur = colors.glow * .5 * ctx.getTransform().a;
+    ctx.strokeStyle = colors.track;
+    for (let minute = 0; minute < 60; minute++) {
+        if (small && minute % 5) continue;
+        const angle = minute * Math.PI/30, x = Math.sin(angle), y = -Math.cos(angle);
+        ctx.lineWidth = minute % 5 ? 1.1 : 2.4;
+        ctx.beginPath();
+        ctx.moveTo(x*116, y*116);
+        ctx.lineTo(x*124, y*124);
+        ctx.stroke();
+    }
+    ctx.restore();
+    if (!small) ring(ctx, 0, 0, 126.5, .9, colors.track);
+    for (let hour = 1; hour < 12; hour++) {
+        const quarter = hour % 3 === 0;
+        if (hour === 6) baton(ctx, colors, Math.PI, 8, 7);
+        else baton(ctx, colors, hour*Math.PI/6, quarter ? 31 : 24, quarter ? 11 : small ? 7 : 5.4, 0, quarter);
+    }
+    baton(ctx, colors, 0, 31, 9.5, -7, true);
+    baton(ctx, colors, 0, 31, 9.5, 7, true);
+    if (!small) {
+        ctx.fillStyle = colors.brand;
+        dialText(ctx, "JAVDAN", 0, -45, 13.5, 640, 3.2);
+    }
+
+    // Tehran time.
+    ctx.translate(0, 59);
+    disc(ctx, 0, 0, 41, ramp(ctx.createLinearGradient(-30, -34, 30, 34), colors.baton));
+    disc(ctx, 0, 0, 38.6, ramp(ctx.createRadialGradient(-8, -12, 3, 0, 0, 40), ["#127053", "#07452f", "#032419"]));
+    ctx.strokeStyle = "#f3d591";
+    for (let hour = 0; hour < 12; hour++) {
+        const angle = hour * Math.PI/6, x = Math.sin(angle), y = -Math.cos(angle);
+        ctx.lineWidth = hour % 3 ? 1.1 : 2.2;
+        ctx.beginPath();
+        ctx.moveTo(x*(hour % 3 ? 33 : 30), y*(hour % 3 ? 33 : 30));
+        ctx.lineTo(x*36, y*36);
+        ctx.stroke();
+    }
+    if (!small) {
+        ctx.fillStyle = "#ffe9b8";
+        dialText(ctx, "TEHRAN", 0, 22, 8.4, 700, .7);
+    }
+}
+
+function clockHand(ctx, degrees, length, width, tail, tones) {
+    ctx.save();
+    // The shadow falls the same way whatever the hour.
+    ctx.shadowColor = "rgba(10,5,0,.5)";
+    ctx.shadowBlur = 3 * ctx.getTransform().a;
+    ctx.shadowOffsetX = 1.4 * ctx.getTransform().a;
+    ctx.shadowOffsetY = 2.6 * ctx.getTransform().a;
+    ctx.rotate(degrees * Math.PI/180);
+    const outline = side => {
+        ctx.beginPath();
+        ctx.moveTo(0, tail);
+        ctx.lineTo(side*width, -length*.2);
+        ctx.lineTo(side*.7, -length);
+        ctx.lineTo(0, -length);
+        ctx.closePath();
+    };
+    ctx.beginPath();
+    ctx.moveTo(0, tail);
+    ctx.lineTo(-width, -length*.2);
+    ctx.lineTo(-.7, -length);
+    ctx.lineTo(.7, -length);
+    ctx.lineTo(width, -length*.2);
+    ctx.closePath();
+    ctx.fillStyle = tones[0];
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    outline(1);
+    ctx.fillStyle = tones[1];
+    ctx.fill();
+    ctx.restore();
+}
+function paintClockHands(ctx, colors, {small, angles}) {
+    if (!angles) return;
+    const [hour, minute, tehranHour, tehranMinute] = angles;
+    ctx.translate(clockFace.width/2, clockFace.height/2);
+    ctx.save();
+    ctx.translate(0, 59);
+    const gilt = ["#fff2cf", "#d2ab62"];
+    clockHand(ctx, tehranHour, 19, small ? 4 : 2.7, 4, gilt);
+    clockHand(ctx, tehranMinute, 29, small ? 3 : 2, 5, gilt);
+    disc(ctx, 0, 0, 2.8, "#e8c987");
+    ctx.restore();
+    clockHand(ctx, hour, 70, small ? 9.5 : 7.6, 15, colors.hands);
+    clockHand(ctx, minute, 106, small ? 7.5 : 5.8, 17, colors.hands);
+    disc(ctx, 0, 0, 8.5, colors.baton[2]);
+}
+function secondHandPath(ctx, wide) {
+    ctx.translate(12, 116);
+    ctx.fillRect(-1.1*wide, -114, 2.2*wide, 140);
+    ctx.fillRect(-2*wide, 14, 4*wide, 17);
+}
+function paintSecondHand(ctx, colors, {small}) {
+    ctx.fillStyle = colors.needle[0];
+    secondHandPath(ctx, small ? 1.5 : 1);
+    disc(ctx, 0, 0, 6.2, ramp(ctx.createLinearGradient(-6, -6, 6, 6), colors.baton));
+    disc(ctx, 0, 0, 2.2, colors.needle[1]);
+}
+function paintSecondShadow(ctx) {
+    ctx.fillStyle = "rgba(15,8,0,.22)";
+    secondHandPath(ctx, 1.4);
+}
+
+const facePainters = {
+    meter: [meterFace.width, paintMeterFace], needle: [16, paintNeedle], needleShadow: [16, paintNeedleShadow],
+    clock: [clockFace.width, paintClockFace], hands: [clockFace.width, paintClockHands],
+    second: [24, paintSecondHand], secondShadow: [24, paintSecondShadow],
+};
+const facesInUse = new Set();
+function paintFace(canvas) {
+    const cssWidth = canvas.offsetWidth, cssHeight = canvas.offsetHeight;
+    if (!cssWidth || !cssHeight) return;
+    const [units, painter] = facePainters[canvas.dataset.paint];
+    const ratio = Math.min(3, window.devicePixelRatio || 1);
+    const width = Math.round(cssWidth * ratio), height = Math.round(cssHeight * ratio);
+    // Setting the size also clears the canvas.
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(width/units, width/units);
+    const dark = document.documentElement.dataset.theme === "dark";
+    painter(ctx, studioPalettes[dark ? "dark" : "light"], {
+        id: canvas.dataset.side, angles: canvas.handAngles,
+        small: canvas.closest(".instrument, #dial").offsetWidth < (canvas.dataset.paint.startsWith("needle") || canvas.dataset.paint === "meter" ? 210 : 120),
+    });
+}
+function repaintFaces() {
+    for (const canvas of facesInUse) {
+        if (canvas.isConnected) paintFace(canvas);
+        else { faceSizes?.unobserve(canvas); facesInUse.delete(canvas); }
+    }
+}
+const faceSizes = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const {target} of entries) {
+        if (target.isConnected) paintFace(target);
+        else { faceSizes.unobserve(target); facesInUse.delete(target); }
+    }
+});
+function watchFaces(root) {
+    for (const canvas of root.querySelectorAll("canvas[data-paint]")) {
+        if (facesInUse.has(canvas)) continue;
+        facesInUse.add(canvas);
+        paintFace(canvas);
+        faceSizes?.observe(canvas);
+    }
+}
+if (!faceSizes) addEventListener("resize", repaintFaces);
+new MutationObserver(repaintFaces).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+document.fonts?.load('600 20px Dial', "VU+−0123456789").then(repaintFaces, () => {});
+
+function studioClockHands(prefix) {
+    return `<canvas data-paint="clock"></canvas><canvas data-paint="hands" id="${prefix}hands"></canvas>` +
+        `<canvas data-paint="secondShadow" class="studio-second shadow"></canvas>` +
+        `<canvas data-paint="second" class="studio-second" id="${prefix}ls"></canvas>`;
+}
+function studioDial() {
+    return `<span class="analog studio-face" aria-hidden="true">${studioClockHands("big")}</span>`;
+}
+function studioClockTime(date, prefix = "home") {
+    const hands = t(prefix + "hands");
+    watchFaces(hands.parentNode);
+    // Ten-second steps move the minute hand by one degree, which is as fine as the eye can follow.
+    const step = Math.floor(date / 1e4);
+    if (hands.step !== step) {
+        hands.step = step;
+        const minutes = date.getMinutes() + date.getSeconds()/60;
+        const [tehranHour, tehranMinute] = _t.format(date).split(":").map(Number);
+        const iranMinutes = tehranMinute + date.getSeconds()/60;
+        hands.handAngles = [30*date.getHours() + minutes/2, 6*minutes, 30*tehranHour + iranMinutes/2, 6*iranMinutes];
+        paintFace(hands);
+    }
+    if (Tt.matches) for (const second of [t(prefix + "ls"), t(prefix + "ls").previousElementSibling])
+        second.style.transform = `rotate(${6*date.getSeconds()}deg)`;
+}
+
+// Eight beats a second, like a mechanical watch. The browser turns the hand by itself.
+function sweepHand(hand) {
+    let turns = null;
     return {
-        start() { if (!frame && !Tt.matches && !document.hidden) draw(); },
-        stop() { cancelAnimationFrame(frame); frame = 0; },
+        start() {
+            if (turns || Tt.matches || document.hidden) return;
+            turns = [hand, hand.previousElementSibling].map(element => {
+                const turn = element.animate([{transform: "rotate(0deg)"}, {transform: "rotate(360deg)"}],
+                    {duration: 6e4, iterations: Infinity, easing: "steps(480)"});
+                turn.currentTime = Date.now() % 6e4;
+                return turn;
+            });
+        },
+        stop() {
+            if (!turns) return;
+            for (const element of [hand, hand.previousElementSibling])
+                element.style.transform = `rotate(${Date.now() % 6e4 * .006}deg)`;
+            for (const turn of turns) turn.cancel();
+            turns = null;
+        },
     };
 }
 
-const meterNeedle = "M-.017 .075L-.010 -.17L-.004 -.934H.004L.010 -.17L.017 .075Z";
-const vuScaleTop = 10 ** .15;
-function studioVUAngle(amplitude) {
-    return 124 * (Math.max(.1,Math.min(vuScaleTop,amplitude)) - .1) / (vuScaleTop - .1) - 62;
-}
-function meterPoint(radius, angle) {
-    const radians = angle * Math.PI/180;
-    return [radius * Math.sin(radians), -radius * Math.cos(radians)];
-}
-function meterArc(radius, start, end) {
-    return `M${meterPoint(radius,start).join(" ")} A${radius} ${radius} 0 0 1 ${meterPoint(radius,end).join(" ")}`;
-}
-function meterScale(id) {
-    const labels = new Set([-20, -10, -5, -3, 0, 3]);
-    let marks = "";
-    for (let db = -20; db <= 3; db++) {
-        if (db < -10 && db % 2) continue;
-        const angle = studioVUAngle(10 ** (db/20));
-        const major = labels.has(db);
-        const color = db > 0 ? "vu-red" : "vu-ink";
-        const radius = major ? .91 : .865;
-        const width = major ? .014 : .008;
-        marks += `<path d="M${meterPoint(.785,angle).join(" ")} L${meterPoint(radius,angle).join(" ")}" class="${color}" stroke="currentColor" stroke-width="${width}"/>`;
-        if (major) {
-            const [x,y] = meterPoint(1.043,angle);
-            const label = db === 3 ? "+3" : String(db).replace("-", "−");
-            marks += `<text x="${x}" y="${y+.039}" class="studio-vu-number ${color}${db===-3?" studio-vu-detail":""}">${label}</text>`;
-        }
-    }
-    const zero = studioVUAngle(1);
-    return `
-      <defs>
-        <radialGradient id="studio-light-${id}" cx=".5" cy=".94" r=".91">
-          <stop offset="0" class="studio-vu-lamp"/>
-          <stop offset=".56" class="studio-vu-plate"/>
-          <stop offset="1" class="studio-vu-edge"/>
-        </radialGradient>
-      </defs>
-      <path d="M-1.256 -1.254H1.256Q1.302 -1.254 1.302 -1.208V.042Q1.302 .088 1.256 .088H-1.256Q-1.302 .088 -1.302 .042V-1.208Q-1.302 -1.254 -1.256 -1.254Z" fill="url(#studio-light-${id})" stroke="#b88b45" stroke-opacity=".58" stroke-width=".009"/>
-      <path d="M-1.267 -1.216H1.267" stroke="#ffdeb0" stroke-opacity=".25" stroke-width=".010"/>
-      <path d="${meterArc(.785,-62,zero)}" class="vu-ink" fill="none" stroke="currentColor" stroke-width=".016"/>
-      <path d="${meterArc(.785,zero,62)}" class="vu-red" fill="none" stroke="currentColor" stroke-width=".033"/>
-      ${marks}<text x="0" y="-.335" class="studio-vu-legend vu-ink">VU</text>
-      <circle r=".041" fill="#312218" stroke="#b58a47" stroke-width=".010"/>
-    `;
-}
-function studioMeterFace({needle, shadow, peak}, id) {
-    return studioFrame(needle,meterScale(id)) + studioFrame(shadow,
-        `<g class="studio-needle-shadow" opacity="0"><path d="${meterNeedle}" fill="#200d08"/></g>`
-    ) + studioFrame(needle,
-        `<g class="pin" opacity="0">
-          <path d="${meterNeedle}" fill="var(--studio-vu-needle)" stroke="#731b19" stroke-width=".003"/>
-          <path d="M-.002 -.926L-.005 -.17L-.012 .07" fill="none" stroke="#ffd18c" stroke-opacity=".65" stroke-width=".004"/>
-        </g>`
-    ) + `
-      <circle class="peak" fill="#ff5b48" cx="${peak[0]}" cy="${peak[1]}" r="4.8" opacity="0"/>
-      <text class="vu-status" x="${needle[4]}" y="${needle[5]-16}" text-anchor="middle" direction="rtl"></text>`;
-}
-
 function drawInstrument(button) {
-    const item = studioLayout[button.id];
-    const [left, top, width, height] = item.box;
+    const [left, top, width, height] = studioBoxes[button.id];
     Object.assign(button.style, {
-        left: `${left / studioWidth * 100}%`,
-        top: `${top / studioHeight * 100}%`,
-        width: `${width / studioWidth * 100}%`,
-        height: `${height / studioHeight * 100}%`,
+        left: `${left / studioWidth * 100}%`, top: `${top / studioHeight * 100}%`,
+        width: `${width / studioWidth * 100}%`, height: `${height / studioHeight * 100}%`,
     });
-
-    button.style.setProperty("--studio-crop-ratio", `${width} / ${height}`);
-    button.style.setProperty("--studio-crop-size", `${studioWidth / width * 100}% ${studioHeight / height * 100}%`);
-    button.style.setProperty("--studio-crop-position",
-        `${left / (studioWidth - width) * 100}% ${top / (studioHeight - height) * 100}%`);
-    if (button.id !== "center") {
-        // Solid backing for the glass: the scale's translucent light cannot reveal the old print.
-        const [scaleX, , , scaleY, pivotX, pivotY] = item.needle;
-        button.style.setProperty("--studio-face-left", `${100*(pivotX - 1.309*scaleX - left)/width}%`);
-        button.style.setProperty("--studio-face-top", `${100*(pivotY - 1.26*scaleY - top)/height}%`);
-        button.style.setProperty("--studio-face-width", `${100*(2.618*scaleX)/width}%`);
-        button.style.setProperty("--studio-face-height", `${100*(1.354*scaleY)/height}%`);
-    }
-    const face = button.id === "center" ? studioClockHands() : studioMeterFace(item,button.id);
-    button.innerHTML = `<svg aria-hidden="true" viewBox="${item.box.join(" ")}">${face}</svg><span class="reader"></span>`;
+    button.innerHTML = `<span class="studio-face" aria-hidden="true">${button.id === "center" ? studioClockHands("home") :
+        `<canvas data-paint="meter" data-side="${button.id}"></canvas><i class="studio-lamp"></i>` +
+        `<canvas data-paint="needleShadow" class="studio-needle shadow"></canvas>` +
+        `<canvas data-paint="needle" class="studio-needle"></canvas><i class="studio-peak"></i>` +
+        `<b class="vu-status" dir="rtl"></b>`}</span><span class="reader"></span>`;
     button.lastChild.textContent = button.getAttribute("aria-label");
     button.removeAttribute("aria-label");
+    watchFaces(button);
 }
 
 const Jt = {
@@ -1147,13 +1344,14 @@ drawInstrument(t("center"));
 const Vt = ["left","right"].map(id => {
     const button = t(id);
     drawInstrument(button);
+    const [shadow, needle] = button.querySelectorAll(".studio-needle");
     return {
-        b:button, p:button.querySelector(".pin"), shadow:button.querySelector(".studio-needle-shadow"),
-        light:button.querySelector(".peak"), label:button.lastChild.textContent,
-        status:button.querySelector(".vu-status"), x:0, v:0, peak:0,
+        b:button, needles:[shadow, needle], light:button.querySelector(".studio-peak"),
+        label:button.lastChild.textContent, status:button.querySelector(".vu-status"),
+        x:0, v:0, peak:0, angle:null, lit:null,
     };
 });
-const Gt = sweepHand(t("ls"), 0);
+const Gt = sweepHand(t("homels"));
 
 function clockTick() {
     const now = new Date();
@@ -1161,11 +1359,21 @@ function clockTick() {
     t("center").lastChild.textContent = "ساعت اینجا " + z(now) + "، تهران " + e(_t.format(now)) + "، بزرگ‌نمایی";
 }
 
+// Only touch the page when a needle or a peak lamp has visibly changed.
+function showMeter(meter) {
+    const angle = studioVUAngle(meter.x).toFixed(1), lit = meter.peak < .02 ? "0" : meter.peak.toFixed(2);
+    if (angle !== meter.angle) {
+        meter.angle = angle;
+        for (const needle of meter.needles) needle.style.transform = `rotate(${angle}deg)`;
+    }
+    if (lit !== meter.lit) meter.light.style.opacity = meter.lit = lit;
+}
+
 const Qt = {
     rest() {
         for (const meter of Vt) {
             meter.x = meter.v = meter.peak = 0;
-            for (const element of [meter.p, meter.shadow, meter.light]) element.setAttribute("opacity", 0);
+            showMeter(meter);
         }
     },
     sample(levels, elapsed, _now, still) {
@@ -1180,20 +1388,12 @@ const Qt = {
             const velocity = (meter.v + 10.8*error) / 8.1;
             meter.x = target + decay * (error*cosine + velocity*sine);
             meter.v = decay * (meter.v*cosine - (10.8*velocity + 8.1*error)*sine);
-
-            if (!still) {
-                const angle = studioVUAngle(meter.x);
-                for (const [element, opacity] of [[meter.p, 1], [meter.shadow, .27]]) {
-                    element.setAttribute("opacity", opacity);
-                    element.setAttribute("transform", `rotate(${angle.toFixed(2)})`);
-                }
-            }
             meter.peak = peak > .89 ? 1 : meter.peak * Math.exp(-elapsed/350);
-            meter.light.setAttribute("opacity", still ? 0 : meter.peak.toFixed(2));
+            if (!still) showMeter(meter);
         }
     },
 };
-
+Qt.rest();
 
 function availability() {
     if (unavailableMeterReason()) clearAudio();
