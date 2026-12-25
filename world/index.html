@@ -323,6 +323,73 @@
     #radio #console .studio-panel { border-radius: 0; box-shadow: none; }
     #radio #console .studio-panel::before { inset: 3px; border-radius: 16px 16px 3px 3px; }
 }
+/* On a computer the whole radio is one composition. Every part is a share of --stage, the widest
+   size that fits the window both ways, so nothing drifts apart or stays small on a large screen.
+   Touch screens such as car displays keep the layout above. */
+@media (min-width: 900px) and (min-height: 571px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+    :root[data-theme] #radio:not([data-zoom]) .w {
+        --stage: min(94vw, 184vh);
+        /* The header takes up spare height in squarer windows. */
+        --header: clamp(.112 * var(--stage), 46vh - .16 * var(--stage), .2 * var(--stage));
+        --big: calc(.33 * var(--header));
+        --mid: calc(.34 * var(--ctl));
+        --sm: max(13px, .12 * var(--header));
+        --ctl: min(.6 * var(--header), .082 * var(--stage));
+        width: var(--stage);
+        margin-inline: auto;
+        padding: 0;
+        grid-template-rows: var(--header) auto;
+        align-content: center;
+        gap: calc(.026 * var(--stage));
+    }
+    :root[data-theme] #radio:not([data-zoom]) #now {
+        --seal: var(--header);
+        --photo: calc(.5 * var(--header));
+        grid-template-columns: var(--seal) minmax(0, 1fr) min(2.1 * var(--header), .27 * var(--stage));
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        column-gap: calc(.018 * var(--stage));
+        row-gap: calc(.02 * var(--header));
+    }
+    :root[data-theme] #radio:not([data-zoom]) #now #np.long { font-size: calc(.17 * var(--header)); line-height: 1.24; }
+    :root[data-theme] #radio:not([data-zoom]) #now :is(#np, #ar, #performer, #stw) { line-height: 1.24; }
+    :root[data-theme] #radio:not([data-zoom]) #now #ar { margin-top: 0; }
+    :root[data-theme] #radio:not([data-zoom]) #song.paired #showTitle { font-size: calc(.24 * var(--header)); line-height: 1.3; }
+    :root[data-theme] #radio:not([data-zoom]) #song.paired #trackTitle { font-size: calc(.15 * var(--header)); line-height: 1.4; }
+    :root[data-theme] #radio:not([data-zoom]) #soon { height: auto; padding-top: calc(.05 * var(--header)); }
+    :root[data-theme] #radio:not([data-zoom]) #keys { gap: calc(.012 * var(--stage)); }
+    :root[data-theme] #radio:not([data-zoom]) #keys :is(#pp, #like) { border-radius: calc(.2 * var(--ctl)); }
+    :root[data-theme] #radio:not([data-zoom]) #console {
+        grid-template-rows: auto auto;
+        gap: calc(.014 * var(--stage));
+    }
+    :root[data-theme] #radio:not([data-zoom]) #console #gauges {
+        height: calc(var(--stage) * 389 / 1400);
+        padding: 0;
+    }
+    :root[data-theme] #radio:not([data-zoom]) #console .studio-panel { width: 100%; }
+    :root[data-theme] #radio:not([data-zoom]) #engrave {
+        min-height: calc(.04 * var(--stage));
+        font-size: max(14px, .0142 * var(--stage));
+    }
+}
+/* The same idea in a tall computer window, where the parts stand below each other. */
+@media (min-width: 700px) and (min-height: 920px) and (orientation: portrait) and (hover: hover) and (pointer: fine) {
+    :root[data-theme] #radio .w {
+        --column: max(508px, min(92vw, 56vh));
+        --sm: calc(.0276 * var(--column));
+        --mid: calc(.0394 * var(--column));
+        --big: calc(.0551 * var(--column));
+        max-width: var(--column);
+    }
+    :root[data-theme] #radio:not([data-zoom]) #art { width: calc(.46 * var(--column)); }
+    :root[data-theme] #radio:not([data-zoom]) #keys { height: calc(.11 * var(--column)); }
+    #radio :is(#listenerContact, #studioOpen, #lower .tabs [role=tab]) { font-size: var(--sm); }
+    #radio #listenerContact { min-height: calc(.087 * var(--column)); }
+    #radio #studioOpen { min-height: calc(.095 * var(--column)); }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    #radio #stw #dot { width: .62em; height: .62em; }
+}
 </style> <!-- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
