@@ -700,7 +700,7 @@ async function scheduleDay() {
     renderStationSchedule();
 }
 setInterval(scheduleDay, 30000);
-function tick(){if(!window.__cal)return;const a=new Date,n=window.__cal,r=n.todayJ(),o=n.d2j(r);if(t("localtime").textContent=z(a),t("irantime").textContent=e(_t.format(a)),St.matches&&!read("theme")){const{rise:t,set:e}=n.sun(a,Et),r=60*a.getHours()+a.getMinutes();theme(r<t||r>=e?"dark":"light")}if(r!==Nt){Nt=r,t("persian").textContent=e(o.jd)+" "+n.JMF[o.jm-1]+" "+e(o.jy),t("weekday").textContent=n.WD[a.getDay()],t("greg").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(a);const i=n.j2d(o.jy,9,30)-r,s=n.j2d(o.jy+1,1,1)-r;t("till").textContent=i>0&&i<=45?e(i)+" روز تا یلدا":s>0&&s<=100?e(s)+" روز تا نوروز":"",t("occasion").textContent="",Promise.resolve(n.loadEV()).then(()=>{Nt===r&&(t("occasion").textContent=n.events(r).list[0]?.t||"")})}d.weather&&weatherTick()}function mode(){St.matches?(i.scrollTop=0,t("cal").hidden||t("kclose").click()):read("theme")||theme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tick()}St.addEventListener("change",mode),document.addEventListener("DOMContentLoaded",mode),addEventListener("online",()=>{Nt="",tick()}),document.addEventListener("visibilitychange",()=>{document.hidden||tick()}),setInterval(()=>{document.hidden||tick()},1e4),mode();const Tt=matchMedia("(prefers-reduced-motion: reduce)"),Dt=()=>St.matches,jt=t("zoomstage"),Pt=t("enlarge"),zt=t("gauges");let It,Ht,Rt,Ot,$t=0,Ft=!0,Wt=0,meterFailure=null,meterState="";const qt=Boolean((a.captureStream||a.mozCaptureStream)&&window.AudioContext);function copySong(){t("relay").innerHTML=n.innerHTML,t("relay").setAttribute("aria-label",n.getAttribute("aria-label")),t("zoomname").innerHTML="<b></b><small></small>",t("zoomname").firstChild.textContent=shortName(o.textContent)||"رادیو جاودان",t("zoomname").lastChild.textContent=t("ar").textContent}const Zt=new MutationObserver(copySong);for(const ue of[o,n,t("ar")])Zt.observe(ue,{childList:!0,subtree:!0,characterData:!0});t("relay").onclick=()=>n.click();const Bt={};function loadPart(t){return window["jav_"+t]?Promise.resolve():Bt[t]??=new Promise((e,a)=>{const n=document.createElement("script");n.src=t+".js?v="+(t==="hls-meter"?"resume-v3":"studio-v1"),n.onload=e,n.onerror=()=>{delete Bt[t],a()},document.head.append(n)})}
+function tick(){if(!window.__cal)return;const a=new Date,n=window.__cal,r=n.todayJ(),o=n.d2j(r);if(t("localtime").textContent=z(a),t("irantime").textContent=e(_t.format(a)),St.matches&&!read("theme")){const{rise:t,set:e}=n.sun(a,Et),r=60*a.getHours()+a.getMinutes();theme(r<t||r>=e?"dark":"light")}if(r!==Nt){Nt=r,t("persian").textContent=e(o.jd)+" "+n.JMF[o.jm-1]+" "+e(o.jy),t("weekday").textContent=n.WD[a.getDay()],t("greg").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(a);const i=n.j2d(o.jy,9,30)-r,s=n.j2d(o.jy+1,1,1)-r;t("till").textContent=i>0&&i<=45?e(i)+" روز تا یلدا":s>0&&s<=100?e(s)+" روز تا نوروز":"",t("occasion").textContent="",Promise.resolve(n.loadEV()).then(()=>{Nt===r&&(t("occasion").textContent=n.events(r).list[0]?.t||"")})}d.weather&&weatherTick()}function mode(){St.matches?(i.scrollTop=0,t("cal").hidden||t("kclose").click()):read("theme")||theme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tick()}St.addEventListener("change",mode),document.addEventListener("DOMContentLoaded",mode),addEventListener("online",()=>{Nt="",tick()}),document.addEventListener("visibilitychange",()=>{document.hidden||tick()}),setInterval(()=>{document.hidden||tick()},1e4),mode();const Tt=matchMedia("(prefers-reduced-motion: reduce)"),Dt=()=>St.matches,jt=t("zoomstage"),Pt=t("enlarge"),zt=t("gauges");let It,Ht,Rt,Ot,$t=0,Ft=!0,Wt=0,meterFailure=null,meterState="";const qt=Boolean((a.captureStream||a.mozCaptureStream)&&window.AudioContext);function copySong(){t("relay").innerHTML=n.innerHTML,t("relay").setAttribute("aria-label",n.getAttribute("aria-label")),t("zoomname").innerHTML="<b></b><small></small>",t("zoomname").firstChild.textContent=shortName(o.textContent)||"رادیو جاودان",t("zoomname").lastChild.textContent=t("ar").textContent}const Zt=new MutationObserver(copySong);for(const ue of[o,n,t("ar")])Zt.observe(ue,{childList:!0,subtree:!0,characterData:!0});t("relay").onclick=()=>n.click();const Bt={};function loadPart(t){return window["jav_"+t]?Promise.resolve():Bt[t]??=new Promise((e,a)=>{const n=document.createElement("script");n.src=t+".js?v="+(t==="hls-meter"?"vu-v4":"studio-v1"),n.onload=e,n.onerror=()=>{delete Bt[t],a()},document.head.append(n)})}
 function canReadSegments() {
     return !qt && !!window.OfflineAudioContext && !!navigator.serviceWorker?.controller &&
         (!m || p?.id === "auto");
@@ -804,6 +804,8 @@ function clearAudio() {
     renderMeterState(unavailableMeterReason() || (m && !a.paused ? "waiting" : "idle"));
 }
 
+// Turns the average of a rectified sine into its RMS, as VU meters are calibrated.
+const sineRMS = Math.PI / 2 / Math.SQRT2;
 function measure() {
     const recipient = $t === 2 ? It : (Ft || $t === 1) ? Qt : null;
     if (unavailableMeterReason() || !recipient?.sample || !t("cal").hidden ||
@@ -852,17 +854,18 @@ function measure() {
                     analyser.getFloatTimeDomainData(buffer);
                     let sum = 0, peak = 0;
                     for (const value of buffer) {
-                        sum += value * value;
-                        peak = Math.max(peak, Math.abs(value));
+                        const size = Math.abs(value);
+                        sum += size;
+                        if (size > peak) peak = size;
                     }
-                    return [Math.sqrt(sum / buffer.length), peak];
+                    return [sum / buffer.length * sineRMS, peak];
                 });
                 if (!hasSignal && levels.some(level => level[1] > 1e-5)) {
                     hasSignal = true;
                     clearTimeout(deadline);
                     renderMeterState("active");
                 }
-                if (hasSignal) recipient.sample(levels, Math.min(now - last, 50), now, false);
+                if (hasSignal) recipient.sample(levels, Math.min(now - last, 100), now, false);
                 last = now;
             });
         } catch { noSignal(); }
@@ -907,9 +910,10 @@ const studioPalettes = {
 };
 
 const meterRange = 10 ** .15;
-// The left stop is a little below −20, where a real needle rests.
+const meterStop = 1.46;
+// Deflection is proportional to voltage: silence rests just below −20, the right stop is just above +3.
 function studioVUAngle(amplitude) {
-    const position = (Math.max(.025, Math.min(meterRange, amplitude)) - .1) / (meterRange - .1);
+    const position = (Math.max(0, Math.min(meterStop, amplitude)) - .1) / (meterRange - .1);
     return meterFace.sweep * (2*position - 1);
 }
 
@@ -1369,6 +1373,20 @@ function showMeter(meter) {
     if (lit !== meter.lit) meter.light.style.opacity = meter.lit = lit;
 }
 
+// A standard VU meter (IEC 60268-17): it follows the average of the rectified signal, reads
+// 0 VU for a −18 dBFS sine, and reaches 99% of a new level in 0.3 s with 1.3% overshoot.
+const vuReference = 10 ** (18/20);
+const vuDamping = 10.935, vuSwing = 7.917;
+// Loudly mastered songs would hold both needles on the right stop. Like the range switch on a
+// studio meter, turn both channels down together until the song averages 0 VU, slowly
+// enough to leave the rhythm alone. Quieter music is never turned up.
+let vuProgramme = 0, vuRange = 1;
+function followProgramme(level, seconds) {
+    if (level < .03) return; // Pauses say nothing about the song.
+    vuProgramme += (level - vuProgramme) * (1 - Math.exp(-seconds / (level > vuProgramme ? 3 : 12)));
+    vuRange = Math.max(.2, Math.min(1, 1 / vuProgramme));
+}
+
 const Qt = {
     rest() {
         for (const meter of Vt) {
@@ -1378,16 +1396,17 @@ const Qt = {
     },
     sample(levels, elapsed, _now, still) {
         const duration = elapsed / 1000;
-        const decay = Math.exp(-10.8*duration);
-        const cosine = Math.cos(8.1*duration);
-        const sine = Math.sin(8.1*duration);
+        const decay = Math.exp(-vuDamping*duration);
+        const cosine = Math.cos(vuSwing*duration);
+        const sine = Math.sin(vuSwing*duration);
+        followProgramme(Math.max(levels[0][0], levels[1][0]) * vuReference, duration);
         for (const [index, meter] of Vt.entries()) {
-            const [rms, peak] = levels[index];
-            const target = Math.min(1.435, rms * 10 ** .9);
+            const [average, peak] = levels[index];
+            const target = Math.min(meterStop, average * vuReference * vuRange);
             const error = meter.x - target;
-            const velocity = (meter.v + 10.8*error) / 8.1;
+            const velocity = (meter.v + vuDamping*error) / vuSwing;
             meter.x = target + decay * (error*cosine + velocity*sine);
-            meter.v = decay * (meter.v*cosine - (10.8*velocity + 8.1*error)*sine);
+            meter.v = decay * (meter.v*cosine - (vuDamping*velocity + vuSwing*error)*sine);
             meter.peak = peak > .89 ? 1 : meter.peak * Math.exp(-elapsed/350);
             if (!still) showMeter(meter);
         }

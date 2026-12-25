@@ -2,6 +2,8 @@
 (() => {
     const ptsCycle = 2 ** 33;
     const ptsRate = 90000;
+    // Turns the average of a rectified sine into its RMS, as VU meters are calibrated.
+    const sineRMS = Math.PI / 2 / Math.SQRT2;
 
     function readPTS(bytes, start) {
         return (bytes[start] & 14) * 2 ** 29 +
@@ -40,7 +42,7 @@
         return {pts, audio: audio.buffer.slice(0, length)};
     }
 
-    // Store only per-channel RMS and peak for each 20 ms of playback.
+    // Store only the per-channel average and peak for each 20 ms of playback.
     function envelope(buffer) {
         if (buffer.numberOfChannels !== 2 || buffer.duration > 8 || buffer.duration < .1)
             throw Error("Expected a short stereo segment");
@@ -50,12 +52,13 @@
         for (let i = 0; i < buffer.length; i += step) {
             const end = Math.min(i + step, buffer.length);
             rows.push(channels.map(samples => {
-                let power = 0, peak = 0;
+                let total = 0, peak = 0;
                 for (let j = i; j < end; j++) {
-                    power += samples[j] ** 2;
-                    peak = Math.max(peak, Math.abs(samples[j]));
+                    const size = Math.abs(samples[j]);
+                    total += size;
+                    if (size > peak) peak = size;
                 }
-                return [Math.sqrt(power / (end - i)), peak];
+                return [total / (end - i) * sineRMS, peak];
             }));
         }
         return {duration: buffer.duration, rows};
@@ -74,8 +77,11 @@
         let queue = sameTimeline ? (timing.queue || []).filter(item => item.end > playhead) : [];
         let anchor = sameTimeline ? timing.anchor : undefined;
         let latest = sameTimeline ? timing.latest : undefined;
-        let pending = [], initialEdge = bufferEnd();
-        let lastTime = -1, advancedAt = 0;
+        let pending = [];
+        // Offsets between the segments' timestamps and the player's clock, newest last.
+        let votes = sameTimeline ? timing.votes || [] : [];
+        let newest, edge = bufferEnd(), edgeSince = performance.now();
+        let lastTime = -1, advancedAt = 0, clock, heardUntil;
         let failedAt = 0;
         const meterGapGrace = 750;
 
@@ -89,6 +95,7 @@
                 pending.some(item => item.sequence === packet.sequence) || pending.length >= 8) return;
             const item = {sequence: packet.sequence, received: performance.now()};
             pending.push(item);
+            if (!newest || item.sequence > newest.sequence) newest = item;
             if (!frame) {
                 clearTimeout(idleTimer);
                 frame = requestAnimationFrame(sample);
@@ -102,34 +109,48 @@
             } catch { item.invalid = true; }
         }
 
-        function timelineStart(item) {
-            let ticks = item.pts - anchor.pts;
+        function secondsBetween(from, to) {
+            let ticks = to - from;
             if (ticks < -ptsCycle / 2) ticks += ptsCycle;
             if (ticks > ptsCycle / 2) ticks -= ptsCycle;
-            return anchor.start + ticks / ptsRate;
+            return ticks / ptsRate;
+        }
+        const startOf = (item, reference) => reference.start + secondsBetween(reference.pts, item.pts);
+
+        // The end of the buffer is the end of the newest segment, but only once the player has
+        // taken that segment in. Reading it too early puts the needles a whole segment away
+        // from the music, so wait for a steady buffer and check again with every segment.
+        function settle(now) {
+            const end = bufferEnd();
+            if (Math.abs(end - edge) > .02) {
+                edge = end;
+                edgeSince = now;
+            }
+            if (!newest?.rows || newest.voted || !Number.isFinite(end) || end <= 0 ||
+                now - newest.received < 1200 || now - edgeSince < 700) return;
+            newest.voted = true;
+            votes = [...votes, {pts: newest.pts, start: end - newest.duration}].slice(-5);
+            const support = vote => votes.filter(other =>
+                Math.abs(startOf(vote, other) - vote.start) < .12).length;
+            const best = votes.reduce((a, b) => support(b) >= support(a) ? b : a);
+            if (anchor && (support(best) < 2 || Math.abs(startOf(best, anchor) - best.start) < .12)) return;
+            anchor = best;
+            for (const item of queue) {
+                item.start = startOf(item, anchor);
+                item.end = item.start + item.duration;
+            }
+            if (latest) latest.end = startOf(latest, anchor) + latest.duration;
         }
 
         function align(now) {
-            pending = pending.filter(item => !item.invalid && now - item.received < 6000);
-            if (!pending.length) return;
-
-            if (!anchor) {
-                // Establish the relation between HLS timestamps and the element's clock once.
-                // Further segments carry their own timestamps, even when Safari delays progress.
-                if (pending.some(item => !item.rows || now - item.received < 180)) return;
-                const end = bufferEnd();
-                if (!Number.isFinite(end) || end <= initialEdge + .05) return;
-                const newest = pending.reduce((a, b) => a.sequence > b.sequence ? a : b);
-                const span = end - initialEdge;
-                const duration = pending.reduce((sum, item) => sum + item.duration, 0);
-                if (span + .14 < duration) return;
-                anchor = {pts: newest.pts, start: end - newest.duration};
-            }
+            pending = pending.filter(item => !item.invalid && now - item.received < 30000);
+            settle(now);
+            if (!pending.length || !anchor) return;
 
             pending.sort((a, b) => a.sequence - b.sequence);
             while (pending[0]?.rows) {
                 const item = pending[0];
-                const start = timelineStart(item);
+                const start = startOf(item, anchor);
                 const isNew = latest && item.sequence > latest.sequence;
                 const discontinuity = isNew && item.sequence === latest.sequence + 1 &&
                     Math.abs(start - latest.end) > .75;
@@ -138,7 +159,7 @@
                     // A new timestamp epoch requires a fresh buffer anchor. Never reuse old levels.
                     anchor = latest = undefined;
                     queue = [];
-                    initialEdge = Math.max(0, bufferEnd() - item.duration);
+                    votes = [];
                     return;
                 }
                 item.start = start;
@@ -146,8 +167,28 @@
                 pending.shift();
                 queue.push(item);
                 if (!latest || item.sequence > latest.sequence)
-                    latest = {sequence: item.sequence, end: item.end};
+                    latest = {sequence: item.sequence, pts: item.pts, duration: item.duration, end: item.end};
             }
+        }
+
+        // Everything heard since the previous frame, so that a slow frame rate loses no beat.
+        function heard(from, to) {
+            const totals = [[0, 0], [0, 0]];
+            let count = 0;
+            for (const item of queue) {
+                if (item.end <= from || item.start > to) continue;
+                const first = Math.max(0, Math.floor((from - item.start) * 50));
+                const last = Math.min(item.rows.length - 1, Math.floor((to - item.start) * 50));
+                for (let index = first; index <= last; index++) {
+                    count++;
+                    for (const channel of [0, 1]) {
+                        const [average, peak] = item.rows[index][channel];
+                        totals[channel][0] += average;
+                        totals[channel][1] = Math.max(totals[channel][1], peak);
+                    }
+                }
+            }
+            return count ? totals.map(([total, peak]) => [total / count, peak]) : null;
         }
 
         function sample(now) {
@@ -159,22 +200,28 @@
             }
             frame = requestAnimationFrame(sample);
             if (now - last < 16) return;
-            const elapsed = Math.min(now - last, 50);
+            const passed = now - last, elapsed = Math.min(passed, 100);
             last = now;
             align(now);
-            const time = player.currentTime;
-            if (time !== lastTime) {
-                lastTime = time;
+            const reported = player.currentTime;
+            if (reported !== lastTime) {
+                lastTime = reported;
                 advancedAt = now;
             }
-            if (queue.some(item => time >= item.end || item.start > time + 60))
-                queue = queue.filter(item => time < item.end && item.start <= time + 60);
-            const item = queue.find(x => time >= x.start && time < x.end);
-            const row = item?.rows[Math.floor((time - item.start) * 50)];
-            if (row && now - advancedAt < 1000 && !player.paused && !player.seeking && player.readyState >= 2) {
+            // The player reports its position in uneven steps; run an even clock beside it.
+            const running = !player.paused && !player.seeking && now - advancedAt < 300;
+            const expected = clock + (running ? passed / 1000 * (player.playbackRate || 1) : 0);
+            clock = Math.abs(reported - expected) < .3 ? expected + (reported - expected) * .1 : reported;
+            const time = clock;
+            const from = time - heardUntil > 0 && time - heardUntil < .15 ? heardUntil : time;
+            heardUntil = time;
+            if (queue.some(item => time >= item.end + 1 || item.start > time + 60))
+                queue = queue.filter(item => time < item.end + 1 && item.start <= time + 60);
+            const levels = heard(from, time);
+            if (levels && now - advancedAt < 1000 && !player.paused && !player.seeking && player.readyState >= 2) {
                 current = true;
                 failedAt = 0;
-                onLevel(row, elapsed, now);
+                onLevel(levels, elapsed, now);
             } else {
                 if (!failedAt) failedAt = now;
                 // A brief gap between decoded segments can be shorter than a clock update.
@@ -198,7 +245,7 @@
             // the player downloaded earlier, before any new fetch is available to observe.
             const time = player.currentTime;
             Object.assign(timing, {
-                anchor, latest, time,
+                anchor, latest, time, votes,
                 queue: queue.filter(item => item.end > time && item.start <= time + 60)
             });
             pending = [];
