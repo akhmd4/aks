@@ -62,7 +62,8 @@ window.javdanMoods = (stations, player, app) => {
     drawer.setAttribute("aria-labelledby", "moodHeading");
     drawer.innerHTML = `<div class="sheetHead"><h2 id="moodHeading">حال‌وهوای تو</h2>
         <button type="button" id="moodClose" aria-label="بستن">${icon("M6 6l12 12M6 18 18 6")}</button></div>
-        <div id="moodDeck"><canvas id="moodTape" aria-hidden="true"></canvas>
+        <div id="moodDeck"><div id="moodMachine"><canvas id="moodTape" aria-hidden="true"></canvas>
+                <button type="button" id="tapeZero" aria-label="صفر کردن شمارنده"></button></div>
             <div id="moodWindow" aria-live="polite"><small id="moodState"></small><b id="moodSong" dir="auto"></b><span id="moodBy" dir="auto"></span></div>
             <div id="moodTransport" dir="ltr">
                 <button type="button" id="tapeBack">${solid("M11.5 5v14L2 12zM21.5 5v14L12 12z")}<small></small></button>
@@ -102,7 +103,11 @@ window.javdanMoods = (stations, player, app) => {
         #moodWindow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
         #moodDeck { position: relative; display: grid; gap: 14px; justify-items: center; }
         /* The cassette keeps its true proportions and gives way first where the screen is low. */
-        #moodTape { display: block; width: min(100%, 48dvh, 400px); aspect-ratio: 416 / 272; }
+        #moodMachine { position: relative; width: min(100%, 43dvh, 400px); }
+        #moodTape { display: block; width: 100%; aspect-ratio: 416 / 330; }
+        /* The counter's key is drawn on the canvas; this is the place to touch it. */
+        :root[data-theme] #radio #moodSheet #tapeZero { position: absolute; top: 0; right: 0; width: max(44px, 14.5%); height: max(44px, 17.6%); min-height: 0; padding: 0;
+            border: 0; border-radius: 14px; background: none !important; box-shadow: none !important; touch-action: manipulation; }
         /* One gold, one thickness and one curve for everything in the drawer. */
         :root[data-theme] #radio #moodSheet { --gilt: linear-gradient(118deg, #8f6d38, #ecd8a8 26%, #b99659 46%, #f6e8c4 66%, #a8854a 84%, #8f6d38);
             --lacquer: linear-gradient(178deg, #2c2c2d, #151515 16%, #070707 60%, #101010); --lettering: #ecd9ae; }
@@ -256,7 +261,8 @@ window.javdanMoods = (stations, player, app) => {
 
     const tape = (() => {
         // Units: a cassette is 100.4 × 63.8 mm and its hubs stand 42.5 mm apart; four units are one millimetre.
-        const W = 416, H = 272, left = 8, top = 9, width = 400, height = 254, hubY = 118;
+        // Above it the deck carries its badge and the counter.
+        const W = 416, H = 272, panel = 58, left = 8, top = 9, width = 400, height = 254, hubY = 118;
         // The shape follows an Iranian music cassette of the 1970s: window with round ends, small scale window between the hubs.
         const supply = W / 2 - 85, takeUp = W / 2 + 85, hub = 26, full = 86;
         const windows = {x: supply - 34, y: hubY - 34, w: 238, h: 68, r: 34}, scaleWindow = {x: W / 2 - 46, y: hubY - 25, w: 92, h: 50};
@@ -267,7 +273,7 @@ window.javdanMoods = (stations, player, app) => {
         let scale = 0, text = {}, shown = null, old = null, change = null, frame = 0, last = 0;
         let velocity = 0, angles = [0, 0], part = 0, seconds = NaN, length = 0;
 
-        const layer = () => Object.assign(document.createElement("canvas"), {width: canvas.width, height: canvas.height});
+        const layer = height => Object.assign(document.createElement("canvas"), {width: canvas.width, height: Math.round(height * scale)});
         const dark = () => document.documentElement.dataset.theme === "dark";
         function box(c, x, y, w, h, r) {
             c.beginPath();
@@ -397,17 +403,18 @@ window.javdanMoods = (stations, player, app) => {
         }
 
         /** "جاودان" in the manner of the old lettering: one thick pen, cut ends, and a last letter that underlines it all. */
-        function logo(c, color) {
+        function logo(c, color, thickness = 4.3) {
             c.save();
             c.strokeStyle = c.fillStyle = color;
-            c.lineWidth = 4.3;
+            c.lineWidth = thickness;
             /** One stroke through the given points, its corners rounded by the pen. */
             const pen = (round, first, ...points) => {
                 c.beginPath(); c.moveTo(...first);
                 points.forEach((point, at) => points[at + 1] ? c.arcTo(...point, ...points[at + 1], round) : c.lineTo(...point));
                 c.stroke();
             };
-            const dot = (x, y) => { c.beginPath(); c.moveTo(x, y - 4.1); c.lineTo(x + 4.1, y); c.lineTo(x, y + 4.1); c.lineTo(x - 4.1, y); c.fill(); };
+            const point = thickness * .95;
+            const dot = (x, y) => { c.beginPath(); c.moveTo(x, y - point); c.lineTo(x + point, y); c.lineTo(x, y + point); c.lineTo(x - point, y); c.fill(); };
             pen(4, [333, 51], [357, 51], [338, 76], [321, 76], [321, 33]); // ج ا
             dot(341, 86);
             c.beginPath(); c.arc(300, 62, 8.6, 0, 7); c.stroke(); // و
@@ -483,7 +490,7 @@ window.javdanMoods = (stations, player, app) => {
 
         /** Everything that does not turn: shell, label and lettering, with an open window. */
         function draw() {
-            const picture = layer(), c = picture.getContext("2d"), night = dark();
+            const picture = layer(H), c = picture.getContext("2d"), night = dark();
             c.scale(scale, scale);
             // Shell in black lacquer with a gilt edge
             box(c, left, top, width, height, 15);
@@ -502,6 +509,120 @@ window.javdanMoods = (stations, player, app) => {
             label(c, night);
             glass(c);
             return picture;
+        }
+
+        // ---- The deck's own front above the tape: badge and counter ----
+
+        const archer = Object.assign(new Image(), {src: "archer-gold.webp"});
+        archer.onload = () => redraw();
+        const drums = {x: 272, y: 14, w: 16.4, h: 30, at: [0, 17.2, 41.6, 58.8], bases: [10, 10, 6, 10]}, zero = {x: 368, y: 17, w: 26, h: 24};
+        let front = null, pressed = false, listened = 0, ran = false, seen = Date.now(), lag = [0, 0, 0, 0];
+
+        /** The badge is metal set on lacquer, unlike the printed label of the tape: the archer in relief and raised letters. */
+        function badge(c) {
+            const x = 34, y = panel / 2, r = 23.5;
+            const ring = (radius, width, color) => { c.beginPath(); c.arc(x, y, radius, 0, 7); c.lineWidth = width; c.strokeStyle = color; c.stroke(); };
+            c.save();
+            c.shadowColor = "#000"; c.shadowBlur = 5 * scale; c.shadowOffsetY = 1.6 * scale;
+            c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = "#0a0806"; c.fill();
+            c.restore();
+            const enamel = c.createRadialGradient(x - 5, y - 8, 1, x, y, r);
+            enamel.addColorStop(0, "#3b2a14"); enamel.addColorStop(.55, "#140e08"); enamel.addColorStop(1, "#050403");
+            c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = enamel; c.fill();
+            if (archer.naturalWidth) c.drawImage(archer, x - 20.4, y - 20.4, 40.8, 40.8);
+            ring(r - .9, 1.8, gold(c, x - r, y - r, 2 * r, 2 * r));
+            ring(r - 2.5, .5, "#5f421a");
+
+            c.save();
+            c.translate(-3.5, 1.4);
+            c.scale(.45, .45);
+            const raised = (dx, dy, color, thickness) => { c.save(); c.translate(dx, dy); logo(c, color, thickness); c.restore(); };
+            c.save();
+            c.shadowColor = "#000"; c.shadowBlur = 4 * scale; c.shadowOffsetY = 1.4 * scale;
+            raised(1, 1.8, "#4a3212", 6.4);
+            c.restore();
+            raised(-.7, -.9, "#fff4d0", 5.8);
+            raised(0, 0, shade(c, 148, 33, 357, 90, [[0, "#a27a3c"], [.24, "#f1dca9"], [.45, "#c69f5c"], [.64, "#fbedc8"], [.84, "#b58c4b"], [1, "#e3c68c"]]), 5.6);
+            c.restore();
+        }
+
+        /** Everything on the front that stands still. */
+        function drawFront() {
+            const picture = layer(panel), c = picture.getContext("2d");
+            c.scale(scale, scale);
+            c.fillStyle = shade(c, 0, 0, 0, panel, [[0, "#3a3a3b"], [.05, "#222223"], [.5, "#131313"], [1, "#0a0a0a"]]);
+            c.fillRect(0, 0, W, panel);
+            c.fillStyle = shade(c, 0, 0, W, 0, [[0, "#c9a96a00"], [.12, "#ecd8a8"], [.5, "#b99659"], [.88, "#ecd8a8"], [1, "#c9a96a00"]]);
+            c.fillRect(0, panel - .9, W, .9);
+            badge(c);
+            // The counter's window, let into the front
+            const {x, y, w, h, at} = drums, width = at[3] + w;
+            box(c, x - 4, y - 4, width + 8, h + 8, 6);
+            c.fillStyle = "#000"; c.fill();
+            c.lineWidth = 1.4; c.strokeStyle = gold(c, x - 4, y - 4, width + 8, h + 8); c.stroke();
+            c.fillStyle = "#e3bd74";
+            for (const dot of [-4.5, 4.5]) { c.beginPath(); c.arc(x + (at[1] + w + at[2]) / 2, y + h / 2 + dot, 1.3, 0, 7); c.fill(); }
+            return picture;
+        }
+
+        /** Where each drum stands. The last one turns within the second, and takes the next along when it passes nine. */
+        function positions() {
+            const whole = Math.floor(listened), late = calm.matches ? 0 : Math.max(0, (listened - whole - .55) / .45);
+            const digits = [Math.floor(whole / 600) % 10, Math.floor(whole / 60) % 10, Math.floor(whole / 10) % 6, whole % 10];
+            let roll = late * late * (3 - 2 * late);
+            for (let drum = 3; drum >= 0; drum--) {
+                const full = digits[drum] === drums.bases[drum] - 1;
+                digits[drum] += roll;
+                if (!full) roll = 0;
+            }
+            return digits;
+        }
+        function counter(c) {
+            const {x, y, w, h, at, bases} = drums, middle = y + h / 2, winds = change && change.slide <= 0;
+            // Latin numbers as on the old decks; the mix's own time stands on the tape in Persian ones
+            const figures = {weight: 600, family: "'Helvetica Neue', Helvetica, Arial, sans-serif"};
+            const step = 25; // from one number to the next on a drum
+            positions().forEach((position, drum) => {
+                const place = position + lag[drum], number = Math.floor(place), rest = place - number, base = bases[drum], from = x + at[drum];
+                c.save();
+                c.beginPath(); c.rect(from, y, w, h); c.clip();
+                c.fillStyle = "#1d1b18"; c.fillRect(from, y, w, h);
+                c.fillStyle = drum > 1 ? "#ecc67c" : "#fbf3df";
+                // Spinning fast, the numbers run into each other
+                const copies = winds && drum > 0 ? [-.24, 0, .24] : [0];
+                c.globalAlpha = copies.length > 1 ? .42 : 1;
+                for (const copy of copies) for (let next = -1; next <= 1; next++)
+                    line(c, String(((number + next) % base + base) % base), from + w / 2, middle + .8 + (next - rest + copy) * step, 30, 21, figures);
+                c.globalAlpha = 1;
+                // The drum is round: dark towards both edges, a soft light above the middle
+                c.fillStyle = shade(c, 0, y, 0, y + h, [[0, "#000000f0"], [.2, "#0000008c"], [.36, "#ffffff17"], [.5, "#00000000"], [.8, "#0000008c"], [1, "#000000f0"]]);
+                c.fillRect(from, y, w, h);
+                c.restore();
+            });
+            // The key that takes the drums back to zero
+            const key = zero, down = pressed ? 1.3 : 0;
+            c.save();
+            if (!pressed) { c.shadowColor = "#000"; c.shadowBlur = 4 * scale; c.shadowOffsetY = 2 * scale; }
+            box(c, key.x, key.y + down, key.w, key.h, 6.5);
+            c.fillStyle = shade(c, 0, key.y, 0, key.y + key.h, pressed ? [[0, "#080808"], [1, "#232323"]] : [[0, "#4a4a4b"], [.16, "#262627"], [1, "#0c0c0c"]]);
+            c.fill();
+            c.restore();
+            c.lineWidth = 1.3; c.strokeStyle = gold(c, key.x, key.y, key.w, key.h); c.stroke();
+            c.fillStyle = "#ecd8a8";
+            line(c, "0", key.x + key.w / 2, key.y + down + key.h / 2 + .6, 20, 14.5, figures);
+        }
+        /** The time heard since the key was last pressed, also while nobody looks at the deck. */
+        function tally() {
+            const now = Date.now();
+            if (ran) listened += Math.max(0, now - seen) / 1000;
+            seen = now;
+            ran = sounding();
+        }
+        function toZero() {
+            tally();
+            if (!calm.matches) lag = positions().map((position, drum) => (position + lag[drum]) % drums.bases[drum]);
+            listened = 0;
+            wake();
         }
 
         /** One reel: what is wound on it, and its hub with six teeth. */
@@ -576,13 +697,17 @@ window.javdanMoods = (stations, player, app) => {
 
         function paint() {
             context.setTransform(scale, 0, 0, scale, 0, 0);
-            context.clearRect(0, 0, W, H);
+            context.clearRect(0, 0, W, panel + H);
             // The well of the deck
-            box(context, 1, 1, W - 2, H - 2, 20);
-            context.fillStyle = shade(context, 0, 0, 0, H, [[0, "#000"], [.7, "#0b0b0b"], [1, "#242424"]]);
+            box(context, 1, 1, W - 2, panel + H - 2, 20);
+            context.fillStyle = shade(context, 0, panel, 0, panel + H, [[0, "#000"], [.7, "#0b0b0b"], [1, "#242424"]]);
             context.fill();
             context.save();
             context.clip();
+            context.drawImage(front, 0, 0, W, panel);
+            counter(context);
+            context.beginPath(); context.rect(0, panel, W, H); context.clip();
+            context.translate(0, panel);
             if (change?.slide > 0) {
                 const way = 1 - (1 - change.slide) ** 3;
                 cassette(old, -change.step * way * (W + 12), change.part, false);
@@ -608,6 +733,7 @@ window.javdanMoods = (stations, player, app) => {
             if (!drawer.open || document.hidden) return;
             const step = Math.min(.05, (now - last) / 1000);
             last = now;
+            tally();
             if (change) {
                 change.time += step;
                 change.slide = Math.min(1, (change.time - change.wind) / .42);
@@ -623,18 +749,22 @@ window.javdanMoods = (stations, player, app) => {
             }
             const winding = change && change.slide <= 0;
             const goal = winding ? change.step * 6500 : sounding() ? speed : 0;
+            // The drums run with the winding tape and then come back to the time that was really heard.
+            lag = lag.map((away, drum) => winding ? (away + change.step * step * [2, 6, 13, 27][drum]) % drums.bases[drum]
+                : Math.abs(away) < .01 ? 0 : away * Math.exp(-6 * step));
             velocity += (goal - velocity) * Math.min(1, step * (winding ? 9 : 7));
             if (!goal && Math.abs(velocity) < 3) velocity = 0;
             const settling = !change && place(step);
             // Side A: both hubs turn against the clock, the emptier one faster
             angles = [radius(1 - part), radius(part)].map((r, index) => (angles[index] - velocity * step / r) % (2 * Math.PI));
             paint();
-            if (change || velocity || goal || settling) frame = requestAnimationFrame(tick);
+            if (change || velocity || goal || settling || lag.some(Boolean)) frame = requestAnimationFrame(tick);
         }
         function wake() {
+            tally();
             if (!drawer.open || !scale) return;
             if (calm.matches) {
-                change = null; velocity = 0;
+                change = null; velocity = 0; lag = [0, 0, 0, 0];
                 place(0);
                 paint();
             } else if (!frame) {
@@ -645,12 +775,13 @@ window.javdanMoods = (stations, player, app) => {
         function redraw() {
             if (!scale) return;
             shown = draw();
+            front = drawFront();
             wake();
         }
         function measure() {
             const wide = canvas.clientWidth * Math.min(3, devicePixelRatio || 1);
             if (!wide || Math.round(wide) === canvas.width && scale) return;
-            canvas.width = Math.round(wide); canvas.height = Math.round(wide * H / W);
+            canvas.width = Math.round(wide); canvas.height = Math.round(wide * (panel + H) / W);
             scale = canvas.width / W;
             old = null; change = null;
             redraw();
@@ -658,6 +789,9 @@ window.javdanMoods = (stations, player, app) => {
         new ResizeObserver(measure).observe(canvas);
         new MutationObserver(redraw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
         document.fonts && Promise.allSettled([document.fonts.load("700 20px VZ"), document.fonts.load("700 20px JavdanNaskh", "جاودان")]).then(redraw);
+        id("tapeZero").onclick = toZero;
+        for (const name of ["pointerdown", "pointerup", "pointercancel", "pointerleave"])
+            id("tapeZero").addEventListener(name, () => { pressed = name === "pointerdown"; wake(); });
         for (const name of ["playing", "pause", "waiting", "emptied"]) a.addEventListener(name, wake);
         document.addEventListener("visibilitychange", wake);
         setInterval(wake, 1000);
