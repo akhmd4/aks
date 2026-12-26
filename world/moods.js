@@ -96,7 +96,8 @@
     id("stationSource").after(label);
 
     const style = document.createElement("style");
-    style.textContent = copyStyles([
+    // Noto Naskh Arabic Bold, Persian letters only (SIL Open Font License 1.1), for the lettering of the cassette
+    style.textContent = `@font-face { font-family: JavdanNaskh; src: url(naskh.woff2) format("woff2"); font-weight: 700; }` + copyStyles([
         ["#listenerContact", "#moodOpen"], ["#like", "#moodWide"], ["#studioSheet", "#moodSheet"], ["#studioClose", "#moodClose"],
         ["#outputs", "#moodKeys"], ["#relay", "#moodLive"], ["#song", "#moodLine"],
         ["#art", "#moodArt"], ["#np", "#moodTitle"], ["#ar", "#moodArtist"], ["#stationSource", "#moodName"],
@@ -220,9 +221,9 @@
         const whole = {title: song.title || song.text || "", artist: song.artist || ""};
         try {
             const list = song.custom_fields?.tracklist, position = player.position(entry);
-            const part = (typeof list === "string" ? JSON.parse(list) : list)
-                ?.find(({start, end}) => start <= position && position < end);
-            return part?.title ? {title: String(part.title), artist: String(part.artist || whole.artist)} : whole;
+            const parts = typeof list === "string" ? JSON.parse(list) : list;
+            const part = parts?.find(({start, end}) => start <= position && position < end);
+            return part?.title ? {title: String(part.title), artist: String(part.artist || whole.artist), number: parts.indexOf(part) + 1} : whole;
         } catch { return whole; }
     }
 
@@ -260,9 +261,10 @@
 
     const tape = (() => {
         // Units: a cassette is 100.4 × 63.8 mm and its hubs stand 42.5 mm apart; four units are one millimetre.
-        const W = 416, H = 272, left = 8, top = 9, width = 400, height = 254, hubY = top + 116;
-        const supply = W / 2 - 85, takeUp = W / 2 + 85, hub = 23, full = 86;
-        const windows = {x: left + 58, y: top + 74, w: width - 116, h: 84};
+        const W = 416, H = 272, left = 8, top = 9, width = 400, height = 254, hubY = 118;
+        // The shape follows an Iranian music cassette of the 1970s: window with round ends, small scale window between the hubs.
+        const supply = W / 2 - 85, takeUp = W / 2 + 85, hub = 26, full = 86;
+        const windows = {x: supply - 34, y: hubY - 34, w: 238, h: 68, r: 34}, scaleWindow = {x: W / 2 - 46, y: hubY - 25, w: 92, h: 50};
         const speed = 190; // 4.76 cm of tape per second
         const canvas = id("moodTape"), context = canvas.getContext("2d");
         const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -287,18 +289,197 @@
             [.54, "#fff3cd"], [.7, "#8d6427"], [.85, "#e4c37c"], [1, "#6b4a1c"]]);
 
         /** Writes one line that never leaves its place: first smaller, then shortened. */
-        function line(c, words, x, y, room, size, {weight = 700, align = "center", least = .72} = {}) {
+        function line(c, words, x, y, room, size, {weight = 700, align = "center", least = .72, family = "VZ, Vazirmatn, Tahoma, sans-serif"} = {}) {
             if (!words) return;
             c.direction = /[\u0591-\u08ff]/.test(words) ? "rtl" : "ltr";
             c.textAlign = align;
             c.textBaseline = "middle";
-            const font = size => c.font = `${weight} ${size}px VZ, Vazirmatn, Tahoma, sans-serif`;
+            const font = size => c.font = `${weight} ${size}px ${family}`;
             font(size);
             const fit = Math.max(least, Math.min(1, room / c.measureText(words).width));
             font(size * fit);
             let rest = words;
             while (rest && c.measureText(rest).width > room + .5) rest = rest.replace(/…?$/, "").slice(0, -1).trimEnd() + "…";
             c.fillText(rest, x, y);
+        }
+
+        function screw(c, x, y, r, turn) {
+            c.beginPath();
+            c.arc(x, y, r, 0, 7);
+            c.fillStyle = shade(c, x - r, y - r, x + r, y + r, [[0, "#fff0c0"], [.5, "#b98d45"], [1, "#5f421a"]]);
+            c.fill();
+            c.beginPath();
+            for (const angle of [turn, turn + Math.PI / 2]) {
+                const dx = .62 * r * Math.cos(angle), dy = .62 * r * Math.sin(angle);
+                c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy);
+            }
+            c.strokeStyle = "#3a2911"; c.lineWidth = r * .27; c.stroke();
+        }
+
+        /** Below the label: rollers, the tape on its way past the heads, and the thicker part with its holes. */
+        function foot(c) {
+            const y = 206, end = top + height - 3;
+            for (const x of [47, W - 47]) {
+                c.beginPath(); c.arc(x, 233, 17, 0, 7);
+                c.fillStyle = shade(c, x - 17, 216, x + 17, 250, [[0, "#f8e3a8"], [.45, "#b18f4e"], [1, "#6b4a1c"]]); c.fill();
+                c.lineWidth = 1; c.strokeStyle = "#3a2911"; c.stroke();
+                c.beginPath(); c.arc(x, 233, 12.5, 0, 7); c.strokeStyle = "#5f421a88"; c.stroke();
+                c.beginPath(); c.arc(x, 233, 3.4, 0, 7); c.fillStyle = "#0a0806"; c.fill();
+            }
+            c.beginPath();
+            c.moveTo(82, end); c.lineTo(88, y); c.lineTo(W - 88, y); c.lineTo(W - 82, end);
+            c.closePath();
+            c.fillStyle = shade(c, 0, y, 0, end, [[0, "#3b3c3d"], [.1, "#1b1b1b"], [1, "#060606"]]);
+            c.fill();
+            c.lineWidth = 1.2; c.strokeStyle = "#b18f4eaa"; c.stroke();
+            c.beginPath(); c.moveTo(92, 229.5); c.lineTo(W - 92, 229.5); c.strokeStyle = "#ffffff14"; c.stroke();
+            for (const x of [122, W - 122]) { c.beginPath(); c.arc(x, 245, 8, 0, 7); hole(); }
+            for (const x of [166, W - 166]) { box(c, x - 5.5, 238, 11, 13, 2.5); hole(); }
+            screw(c, W / 2, 245, 4, .8);
+            function hole() {
+                c.fillStyle = "#000"; c.fill();
+                c.lineWidth = 1.4; c.strokeStyle = "#a97c35"; c.stroke();
+            }
+        }
+
+        /** The label of the old tape in gold: lettering, emblem and colours keep their places. */
+        function label(c, night) {
+            const x = 23, y = 18, w = W - 46, h = 182, cut = 18;
+            c.beginPath();
+            c.moveTo(x + cut, y); c.lineTo(x + w - cut, y); c.lineTo(x + w, y + cut);
+            c.arcTo(x + w, y + h, x, y + h, 4); c.arcTo(x, y + h, x, y, 4); c.lineTo(x, y + cut);
+            c.closePath();
+            c.fillStyle = night
+                ? shade(c, x, y, x + w, y + h, [[0, "#c9a04e"], [.22, "#ecd08a"], [.45, "#cda554"], [.66, "#e6c77c"], [1, "#cda554"]])
+                : shade(c, x, y, x + w, y + h, [[0, "#e6c67a"], [.22, "#fff0c2"], [.45, "#e9cc84"], [.66, "#fae3a6"], [1, "#dcb868"]]);
+            c.fill();
+            c.save();
+            c.clip();
+            c.lineWidth = .5;
+            for (let row = y + 1; row < y + h; row += 1.5) { // brushed metal
+                c.strokeStyle = row % 4 < 2 ? "#ffffff1f" : "#6b4a1c16";
+                c.beginPath(); c.moveTo(x, row); c.lineTo(x + w, row); c.stroke();
+            }
+            c.restore();
+            c.lineWidth = 1; c.strokeStyle = "#5f421acc"; c.stroke();
+
+            const green = "#0b4a28", red = night ? "#7a1005" : "#961a08", black = "#17120b", violet = "#43246f";
+            const naskh = {family: "JavdanNaskh, 'Noto Naskh Arabic', 'Geeza Pro', serif"}, {name, title, artist, state, lamp, side, number} = text;
+            logo(c, green);
+            emblem(c, 181, 47, night ? "#a82a0c" : "#c23c14", night ? "#e6c77c" : "#fbe6ae");
+
+            // In place of the circled P: what the tape is doing
+            c.strokeStyle = c.fillStyle = black;
+            c.lineWidth = 1.5;
+            c.beginPath(); c.arc(212, 56, 8.6, 0, 7); c.stroke();
+            c.fillStyle = lamp === "on" ? green : lamp ? red : black;
+            c.beginPath();
+            if (lamp === "on") { c.moveTo(209.4, 51.6); c.lineTo(217, 56); c.lineTo(209.4, 60.4); }
+            else if (lamp) for (const dot of [207.6, 212, 216.4]) { c.moveTo(dot + 1.3, 56); c.arc(dot, 56, 1.3, 0, 7); }
+            else { c.rect(208.6, 52, 2.5, 8); c.rect(212.9, 52, 2.5, 8); }
+            c.fill();
+
+            c.fillStyle = violet;
+            const serif = {family: "Georgia, 'Times New Roman', serif", align: "left"};
+            line(c, "N", 40, 52, 30, 25, {...serif, weight: "italic 700"});
+            line(c, "o", 61, 48, 14, 15, {...serif, weight: 700});
+            c.fillRect(61, 56.5, 9, 1.6);
+            line(c, number, 76, 53, 44, 17, {...naskh, align: "left"});
+
+            c.fillStyle = black;
+            const sans = {family: "Helvetica, Arial, sans-serif", align: "left"};
+            line(c, "Sid", 32, 104, 40, 24, {...sans, weight: 800});
+            line(c, "E", 67.5, 106.1, 14, 15, {...sans, weight: 800});
+            line(c, side, 55, 136, 30, 38, {...sans, weight: 800, align: "center"});
+
+            // The mood stands where the small print was: a name of two words on two lines
+            const words = name.split(/[ \u200c]/);
+            if (words.length > 1) words.slice(0, 2).forEach((word, at) => line(c, word, 361, 106 + at * 23, 54, 20, naskh));
+            else line(c, name, 361, 118, 56, 20, {...naskh, least: .5});
+
+            c.fillStyle = red;
+            const waits = lamp === "wait" ? state : [title, artist].filter(Boolean).join(" ، ");
+            line(c, waits, W / 2, 175, w - 32, 21.5, {...naskh, least: .66});
+        }
+
+        /** "جاودان" in the manner of the old lettering: one thick pen, cut ends, and a last letter that underlines it all. */
+        function logo(c, color) {
+            c.save();
+            c.strokeStyle = c.fillStyle = color;
+            c.lineWidth = 6.2;
+            c.lineJoin = "miter";
+            const pen = (...points) => { c.beginPath(); points.forEach(([x, y]) => c.lineTo(x, y)); c.stroke(); };
+            pen([334, 50], [357, 50], [337, 75.5], [321, 75.5], [321, 34]); // ج ا
+            c.fillRect(340, 81, 6.4, 6.4);
+            c.beginPath(); c.arc(300, 60, 9.2, 0, 7); c.stroke(); // و
+            pen([309.2, 59], [309.2, 82]);
+            pen([264, 46], [281, 62], [281, 75.5], [261, 75.5]); // د
+            pen([251, 34], [251, 78.6]); // ا
+            pen([239, 52], [239, 75.5], [152, 75.5], [152, 60]); // ن
+            c.fillRect(225.5, 45, 6.4, 6.4);
+            c.restore();
+        }
+
+        /** The station's archer in the rings of the old emblem. */
+        function emblem(c, x, y, color, ground) {
+            c.save();
+            c.translate(x, y);
+            c.strokeStyle = color; c.lineWidth = 1.5;
+            for (const ring of [18.5, 16.4, 14.3]) { c.beginPath(); c.arc(0, 0, ring, 0, 7); c.stroke(); }
+            c.scale(.88, .88);
+            const figure = () => {
+                c.beginPath(); c.arc(-4.8, -2.2, 2.6, 0, 7); c.fill(); c.stroke();
+                c.beginPath(); // cloak, chest and the arm that holds the bow
+                [[-12, 12.5], [-11.5, 6], [-7, 1.8], [-1.5, .6], [4.6, -5.6], [7.4, -7.4], [8.2, -4.8], [5, .2], [2, 3.6], [6.5, 8], [10, 12.5]].forEach(([x, y]) => c.lineTo(x, y));
+                c.closePath(); c.fill(); c.stroke();
+            };
+            c.lineJoin = "round";
+            c.fillStyle = c.strokeStyle = ground; c.lineWidth = 2; figure();
+            const bow = () => { c.beginPath(); c.moveTo(-8.5, -11); c.bezierCurveTo(3, -13, 11, -9, 10.5, 1); c.bezierCurveTo(10.4, 4, 11, 6, 13, 7.6); c.stroke(); };
+            c.lineWidth = 3.4; bow();
+            c.fillStyle = c.strokeStyle = color; c.lineWidth = .3; figure();
+            c.lineWidth = 1.6; bow();
+            c.lineWidth = .7;
+            c.beginPath(); c.moveTo(-8.5, -11); c.lineTo(-6.5, 2.4); c.lineTo(13, 7.6); c.moveTo(-6.5, 2.4); c.lineTo(10.5, -10.8); c.stroke();
+            c.restore();
+        }
+
+        /** The long window is cut out, so the reels turn behind it; the smaller one between them has the scale. */
+        function glass(c) {
+            const {x, y, w, h, r} = windows, inner = scaleWindow;
+            c.globalCompositeOperation = "destination-out";
+            box(c, x, y, w, h, r);
+            c.fill();
+            c.globalCompositeOperation = "source-over";
+            // Smoked shell around the hubs and the clear window
+            c.save();
+            box(c, x, y, w, h, r);
+            c.clip();
+            c.beginPath();
+            c.rect(x, y, w, h);
+            c.rect(inner.x, inner.y, inner.w, inner.h);
+            for (const at of [supply, takeUp]) { c.moveTo(at + hub + 2, hubY); c.arc(at, hubY, hub + 2, 0, 7); }
+            c.fillStyle = "#050505a6";
+            c.fill("evenodd");
+            c.fillStyle = shade(c, x, y, x + w * .62, y + h, [[0, "#ffffff2b"], [.3, "#ffffff0d"], [.31, "#ffffff00"], [.62, "#ffffff00"], [.63, "#ffffff12"], [.75, "#ffffff00"]]);
+            c.fillRect(x, y, w, h);
+            c.shadowColor = "#000"; c.shadowBlur = 9 * scale; c.shadowOffsetY = 2.5 * scale;
+            c.lineWidth = 4; c.strokeStyle = "#000"; box(c, x, y, w, h, r); c.stroke();
+            c.restore();
+            c.lineWidth = 1.2; c.strokeStyle = "#b18f4e99";
+            box(c, inner.x, inner.y, inner.w, inner.h, 2); c.stroke();
+            c.strokeStyle = c.fillStyle = "#f3e6c4";
+            c.lineWidth = .9;
+            for (let mark = 0; mark <= 10; mark++) {
+                const at = inner.x + 7 + mark * 7.8;
+                c.beginPath(); c.moveTo(at, hubY - (mark % 5 ? 0 : 3)); c.lineTo(at, hubY + 4); c.stroke();
+            }
+            for (const [words, at] of [["100", 0], ["50", 5], ["0", 10]])
+                line(c, words, inner.x + 7 + at * 7.8 + (at ? 0 : 4), hubY + 12, 30, 9.5, {weight: 400, family: "Helvetica, Arial, sans-serif"});
+            c.lineWidth = 2.4;
+            c.strokeStyle = gold(c, x, y, w, h);
+            box(c, x, y, w, h, r);
+            c.stroke();
         }
 
         /** Everything that does not turn: shell, label and lettering, with an open window. */
@@ -317,85 +498,10 @@
             c.strokeStyle = "#ffffff24";
             box(c, left + 5, top + 5, width - 10, height - 10, 10.5);
             c.stroke();
-            // The thicker part at the foot, where the heads reach in
-            const foot = top + height - 41;
-            c.beginPath();
-            c.moveTo(left + 72, top + height - 3); c.lineTo(left + 84, foot); c.lineTo(left + width - 84, foot); c.lineTo(left + width - 72, top + height - 3);
-            c.closePath();
-            c.fillStyle = shade(c, 0, foot, 0, top + height, [[0, "#38393a"], [.12, "#161616"], [1, "#050505"]]);
-            c.fill();
-            c.strokeStyle = "#b18f4e99";
-            c.stroke();
-            for (const x of [116, 292]) {
-                c.beginPath();
-                c.arc(x, foot + 21, 5.5, 0, 7);
-                c.fillStyle = "#000"; c.fill();
-                c.strokeStyle = "#8d6427"; c.stroke();
-            }
-            // Screws
-            for (const [x, y, turn] of [[24, 25, .5], [392, 25, 2], [24, 247, 1.2], [392, 247, .1]]) {
-                c.beginPath();
-                c.arc(x, y, 5, 0, 7);
-                c.fillStyle = shade(c, x - 4, y - 5, x + 4, y + 5, [[0, "#fff0c0"], [.5, "#b98d45"], [1, "#5f421a"]]);
-                c.fill();
-                c.beginPath();
-                for (const angle of [turn, turn + Math.PI / 2]) {
-                    c.moveTo(x - 3 * Math.cos(angle), y - 3 * Math.sin(angle)); c.lineTo(x + 3 * Math.cos(angle), y + 3 * Math.sin(angle));
-                }
-                c.strokeStyle = "#3a2911"; c.lineWidth = 1.3; c.stroke();
-            }
-            // Label: cream by day, amber glass by night
-            const label = {x: left + 28, y: top + 14, w: width - 56, h: 194};
-            box(c, label.x, label.y, label.w, label.h, 9);
-            c.fillStyle = night ? shade(c, 0, label.y, 0, label.y + label.h, [[0, "#1d1208"], [.55, "#3a210c"], [1, "#6d4216"]])
-                : shade(c, 0, label.y, 0, label.y + label.h, [[0, "#fffdf3"], [.6, "#fbeecb"], [1, "#e8cf98"]]);
-            c.fill();
-            c.lineWidth = 1.6;
-            c.strokeStyle = gold(c, label.x, label.y, label.w, label.h);
-            c.stroke();
-            c.lineWidth = 1;
-            c.strokeStyle = night ? "#e4c37c55" : "#a5782f77";
-            box(c, label.x + 4, label.y + 4, label.w - 8, label.h - 8, 6);
-            c.stroke();
-            const ink = night ? "#ffe4a6" : "#241a10", soft = night ? "#d9bd85" : "#6a4f28", {name, title, artist, state, lamp} = text;
-            c.fillStyle = ink;
-            if (state) {
-                line(c, name, label.x + label.w - 14, label.y + 32, 196, 29, {weight: 800, align: "right"});
-                c.fillStyle = soft;
-                line(c, state, label.x + 30, label.y + 33, 98, 14.5, {weight: 600, align: "left", least: .8});
-                const light = lamp === "on" ? (night ? "#5fe0a4" : "#0c8a5c") : lamp ? "#e8932b" : night ? "#8b7347" : "#b39a6c";
-                c.beginPath();
-                c.arc(label.x + 19, label.y + 32, 4.2, 0, 7);
-                c.fillStyle = light;
-                c.shadowColor = lamp ? light : "transparent"; c.shadowBlur = 9 * scale;
-                c.fill();
-                c.shadowBlur = 0;
-            } else line(c, name, W / 2, label.y + 32, label.w - 30, 25, {weight: 800});
-            c.fillStyle = ink;
-            line(c, title, W / 2, label.y + 162, label.w - 24, 19.5);
-            c.fillStyle = soft;
-            line(c, artist, W / 2, label.y + 183, label.w - 40, 14.5, {weight: 500});
-            // The window is cut out: the reels turn behind it
-            const {x, y, w, h} = windows;
-            c.globalCompositeOperation = "destination-out";
-            box(c, x, y, w, h, 13);
-            c.fill();
-            c.globalCompositeOperation = "source-over";
-            c.save();
-            c.clip();
-            c.fillStyle = shade(c, x, y, x + w * .62, y + h, [[0, "#ffffff30"], [.3, "#ffffff0d"], [.31, "#ffffff00"], [.62, "#ffffff00"], [.63, "#ffffff12"], [.75, "#ffffff00"]]);
-            c.fillRect(x, y, w, h);
-            c.restore();
-            c.save();
-            box(c, x, y, w, h, 13);
-            c.clip();
-            c.shadowColor = "#000"; c.shadowBlur = 10 * scale; c.shadowOffsetY = 3 * scale;
-            c.lineWidth = 5; c.strokeStyle = "#000"; c.stroke();
-            c.restore();
-            c.lineWidth = 2.6;
-            c.strokeStyle = gold(c, x, y, w, h);
-            box(c, x, y, w, h, 13);
-            c.stroke();
+            foot(c);
+            for (const [x, y, turn] of [[20, 21, .5], [396, 21, 2], [20, 251, 1.2], [396, 251, .1]]) screw(c, x, y, 4.6, turn);
+            label(c, night);
+            glass(c);
             return picture;
         }
 
@@ -406,7 +512,7 @@
             c.beginPath(); c.arc(x, hubY, radius, 0, 7);
             c.fillStyle = wound; c.fill();
             c.lineWidth = .6; c.strokeStyle = "#0000003d";
-            for (let ring = hub + 5; ring < radius - 1; ring += 5) { c.beginPath(); c.arc(x, hubY, ring, 0, 7); c.stroke(); }
+            for (let ring = hub + 4; ring < radius - 1; ring += 5) { c.beginPath(); c.arc(x, hubY, ring, 0, 7); c.stroke(); }
             // Light lies still on the turning tape
             for (const [from, strength] of [[-2.2, "#ffe3b02e"], [.95, "#ffe3b01c"]]) {
                 c.beginPath(); c.moveTo(x, hubY); c.arc(x, hubY, radius, from, from + .5); c.closePath();
@@ -417,7 +523,7 @@
             c.beginPath(); c.arc(x, hubY, hub, 0, 7);
             c.fillStyle = shade(c, x - hub, hubY - hub, x + hub, hubY + hub, [[0, "#fff3cd"], [.35, "#d3a95a"], [.6, "#8d6427"], [1, "#f1d694"]]);
             c.fill();
-            c.beginPath(); c.arc(x, hubY, 14.5, 0, 7);
+            c.beginPath(); c.arc(x, hubY, 20.5, 0, 7);
             c.fillStyle = "#070605"; c.fill();
             c.save();
             c.translate(x, hubY); c.rotate(angle);
@@ -426,12 +532,12 @@
             c.globalAlpha = 1 / copies + (copies > 1 ? .12 : 0);
             c.fillStyle = "#f1d694";
             for (let copy = 0; copy < copies; copy++) {
-                for (let tooth = 0; tooth < 6; tooth++) { c.fillRect(-2.1, -15, 4.2, 6.4); c.rotate(Math.PI / 3); }
+                for (let tooth = 0; tooth < 6; tooth++) { c.fillRect(-2.3, -21, 4.6, 7); c.rotate(Math.PI / 3); }
                 c.rotate(blur * Math.PI / 12);
             }
             // Three marks on the rim make even slow turning visible
             c.fillStyle = "#3a2911";
-            for (let mark = 0; mark < 3; mark++) { c.beginPath(); c.arc(0, -18.8, 1.9, 0, 7); c.fill(); c.rotate(2 * Math.PI / 3); }
+            for (let mark = 0; mark < 3; mark++) { c.beginPath(); c.arc(0, -23.2, 1.5, 0, 7); c.fill(); c.rotate(2 * Math.PI / 3); }
             c.restore();
         }
         const clock = value => {
@@ -441,11 +547,11 @@
         const radius = share => Math.sqrt(hub * hub + share * (full * full - hub * hub));
 
         function cassette(picture, offset, share, moving) {
-            const c = context, {x, y, w, h} = windows;
+            const c = context, {x, y, w, h, r} = windows;
             c.save();
             c.translate(offset, 0);
             c.save();
-            box(c, x, y, w, h, 13);
+            box(c, x, y, w, h, r);
             c.clip();
             c.fillStyle = shade(c, 0, y, 0, y + h, dark() ? [[0, "#120c07"], [1, "#4a2c10"]] : [[0, "#2b241b"], [1, "#5d4a30"]]);
             c.fillRect(x, y, w, h);
@@ -457,11 +563,11 @@
             if (seconds >= 0 && moving) {
                 c.fillStyle = "#e8b65a";
                 const all = length;
-                line(c, clock(seconds), W / 2 + (all ? 37 : 0), top + height - 20, 66, 17, {weight: 700});
+                line(c, clock(seconds), W / 2 + (all ? 32 : 0), 219, 60, 14.5, {weight: 700});
                 if (all) {
                     c.fillStyle = "#94783f";
-                    line(c, "از", W / 2, top + height - 20, 20, 12, {weight: 500});
-                    line(c, clock(all), W / 2 - 37, top + height - 20, 66, 17, {weight: 600});
+                    line(c, "از", W / 2, 219, 20, 11, {weight: 500});
+                    line(c, clock(all), W / 2 - 32, 219, 60, 14.5, {weight: 600});
                 }
             }
             c.restore();
@@ -550,7 +656,7 @@
         }
         new ResizeObserver(measure).observe(canvas);
         new MutationObserver(redraw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
-        document.fonts?.load("700 20px VZ").then(redraw, () => {});
+        document.fonts && Promise.allSettled([document.fonts.load("700 20px VZ"), document.fonts.load("700 20px JavdanNaskh", "جاودان")]).then(redraw);
         for (const name of ["playing", "pause", "waiting", "emptied"]) a.addEventListener(name, wake);
         document.addEventListener("visibilitychange", wake);
         setInterval(wake, 1000);
@@ -599,8 +705,9 @@
             id(key).setAttribute("aria-label", other ? `${title}: ${other}` : title);
             if (id(key).lastElementChild.textContent !== other) id(key).lastElementChild.textContent = other;
         }
-        tape.write(mood ? {name, title: title || name, artist, state: on ? state : "مکث", lamp: !on ? "" : state === "در حال پخش" ? "on" : "wait"}
-            : {name: "یک حال‌وهوا را انتخاب کن", title: "رادیو جاودان", artist: "کانال‌های کوچک، جدا از پخش زنده", state: "", lamp: ""});
+        tape.write(mood ? {name, title: title || name, artist, side: String(moods.findIndex(([key]) => key === mood) + 1),
+            number: track.number ? track.number.toLocaleString("fa-IR") : "", state: on ? state : "مکث", lamp: !on ? "" : state === "در حال پخش" ? "on" : "wait"}
+            : {name: "", title: "یک حال‌وهوا را انتخاب کن", artist: "", side: "", number: "", state: "", lamp: ""});
     }
     // The page's own status line changes with every step of the player.
     let running = false;
