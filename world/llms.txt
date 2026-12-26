@@ -1,7 +1,7 @@
 # Radio Javdan | رادیو جاودان
 > رادیو جاودان، رادیوی فاخر ایرانیان
 Persian-language radio from Switzerland. News and analysis, culture and history, music.
-- [Listen](https://akhmd4.github.io/aks/world/?play=1) — press پخش to play or توقف to stop.
+- [Listen](https://radiojavdan.ch/?play=1) — press پخش to play or توقف to stop.
 - [HLS AAC](https://a7.asurahosting.com/hls/radio_javdan/live.m3u8)
 - [MP3 live stream](https://a7.asurahosting.com/listen/radio_javdan/radio.mp3)
 - [Now Playing JSON, station 502](https://a7.asurahosting.com/api/nowplaying/502)
