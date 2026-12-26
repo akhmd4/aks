@@ -1,24 +1,14 @@
 // The drawer "حال‌وهوای تو". Each mood is a small continuous station of its own beside the antenna:
 // nothing to download and no list of songs. Its cassette deck works like a radio's: pause stops the sound, play joins
 // the running tape again, and the two winding keys change to the cassette before or after.
-(() => {
-    // Both addresses of a mood come from its own AzuraCast station:
-    //   stream  https://a7.asurahosting.com/hls/<short name>/live.m3u8
-    //   now     https://a7.asurahosting.com/api/nowplaying/<short name>
-    // A mood without a stream shows as "به‌زودی". Until the first one has a stream, the page stays without
-    // the drawer and keeps the Telegram button in its place.
-    const stations = {
-        raqs: {stream: "", now: ""},
-        shad: {stream: "", now: ""},
-        eshgh: {stream: "", now: ""},
-        yad: {stream: "", now: ""},
-        shab: {stream: "", now: ""},
-    };
+//
+// The phone apps show this same page. There the app's own player makes the sound: it passes itself as `player`, and
+// what it plays through the function that comes back.
+window.javdanMoods = (stations, player, app) => {
     if (!Object.values(stations).some(station => station.stream)) return;
 
     const id = name => document.getElementById(name);
-    const player = window.javdanPlayer;
-    let mood = null, track = {}, entry = null, poll;
+    let mood = null, track = {}, entry = null, notice = "", poll;
 
     const moods = [
         ["raqs", "دست‌افشان", "M12 13.5c-4 0-5.5-3-5.5-7.5 1.6 0 2.8.6 3.5 1.6.3-1.8 1-3.2 2-4.1 1 .9 1.7 2.3 2 4.1.7-1 1.9-1.6 3.5-1.6 0 4.5-1.5 7.5-5.5 7.5zM12 13.5v8M12 19c-2.6 0-4-1.2-4.6-3.2 2.4-.2 4 .9 4.6 3.2z"],
@@ -189,7 +179,8 @@
         mood = name;
         track = {};
         entry = null;
-        player.tune({...stations[name], track: description()});
+        notice = "";
+        player.tune({id: name, ...stations[name], track: description()});
         follow();
     }
     function goLive() {
@@ -214,6 +205,7 @@
     // ---- What a mood plays ----
 
     const nameOf = key => moods.find(([name]) => name === key)?.[1] || "";
+    const status = () => player.state || id("st").textContent;
     const description = () => ({title: track.title || nameOf(mood), artist: track.artist || "رادیو جاودان", album: nameOf(mood)});
 
     /**
@@ -221,7 +213,7 @@
      * [{"start": 0, "end": 245, "title": "…", "artist": "…"}, …] in seconds. Otherwise the mix has one title.
      */
     function songOf({song, ...entry}) {
-        const whole = {title: song.title || song.text || "", artist: song.artist || ""};
+        const whole = {title: song.title || song.text || "", artist: song.artist || "", number: entry.number};
         try {
             const list = song.custom_fields?.tracklist, position = player.position(entry);
             const parts = typeof list === "string" ? JSON.parse(list) : list;
@@ -254,7 +246,7 @@
     function refresh() {
         if (!entry || !player.wanted) return;
         const next = songOf(entry);
-        if (next.title === track.title && next.artist === track.artist) return;
+        if (next.title === track.title && next.artist === track.artist && next.number === track.number) return;
         track = next;
         player.describe(description());
         show();
@@ -697,14 +689,14 @@
         id("radio").classList.toggle("moodOn", !!mood);
         drawer.classList.toggle("playing", !!mood);
         for (const key of id("moodKeys").children) key.setAttribute("aria-pressed", key.dataset.mood === mood);
-        put("moodState", mood ? `${name} · ${id("st").textContent}` : "کانال‌های کوچک رادیو، جدا از پخش زنده");
+        put("moodState", notice || mood ? [name, notice || status()].filter(Boolean).join(" · ") : "کانال‌های کوچک رادیو، جدا از پخش زنده");
         put("moodSong", mood ? title || name : "یک حال‌وهوا را انتخاب کن");
         put("moodBy", artist);
         put("moodTitle", title || name);
         id("moodTitle").className = title.length > 22 ? "long" : "";
         put("moodArtist", artist);
         put("moodName", name);
-        const on = !!mood && player.wanted, state = id("st").textContent;
+        const on = !!mood && player.wanted, state = notice || status();
         id("tapePlay").setAttribute("aria-pressed", on);
         id("tapePause").setAttribute("aria-pressed", !!mood && !on);
         id("tapePause").disabled = !mood;
@@ -715,13 +707,14 @@
             if (id(key).lastElementChild.textContent !== other) id(key).lastElementChild.textContent = other;
         }
         tape.write(mood ? {name, title: title || name, artist, side: String(moods.findIndex(([key]) => key === mood) + 1),
-            number: track.number ? track.number.toLocaleString("fa-IR") : "", state: on ? state : "مکث", lamp: !on ? "" : state === "در حال پخش" ? "on" : "wait"}
-            : {name: "", title: "یک حال‌وهوا را انتخاب کن", artist: "", side: "", number: "", state: "", lamp: ""});
+            number: track.number ? track.number.toLocaleString("fa-IR") : "", state: on || notice ? state : "مکث",
+            lamp: notice ? "wait" : !on ? "" : state === "در حال پخش" ? "on" : "wait"}
+            : {name: "", title: notice || app?.idle || "یک حال‌وهوا را انتخاب کن", artist: "", side: "", number: "", state: "", lamp: ""});
     }
     // The page's own status line changes with every step of the player.
     let running = false;
     document.addEventListener("javdan:player", event => {
-        if (!event.detail) {
+        if (!event.detail && !app) {
             mood = entry = null;
             clearTimeout(poll);
         }
@@ -734,5 +727,29 @@
         show();
     });
     setInterval(refresh, 1000);
+    if (app) app.show = (name, heard, message = "") => {
+        if (name !== mood && name) tape.change(1);
+        mood = name;
+        entry = heard;
+        notice = message;
+        track = heard ? songOf(heard) : {};
+        show();
+    };
     show();
-})();
+};
+
+if (!window.javdanApp) {
+    // Both addresses of a mood come from its own AzuraCast station:
+    //   stream  https://a7.asurahosting.com/hls/<short name>/live.m3u8
+    //   now     https://a7.asurahosting.com/api/nowplaying/<short name>
+    // A mood without a stream shows as "به‌زودی". Until the first one has a stream, the page stays without
+    // the drawer and keeps the Telegram button in its place.
+    const stations = {
+        raqs: {stream: "", now: ""},
+        shad: {stream: "", now: ""},
+        eshgh: {stream: "", now: ""},
+        yad: {stream: "", now: ""},
+        shab: {stream: "", now: ""},
+    };
+    window.javdanMoods(stations, window.javdanPlayer);
+}
