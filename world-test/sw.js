@@ -1,0 +1,43 @@
+// پوستهٔ اپ برای باز شدن بدون اینترنت. صدا و داده‌های زنده هرگز ذخیره نمی‌شوند.
+const V='javdan-test-v1';
+const SHELL=['./','manifest.webmanifest?v=83ea98e030','icon-192.png?v=83ea98e030','icon-512.png?v=83ea98e030','vazir.woff2','cal.js','ev.json','clock.js?v=studio-v1','moods.js','preview.js','naskh.woff2','archer-gold.webp'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('javdan-test-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==location.origin||/(schedule|mirrors)\.json$/.test(u.pathname))return; // مستقیم از شبکه
+  if(['clock.js'].some(p=>new URL(p,self.registration.scope).pathname===u.pathname)){e.respondWith(caches.open(V).then(async c=>{try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{return await c.match(e.request)||Response.error()}}));return}
+  if(e.request.mode==="navigate"&&u.pathname===new URL("index.html",self.registration.scope).pathname){e.respondWith(fetch(e.request,{cache:"no-cache"}).catch(async()=>await (await caches.open(V)).match("./",{ignoreSearch:true})));return}
+  if(!SHELL.some(p=>new URL(p,self.registration.scope).pathname===u.pathname))return;
+  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();const x=r.clone();e.waitUntil(caches.open(V).then(c=>c.put(new URL(u.pathname,u).href,x)).catch(()=>{}));return r}).catch(async()=>await (await caches.open(V)).match(e.request,{ignoreSearch:true})||Response.error()));
+});
+
+// Only tell the visible player's page which segment of the station, or of one of its moods, the player asks for.
+// The sound itself never passes through this worker: the browser may stop a worker at any
+// moment, and a response it was still handing over would break off and cut the radio.
+const meters = new Map();
+self.addEventListener("message", event => {
+  const {type, session} = event.data || {};
+  const client = event.source;
+  if (type !== "javdan-meter" || !client?.url?.startsWith(self.registration.scope)) return;
+  for (const [key, entry] of meters) if (entry.until < Date.now()) meters.delete(key);
+  if (session) meters.set(client.id, {session, until: Date.now() + 12000});
+  else meters.delete(client.id);
+});
+
+self.addEventListener("fetch", event => {
+  const entry = meters.get(event.clientId);
+  if (!entry || entry.until < Date.now() || event.request.method !== "GET" ||
+      event.request.mode !== "cors") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== "https://a7.asurahosting.com" || url.search) return;
+  const segment = url.pathname.match(/^\/hls\/[\w-]+\/aac_(?:lofi|midfi|hifi)_\d+_\d+_(\d+)\.ts$/);
+  if (!segment) return;
+
+  event.waitUntil(self.clients.get(event.clientId).then(client => {
+    if (!client || client.visibilityState === "hidden") return;
+    client.postMessage({
+      type: "javdan-segment", session: entry.session, sequence: Number(segment[1]), url: url.href
+    });
+  }).catch(() => {}));
+});
