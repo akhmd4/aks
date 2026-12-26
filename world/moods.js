@@ -108,48 +108,51 @@
         @keyframes moodUp { from { transform: translateY(100%); } }
         @keyframes moodDim { from { opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { #moodSheet[open], #moodSheet[open]::backdrop { animation: none; } }
-        #radio #moodSheet > * + * { margin-top: 12px; }
+        #radio #moodSheet > * + * { margin-top: 14px; }
         #moodWindow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-        #moodDeck { position: relative; display: grid; gap: 10px; justify-items: center; }
+        #moodDeck { position: relative; display: grid; gap: 14px; justify-items: center; }
         /* The cassette keeps its true proportions and gives way first where the screen is low. */
         #moodTape { display: block; width: min(100%, 48dvh, 400px); aspect-ratio: 416 / 272; }
-        #moodTransport { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
-        :root[data-theme] #radio #moodTransport button { display: grid; place-content: center; justify-items: center; gap: 1px; min-width: 0;
-            height: 58px; color: var(--lettering, #f3dca6) !important; border: 2px solid transparent; border-radius: 12px;
-            background: linear-gradient(176deg, #3a3b3c, #191a1a 14%, #080808 52%, #000 74%, #141414) padding-box, var(--gilt) border-box !important;
-            box-shadow: 0 3px 5px #0007, inset 0 1px #ffffff2e; transition: transform .09s, box-shadow .09s; }
-        :root[data-theme] #radio #moodTransport button:is(:active, [aria-pressed=true]) { transform: translateY(2px);
-            box-shadow: 0 1px 1px #0007, inset 0 2px 7px #000; }
-        :root[data-theme] #radio #moodTransport button[aria-pressed=true] { color: #fff3cd !important;
-            background: radial-gradient(ellipse 90% 90% at 50% 112%, #b9771e, #3a210a 58%, #0b0704) padding-box, var(--gilt) border-box !important; }
-        :root[data-theme] #radio #moodTransport button:disabled { opacity: .5; }
-        #radio #moodSheet #moodTransport svg { width: 24px; height: 24px; color: inherit; }
-        #moodTransport small { max-width: 100%; font-size: 12px; line-height: 1.35; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        /* One gold, one thickness and one curve for everything in the drawer. */
+        :root[data-theme] #radio #moodSheet { --gilt: linear-gradient(118deg, #8f6d38, #ecd8a8 26%, #b99659 46%, #f6e8c4 66%, #a8854a 84%, #8f6d38);
+            --lacquer: linear-gradient(178deg, #2c2c2d, #151515 16%, #070707 60%, #101010); --lettering: #ecd9ae; }
+        :root[data-theme] #radio :is(#moodTransport, #moodKeys button, #moodLive, #moodClose) { border: 1px solid transparent !important; box-shadow: 0 2px 6px #0000003d !important; }
+        #moodTransport { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; height: 56px; overflow: hidden;
+            border-radius: 16px; background: var(--lacquer) padding-box, var(--gilt) border-box; }
+        /* Four keys in one bar, parted by hairlines that fade at both ends */
+        :root[data-theme] #radio #moodTransport button { display: grid; place-content: center; justify-items: center; gap: 2px; min-width: 0; height: 100%;
+            color: var(--lettering) !important; border: 0; border-radius: 0; box-shadow: none; transition: background-color .2s;
+            background: linear-gradient(transparent 12%, #c9a96a66 50%, transparent 88%) right / 1px 100% no-repeat !important; }
+        :root[data-theme] #radio #moodTransport button:last-child { background: none !important; }
+        :root[data-theme] #radio #moodTransport button:active { background-color: #ffffff12 !important; }
+        :root[data-theme] #radio #moodTransport button[aria-pressed=true] { color: #fff3d2 !important;
+            background: linear-gradient(transparent 12%, #c9a96a66 50%, transparent 88%) right / 1px 100% no-repeat,
+                radial-gradient(ellipse 62% 78% at 50% 108%, #b27a2ccc, #5a371266 55%, transparent) !important; }
+        #radio #moodSheet #moodTransport svg { width: 19px; height: 19px; color: inherit; }
+        #moodTransport small { max-width: 100%; font-size: 11.5px; font-weight: 450; line-height: 1.35; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         #moodTransport small:empty { display: none; }
-        #radio #moodSheet #moodKeys { grid-template-columns: 1fr 1fr; gap: 10px; }
-        #radio #moodSheet #moodKeys button { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px;
-            align-content: center; justify-items: start; min-height: 58px; padding: 5px 14px; text-align: start; }
-        #radio #moodSheet #moodKeys button:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
-        #radio #moodSheet #moodKeys svg { grid-row: 1 / 3; align-self: center; width: 30px; height: 30px; }
-        #radio #moodSheet #moodKeys b { font-size: 16.5px; line-height: 1.5; align-self: end; }
-        #radio #moodSheet #moodKeys b:has(+ :empty) { grid-row: 1 / 3; align-self: center; }
-        #moodKeys small { font-size: 12.5px; line-height: 1.4; opacity: .75; }
-        :root[data-theme] #radio #moodKeys button[aria-pressed=true] { color: #fff3cd !important;
-            background: radial-gradient(ellipse 90% 90% at 50% 112%, #b9771e, #3a210a 58%, #0b0704) padding-box, var(--gilt) border-box !important; }
-        :root[data-theme] #radio #moodKeys button:disabled { opacity: .5; }
-        #radio #moodSheet #moodLive { display: none; height: 54px; margin-top: 12px !important; }
+        #radio #moodSheet #moodKeys { grid-template-columns: repeat(5, 1fr); gap: 7px; }
+        :root[data-theme] #radio #moodSheet #moodKeys button { display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 5px; min-width: 0; min-height: 86px; padding: 6px 0; border-radius: 16px; color: var(--lettering) !important;
+            background: var(--lacquer) padding-box, var(--gilt) border-box !important; }
+        #radio #moodSheet #moodKeys svg { width: 26px; height: 26px; stroke-width: 1.15; color: inherit; }
+        #radio #moodSheet #moodKeys b { font-size: 12px; font-weight: 550; line-height: 1.4; white-space: nowrap; }
+        #moodKeys small { font-size: 10.5px; line-height: 1.2; }
+        #moodKeys small:empty { display: none; }
+        :root[data-theme] #radio #moodSheet #moodKeys button[aria-pressed=true] { color: #fff3d2 !important;
+            background: radial-gradient(ellipse 90% 70% at 50% 108%, #b27a2c, #40270f 62%, #0d0906) padding-box, var(--gilt) border-box !important; }
+        :root[data-theme] #radio #moodSheet :is(#moodKeys, #moodTransport) button:disabled { opacity: 1; }
+        #moodSheet button:disabled > * { opacity: .42; }
+        #radio #moodSheet #moodDeck { margin-top: 4px; }
+        #radio #moodSheet #moodLive { display: none; height: 50px; margin-top: 14px !important; border-radius: 16px; font-size: 15px; font-weight: 600; }
         #radio #moodSheet.playing #moodLive { display: flex; }
-        /* Low screens: the five moods stand in one row, and nothing has to be scrolled. */
         @media (max-height: 740px) {
             #radio #moodSheet > * + * { margin-top: 10px; }
-            #radio #moodSheet #moodKeys { grid-template-columns: repeat(5, 1fr); gap: 6px; }
-            #radio #moodSheet #moodKeys button { display: flex; flex-direction: column; justify-content: center; align-items: center;
-                gap: 1px; min-width: 0; min-height: 62px; padding: 4px 0; }
-            #radio #moodSheet #moodKeys button:last-child { grid-column: auto; width: auto; justify-self: stretch; }
+            :root[data-theme] #radio #moodSheet #moodKeys button { min-height: 64px; gap: 2px; padding: 4px 0; }
             #radio #moodSheet #moodKeys svg { width: 22px; height: 22px; }
-            #radio #moodSheet #moodKeys b { align-self: center; font-size: 11.5px; white-space: nowrap; }
             #radio #moodSheet #moodKeys small { display: none; }
-            #radio #moodSheet #moodLive { height: 48px; margin-top: 10px !important; }
+            #moodTransport { height: 52px; }
+            #radio #moodSheet #moodLive { height: 46px; margin-top: 10px !important; }
         }
         @media (min-width: 600px) and (orientation: landscape) { #radio #moodOpen { display: none; } }
         @media not all and (min-width: 600px) and (orientation: landscape) { #radio #moodWide { display: none; } }
@@ -285,8 +288,8 @@
             stops.forEach(([at, color]) => gradient.addColorStop(at, color));
             return gradient;
         }
-        const gold = (c, x, y, w, h) => shade(c, x, y, x + w, y + h, [[0, "#6b4a1c"], [.2, "#f8e3a8"], [.38, "#a97c35"],
-            [.54, "#fff3cd"], [.7, "#8d6427"], [.85, "#e4c37c"], [1, "#6b4a1c"]]);
+        const gold = (c, x, y, w, h) => shade(c, x, y, x + w, y + h, [[0, "#8f6d38"], [.26, "#ecd8a8"], [.46, "#b99659"],
+            [.66, "#f6e8c4"], [.84, "#a8854a"], [1, "#8f6d38"]]);
 
         /** Writes one line that never leaves its place: first smaller, then shortened. */
         function line(c, words, x, y, room, size, {weight = 700, align = "center", least = .72, family = "VZ, Vazirmatn, Tahoma, sans-serif"} = {}) {
@@ -316,107 +319,111 @@
             c.strokeStyle = "#3a2911"; c.lineWidth = r * .27; c.stroke();
         }
 
-        /** Below the label: rollers, the tape on its way past the heads, and the thicker part with its holes. */
+        /** Below the label: rollers and the thicker part with its holes, all in lacquer with fine gold rims. */
         function foot(c) {
-            const y = 206, end = top + height - 3;
-            for (const x of [47, W - 47]) {
-                c.beginPath(); c.arc(x, 233, 17, 0, 7);
-                c.fillStyle = shade(c, x - 17, 216, x + 17, 250, [[0, "#f8e3a8"], [.45, "#b18f4e"], [1, "#6b4a1c"]]); c.fill();
-                c.lineWidth = 1; c.strokeStyle = "#3a2911"; c.stroke();
-                c.beginPath(); c.arc(x, 233, 12.5, 0, 7); c.strokeStyle = "#5f421a88"; c.stroke();
-                c.beginPath(); c.arc(x, 233, 3.4, 0, 7); c.fillStyle = "#0a0806"; c.fill();
+            const y = 207, end = top + height - 2;
+            const rim = (x, at, r, width, color) => { c.beginPath(); c.arc(x, at, r, 0, 7); c.lineWidth = width; c.strokeStyle = color; c.stroke(); };
+            for (const x of [48, W - 48]) {
+                c.beginPath(); c.arc(x, 232.5, 14.5, 0, 7);
+                c.fillStyle = shade(c, x - 14, 218, x + 14, 247, [[0, "#3a3a3b"], [.5, "#121212"], [1, "#050505"]]); c.fill();
+                rim(x, 232.5, 14.5, 1.3, gold(c, x - 15, 218, 30, 30));
+                rim(x, 232.5, 10.5, .6, "#d9bd8577");
+                c.beginPath(); c.arc(x, 232.5, 3.6, 0, 7); c.fillStyle = gold(c, x - 4, 229, 8, 8); c.fill();
+                c.beginPath(); c.arc(x, 232.5, 1.4, 0, 7); c.fillStyle = "#0a0806"; c.fill();
             }
             c.beginPath();
-            c.moveTo(82, end); c.lineTo(88, y); c.lineTo(W - 88, y); c.lineTo(W - 82, end);
+            c.moveTo(82, end); c.lineTo(89, y); c.lineTo(W - 89, y); c.lineTo(W - 82, end);
             c.closePath();
-            c.fillStyle = shade(c, 0, y, 0, end, [[0, "#3b3c3d"], [.1, "#1b1b1b"], [1, "#060606"]]);
+            c.fillStyle = shade(c, 0, y, 0, end, [[0, "#29292a"], [.12, "#151515"], [1, "#070707"]]);
             c.fill();
-            c.lineWidth = 1.2; c.strokeStyle = "#b18f4eaa"; c.stroke();
-            c.beginPath(); c.moveTo(92, 229.5); c.lineTo(W - 92, 229.5); c.strokeStyle = "#ffffff14"; c.stroke();
-            for (const x of [122, W - 122]) { c.beginPath(); c.arc(x, 245, 8, 0, 7); hole(); }
-            for (const x of [166, W - 166]) { box(c, x - 5.5, 238, 11, 13, 2.5); hole(); }
-            screw(c, W / 2, 245, 4, .8);
+            c.lineWidth = .8; c.strokeStyle = "#c9a96a99"; c.stroke();
+            for (const x of [124, W - 124]) { c.beginPath(); c.arc(x, 246, 6.2, 0, 7); hole(); }
+            for (const x of [166, W - 166]) { box(c, x - 4.5, 241, 9, 10, 2.2); hole(); }
+            screw(c, W / 2, 246, 2.8, .8);
             function hole() {
                 c.fillStyle = "#000"; c.fill();
-                c.lineWidth = 1.4; c.strokeStyle = "#a97c35"; c.stroke();
+                c.lineWidth = .8; c.strokeStyle = "#c9a96acc"; c.stroke();
             }
         }
 
         /** The label of the old tape in gold: lettering, emblem and colours keep their places. */
         function label(c, night) {
-            const x = 23, y = 18, w = W - 46, h = 182, cut = 18;
-            c.beginPath();
-            c.moveTo(x + cut, y); c.lineTo(x + w - cut, y); c.lineTo(x + w, y + cut);
-            c.arcTo(x + w, y + h, x, y + h, 4); c.arcTo(x, y + h, x, y, 4); c.lineTo(x, y + cut);
-            c.closePath();
+            const x = 23, y = 19, w = W - 46, h = 181, cut = 17;
+            const outline = (inset, corner) => {
+                const x0 = x + inset, y0 = y + inset, x1 = x + w - inset, y1 = y + h - inset, c0 = cut - .586 * inset;
+                c.beginPath();
+                c.moveTo(x0 + c0, y0); c.lineTo(x1 - c0, y0); c.lineTo(x1, y0 + c0);
+                c.arcTo(x1, y1, x0, y1, corner); c.arcTo(x0, y1, x0, y0, corner); c.lineTo(x0, y0 + c0);
+                c.closePath();
+            };
+            outline(0, 5);
+            // Satin champagne gold: one broad light, no stripes
             c.fillStyle = night
-                ? shade(c, x, y, x + w, y + h, [[0, "#c9a04e"], [.22, "#ecd08a"], [.45, "#cda554"], [.66, "#e6c77c"], [1, "#cda554"]])
-                : shade(c, x, y, x + w, y + h, [[0, "#e6c67a"], [.22, "#fff0c2"], [.45, "#e9cc84"], [.66, "#fae3a6"], [1, "#dcb868"]]);
+                ? shade(c, x, y, x + w, y + h, [[0, "#cdab69"], [.36, "#e8d09a"], [.7, "#d6b778"], [1, "#c9a564"]])
+                : shade(c, x, y, x + w, y + h, [[0, "#ead29a"], [.36, "#fbf0cf"], [.7, "#f0dcab"], [1, "#e2c688"]]);
             c.fill();
-            c.save();
-            c.clip();
-            c.lineWidth = .5;
-            for (let row = y + 1; row < y + h; row += 1.5) { // brushed metal
-                c.strokeStyle = row % 4 < 2 ? "#ffffff1f" : "#6b4a1c16";
-                c.beginPath(); c.moveTo(x, row); c.lineTo(x + w, row); c.stroke();
-            }
-            c.restore();
-            c.lineWidth = 1; c.strokeStyle = "#5f421acc"; c.stroke();
+            c.lineWidth = .8; c.strokeStyle = "#7a5a2acc"; outline(0, 5); c.stroke();
+            c.lineWidth = .6; c.strokeStyle = "#7a5a2a88"; outline(4, 3); c.stroke();
 
-            const green = "#0b4a28", red = night ? "#7a1005" : "#961a08", black = "#17120b", violet = "#43246f";
+            const green = "#0a4427", red = night ? "#7a1005" : "#8f1a0a", black = "#1c160d", violet = "#43246f";
             const naskh = {family: "JavdanNaskh, 'Noto Naskh Arabic', 'Geeza Pro', serif"}, {name, title, artist, state, lamp, side, number} = text;
             logo(c, green);
-            emblem(c, 181, 47, night ? "#a82a0c" : "#c23c14", night ? "#e6c77c" : "#fbe6ae");
+            emblem(c, 176, 48, night ? "#a82a0c" : "#c23c14", night ? "#e6c77c" : "#fbe6ae");
 
             // In place of the circled P: what the tape is doing
-            c.strokeStyle = c.fillStyle = black;
-            c.lineWidth = 1.5;
-            c.beginPath(); c.arc(212, 56, 8.6, 0, 7); c.stroke();
+            c.strokeStyle = black;
+            c.lineWidth = .9;
+            c.beginPath(); c.arc(208, 57, 7.2, 0, 7); c.stroke();
             c.fillStyle = lamp === "on" ? green : lamp ? red : black;
             c.beginPath();
-            if (lamp === "on") { c.moveTo(209.4, 51.6); c.lineTo(217, 56); c.lineTo(209.4, 60.4); }
-            else if (lamp) for (const dot of [207.6, 212, 216.4]) { c.moveTo(dot + 1.3, 56); c.arc(dot, 56, 1.3, 0, 7); }
-            else { c.rect(208.6, 52, 2.5, 8); c.rect(212.9, 52, 2.5, 8); }
+            if (lamp === "on") { c.moveTo(206, 53.6); c.lineTo(212, 57); c.lineTo(206, 60.4); }
+            else if (lamp) for (const dot of [204.6, 208, 211.4]) { c.moveTo(dot + 1, 57); c.arc(dot, 57, 1, 0, 7); }
+            else { c.rect(205.4, 54, 1.8, 6); c.rect(208.8, 54, 1.8, 6); }
             c.fill();
 
             c.fillStyle = violet;
             const serif = {family: "Georgia, 'Times New Roman', serif", align: "left"};
-            line(c, "N", 40, 52, 30, 25, {...serif, weight: "italic 700"});
-            line(c, "o", 61, 48, 14, 15, {...serif, weight: 700});
-            c.fillRect(61, 56.5, 9, 1.6);
-            line(c, number, 76, 53, 44, 17, {...naskh, align: "left"});
+            line(c, "N", 41, 50, 30, 21, {...serif, weight: "italic 400"});
+            line(c, "o", 58.5, 46.5, 14, 12.5, {...serif, weight: 400});
+            c.fillRect(58.5, 53.4, 7, .9);
+            line(c, number, 72, 51, 44, 15.5, {...naskh, align: "left"});
 
             c.fillStyle = black;
-            const sans = {family: "Helvetica, Arial, sans-serif", align: "left"};
-            line(c, "Sid", 32, 104, 40, 24, {...sans, weight: 800});
-            line(c, "E", 67.5, 106.1, 14, 15, {...sans, weight: 800});
-            line(c, side, 55, 136, 30, 38, {...sans, weight: 800, align: "center"});
+            const sans = {family: "'Helvetica Neue', Helvetica, Arial, sans-serif", weight: 500};
+            line(c, "Sid", 62.5, 104, 40, 18.5, {...sans, align: "right"});
+            line(c, "E", 63.5, 105.6, 14, 12, {...sans, align: "left"});
+            line(c, side, 53, 129, 30, 29, sans);
 
             // The mood stands where the small print was: a name of two words on two lines
             const words = name.split(/[ \u200c]/);
-            if (words.length > 1) words.slice(0, 2).forEach((word, at) => line(c, word, 361, 106 + at * 23, 54, 20, naskh));
-            else line(c, name, 361, 118, 56, 20, {...naskh, least: .5});
+            if (words.length > 1) words.slice(0, 2).forEach((word, at) => line(c, word, 358, 107 + at * 21, 50, 18, naskh));
+            else line(c, name, 358, 118, 50, 17.5, {...naskh, least: .5});
 
             c.fillStyle = red;
             const waits = lamp === "wait" ? state : [title, artist].filter(Boolean).join(" ، ");
-            line(c, waits, W / 2, 175, w - 32, 21.5, {...naskh, least: .66});
+            line(c, waits, W / 2, 175, w - 44, 19, {...naskh, least: .66});
         }
 
         /** "جاودان" in the manner of the old lettering: one thick pen, cut ends, and a last letter that underlines it all. */
         function logo(c, color) {
             c.save();
             c.strokeStyle = c.fillStyle = color;
-            c.lineWidth = 6.2;
-            c.lineJoin = "miter";
-            const pen = (...points) => { c.beginPath(); points.forEach(([x, y]) => c.lineTo(x, y)); c.stroke(); };
-            pen([334, 50], [357, 50], [337, 75.5], [321, 75.5], [321, 34]); // ج ا
-            c.fillRect(340, 81, 6.4, 6.4);
-            c.beginPath(); c.arc(300, 60, 9.2, 0, 7); c.stroke(); // و
-            pen([309.2, 59], [309.2, 82]);
-            pen([264, 46], [281, 62], [281, 75.5], [261, 75.5]); // د
-            pen([251, 34], [251, 78.6]); // ا
-            pen([239, 52], [239, 75.5], [152, 75.5], [152, 60]); // ن
-            c.fillRect(225.5, 45, 6.4, 6.4);
+            c.lineWidth = 4.3;
+            /** One stroke through the given points, its corners rounded by the pen. */
+            const pen = (round, first, ...points) => {
+                c.beginPath(); c.moveTo(...first);
+                points.forEach((point, at) => points[at + 1] ? c.arcTo(...point, ...points[at + 1], round) : c.lineTo(...point));
+                c.stroke();
+            };
+            const dot = (x, y) => { c.beginPath(); c.moveTo(x, y - 4.1); c.lineTo(x + 4.1, y); c.lineTo(x, y + 4.1); c.lineTo(x - 4.1, y); c.fill(); };
+            pen(4, [333, 51], [357, 51], [338, 76], [321, 76], [321, 33]); // ج ا
+            dot(341, 86);
+            c.beginPath(); c.arc(300, 62, 8.6, 0, 7); c.stroke(); // و
+            pen(9, [308.6, 61], [308.6, 83], [296, 83]);
+            pen(6, [266, 47], [282, 62], [282, 76], [262, 76]); // د
+            pen(0, [252, 33], [252, 78.1]); // ا
+            pen(8, [240, 52], [240, 76], [148, 76], [148, 60]); // ن
+            dot(225, 53);
             c.restore();
         }
 
@@ -424,8 +431,8 @@
         function emblem(c, x, y, color, ground) {
             c.save();
             c.translate(x, y);
-            c.strokeStyle = color; c.lineWidth = 1.5;
-            for (const ring of [18.5, 16.4, 14.3]) { c.beginPath(); c.arc(0, 0, ring, 0, 7); c.stroke(); }
+            c.strokeStyle = color; c.lineWidth = .9;
+            for (const ring of [18.4, 16.4, 14.4]) { c.beginPath(); c.arc(0, 0, ring, 0, 7); c.stroke(); }
             c.scale(.88, .88);
             const figure = () => {
                 c.beginPath(); c.arc(-4.8, -2.2, 2.6, 0, 7); c.fill(); c.stroke();
@@ -438,8 +445,8 @@
             const bow = () => { c.beginPath(); c.moveTo(-8.5, -11); c.bezierCurveTo(3, -13, 11, -9, 10.5, 1); c.bezierCurveTo(10.4, 4, 11, 6, 13, 7.6); c.stroke(); };
             c.lineWidth = 3.4; bow();
             c.fillStyle = c.strokeStyle = color; c.lineWidth = .3; figure();
-            c.lineWidth = 1.6; bow();
-            c.lineWidth = .7;
+            c.lineWidth = 1.2; bow();
+            c.lineWidth = .5;
             c.beginPath(); c.moveTo(-8.5, -11); c.lineTo(-6.5, 2.4); c.lineTo(13, 7.6); c.moveTo(-6.5, 2.4); c.lineTo(10.5, -10.8); c.stroke();
             c.restore();
         }
@@ -466,17 +473,17 @@
             c.shadowColor = "#000"; c.shadowBlur = 9 * scale; c.shadowOffsetY = 2.5 * scale;
             c.lineWidth = 4; c.strokeStyle = "#000"; box(c, x, y, w, h, r); c.stroke();
             c.restore();
-            c.lineWidth = 1.2; c.strokeStyle = "#b18f4e99";
+            c.lineWidth = .7; c.strokeStyle = "#d9bd8588";
             box(c, inner.x, inner.y, inner.w, inner.h, 2); c.stroke();
-            c.strokeStyle = c.fillStyle = "#f3e6c4";
-            c.lineWidth = .9;
+            c.strokeStyle = c.fillStyle = "#efe2c2";
+            c.lineWidth = .6;
             for (let mark = 0; mark <= 10; mark++) {
                 const at = inner.x + 7 + mark * 7.8;
                 c.beginPath(); c.moveTo(at, hubY - (mark % 5 ? 0 : 3)); c.lineTo(at, hubY + 4); c.stroke();
             }
             for (const [words, at] of [["100", 0], ["50", 5], ["0", 10]])
-                line(c, words, inner.x + 7 + at * 7.8 + (at ? 0 : 4), hubY + 12, 30, 9.5, {weight: 400, family: "Helvetica, Arial, sans-serif"});
-            c.lineWidth = 2.4;
+                line(c, words, inner.x + 7 + at * 7.8 + (at ? 0 : 4), hubY + 12, 30, 8, {weight: 400, family: "Helvetica, Arial, sans-serif"});
+            c.lineWidth = 1.5;
             c.strokeStyle = gold(c, x, y, w, h);
             box(c, x, y, w, h, r);
             c.stroke();
@@ -488,18 +495,18 @@
             c.scale(scale, scale);
             // Shell in black lacquer with a gilt edge
             box(c, left, top, width, height, 15);
-            c.fillStyle = shade(c, 0, top, 0, top + height, [[0, "#47484a"], [.05, "#232425"], [.3, "#0d0d0d"], [.75, "#020202"], [1, "#1c1c1c"]]);
+            c.fillStyle = shade(c, 0, top, 0, top + height, [[0, "#333334"], [.06, "#1c1c1d"], [.3, "#0b0b0b"], [.75, "#020202"], [1, "#1c1c1c"]]);
             c.fill();
-            c.lineWidth = 3;
+            c.lineWidth = 1.7;
             c.strokeStyle = gold(c, left, top, width, height);
-            box(c, left + 1.5, top + 1.5, width - 3, height - 3, 13.5);
+            box(c, left + .9, top + .9, width - 1.8, height - 1.8, 14);
             c.stroke();
-            c.lineWidth = 1;
-            c.strokeStyle = "#ffffff24";
-            box(c, left + 5, top + 5, width - 10, height - 10, 10.5);
+            c.lineWidth = .6;
+            c.strokeStyle = "#d9bd8566";
+            box(c, left + 4.5, top + 4.5, width - 9, height - 9, 11);
             c.stroke();
             foot(c);
-            for (const [x, y, turn] of [[20, 21, .5], [396, 21, 2], [20, 251, 1.2], [396, 251, .1]]) screw(c, x, y, 4.6, turn);
+            for (const [x, y, turn] of [[20.5, 21.5, .5], [395.5, 21.5, 2], [20.5, 250.5, 1.2], [395.5, 250.5, .1]]) screw(c, x, y, 3.4, turn);
             label(c, night);
             glass(c);
             return picture;
@@ -518,26 +525,28 @@
                 c.beginPath(); c.moveTo(x, hubY); c.arc(x, hubY, radius, from, from + .5); c.closePath();
                 c.fillStyle = strength; c.fill();
             }
-            c.lineWidth = 1.2; c.strokeStyle = "#8a6238";
+            c.lineWidth = .8; c.strokeStyle = "#9a7446";
             c.beginPath(); c.arc(x, hubY, radius, 0, 7); c.stroke();
             c.beginPath(); c.arc(x, hubY, hub, 0, 7);
-            c.fillStyle = shade(c, x - hub, hubY - hub, x + hub, hubY + hub, [[0, "#fff3cd"], [.35, "#d3a95a"], [.6, "#8d6427"], [1, "#f1d694"]]);
+            c.fillStyle = shade(c, x - hub, hubY - hub, x + hub, hubY + hub, [[0, "#f9eecd"], [.36, "#cfae70"], [.62, "#94733d"], [1, "#ecd8a8"]]);
             c.fill();
-            c.beginPath(); c.arc(x, hubY, 20.5, 0, 7);
+            c.beginPath(); c.arc(x, hubY, 23.6, 0, 7);
+            c.lineWidth = .6; c.strokeStyle = "#5f421a99"; c.stroke();
+            c.beginPath(); c.arc(x, hubY, 21, 0, 7);
             c.fillStyle = "#070605"; c.fill();
             c.save();
             c.translate(x, hubY); c.rotate(angle);
             // Winding fast, the teeth melt into a ring
             const copies = blur > .15 ? 4 : 1;
             c.globalAlpha = 1 / copies + (copies > 1 ? .12 : 0);
-            c.fillStyle = "#f1d694";
+            c.fillStyle = "#ecd8a8";
             for (let copy = 0; copy < copies; copy++) {
-                for (let tooth = 0; tooth < 6; tooth++) { c.fillRect(-2.3, -21, 4.6, 7); c.rotate(Math.PI / 3); }
+                for (let tooth = 0; tooth < 6; tooth++) { c.fillRect(-1.5, -21.4, 3, 6.4); c.rotate(Math.PI / 3); }
                 c.rotate(blur * Math.PI / 12);
             }
             // Three marks on the rim make even slow turning visible
             c.fillStyle = "#3a2911";
-            for (let mark = 0; mark < 3; mark++) { c.beginPath(); c.arc(0, -23.2, 1.5, 0, 7); c.fill(); c.rotate(2 * Math.PI / 3); }
+            for (let mark = 0; mark < 3; mark++) { c.beginPath(); c.arc(0, -23.6, 1, 0, 7); c.fill(); c.rotate(2 * Math.PI / 3); }
             c.restore();
         }
         const clock = value => {
@@ -563,11 +572,11 @@
             if (seconds >= 0 && moving) {
                 c.fillStyle = "#e8b65a";
                 const all = length;
-                line(c, clock(seconds), W / 2 + (all ? 32 : 0), 219, 60, 14.5, {weight: 700});
+                line(c, clock(seconds), W / 2 + (all ? 32 : 0), 223, 60, 13.5, {weight: 500});
                 if (all) {
                     c.fillStyle = "#94783f";
-                    line(c, "از", W / 2, 219, 20, 11, {weight: 500});
-                    line(c, clock(all), W / 2 - 32, 219, 60, 14.5, {weight: 600});
+                    line(c, "از", W / 2, 223, 20, 10, {weight: 500});
+                    line(c, clock(all), W / 2 - 32, 223, 60, 13.5, {weight: 400});
                 }
             }
             c.restore();
