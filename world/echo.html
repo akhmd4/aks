@@ -680,51 +680,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     html.echo[data-theme] #radio:not([data-zoom]) #now #soonName { flex: 0 1 auto; }
 }
 html.echo #radio #center { position: relative; container-type: size; }
+.echoFace, .echoBook { position: absolute; inset: 10.5%; border-radius: 50%; overflow: hidden; pointer-events: none; }
 .echoFace {
-    position: absolute; inset: 10.5%; z-index: 3; border-radius: 50%; overflow: hidden; pointer-events: none;
+    z-index: 3; visibility: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1cqh;
     font-family: VZ, sans-serif; font-weight: 600; line-height: 1.25; text-align: center; direction: rtl; white-space: nowrap;
-    color: #ffe9b8; --soft: #d9b872; --jade: #9ee8c4;
+    color: #ffe9b8; --soft: #d9b872; --jade: #9ee8c4; --rule: #d9b87255;
     background: radial-gradient(circle at 50% 64%, #4a2a0c 0, #1c1108 54%, #070504 100%);
     box-shadow: inset 0 3px 12px #000d, 0 0 0 1px #000a;
-    visibility: hidden;
 }
 .echoFace.on { visibility: visible; }
-/* One leaf turns like a page of a Persian book, from left to right. */
-.echoStage { position: absolute; inset: 10.5%; z-index: 4; pointer-events: none; perspective: 330cqh; }
-.echoStage > *, .echoLeaf > * { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
-.echoStage .left { clip-path: inset(0 49.55% 0 0); }
-.echoStage .right { clip-path: inset(0 0 0 49.55%); }
-.echoStage .echoFace { inset: 0; visibility: visible; }
-html.echo #radio .echoStage .studio-face { inset: -13.29%; }
-.echoStage > .echoLeaf { overflow: visible; transform-style: preserve-3d; will-change: transform; }
-.echoLeaf > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.echoLeaf > .right { transform: rotateY(180deg); }
-.echoShade { position: absolute; inset: 0; opacity: 0; }
-.echoLeaf .left .echoShade { background: linear-gradient(90deg, #0000 0, #0000 18%, #fff3 34%, #000b 50%); }
-.echoLeaf .right .echoShade { background: linear-gradient(90deg, #000b 50%, #fff4 64%, #0000 82%); }
-.echoStage > .left > .echoShade { background: linear-gradient(90deg, #0000 8%, #000c 50%); }
-.echoStage > .right > .echoShade { background: linear-gradient(90deg, #000c 50%, #0000 92%); }
 html.echo[data-theme=light] .echoFace {
-    color: #241a10; --soft: #6b4a1c; --jade: #0f5a44;
+    color: #241a10; --soft: #6b4a1c; --jade: #0f5a44; --rule: #6b4a1c55;
     background: radial-gradient(circle at 50% 64%, #fffdf3 0, #fbeecb 56%, #e6cb92 100%);
     box-shadow: inset 0 3px 10px #3b2a1055, 0 0 0 1px #0006;
 }
-.echoFace img { width: 94%; height: 94%; object-fit: contain; margin-top: 3%; filter: url(#sealNight) brightness(1.07) saturate(1.04) drop-shadow(0 0 2px #ffdf9a57) drop-shadow(0 0 9px #ffbc533a); }
-html.echo[data-theme=light] .echoFace img { filter: url(#sealDay); }
-.echoFace.sky { gap: 1.6cqh; }
-.echoFace.sky .place { display: flex; flex-direction: column; align-items: center; gap: .4cqh; }
-.echoFace.sky .place + .place { flex-direction: column-reverse; border-top: 1px solid #d9b87266; padding-top: 1.6cqh; }
-.echoFace.sky .reading { display: flex; align-items: center; justify-content: center; gap: 3cqh; }
-.echoFace.sky b { font-size: 18cqh; line-height: 1.1; min-width: 23cqh; }
-.echoFace.sky .name { display: flex; align-items: baseline; gap: 2.4cqh; }
-.echoFace.sky .name strong { font-size: 8.4cqh; }
-.echoFace.sky .name em { font-size: 6.8cqh; }
+.echoFace i { width: 94%; height: 94%; margin-top: 3%; background: url(echo-logo-night.webp) center / contain no-repeat; }
+html.echo[data-theme=light] .echoFace i { background-image: url(echo-logo-day.webp); }
 .echoFace small { font-size: 7.4cqh; color: var(--soft); }
 .echoFace b { font-size: 27cqh; font-weight: 700; line-height: 1; }
 .echoFace strong { font-size: 11cqh; font-weight: 700; }
 .echoFace em { font-size: 7.4cqh; font-style: normal; color: var(--jade); }
-html.echo[data-theme] #radio #center .echoFace svg { background: none; box-shadow: none; border: 0; border-radius: 0; filter: none; width: 15cqh; height: 15cqh; fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.echoFace hr { width: 42cqh; height: 0; margin: .8cqh 0; border: 0; border-top: 1px solid var(--rule); }
+.echoFace.date b { font-size: 19cqh; line-height: 1.2; }
+.echoFace.date strong { font-size: 9.6cqh; }
+.echoFace.sky strong { font-size: 9.2cqh; }
+.echoFace.days { gap: 0; }
+.echoFace.days strong { max-width: 66cqh; overflow: hidden; text-overflow: ellipsis; font-size: 8.8cqh; line-height: 1.4; }
+.echoFace.days em { font-size: 6.8cqh; }
+html.echo[data-theme] #radio #center .echoFace svg {
+    width: 19cqh; height: 19cqh; background: none; box-shadow: none; border: 0; border-radius: 0; filter: none;
+    fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+/* A turning page. It bends, because it is made of narrow strips that hang on each other. */
+.echoBook { z-index: 4; perspective: 230cqh; }
+.echoBook * { pointer-events: none; }
+.echoBook .echoFace, .echoBook canvas { z-index: auto; position: absolute; inset: auto; top: 0; left: 0; width: var(--disc); height: var(--disc); visibility: visible; }
+.echoBook .half { position: absolute; inset: 0; }
+.echoBook .strip { position: absolute; top: 0; height: 100%; transform-origin: 100% 50%; transform-style: preserve-3d; will-change: transform; }
+.echoBook .side { position: absolute; inset: 0 -.5px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.echoBook .back { transform: rotateY(180deg); }
+.echoBook .shade { position: absolute; inset: 0; opacity: 0; background: #000; }
+.echoBook .cast { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, transparent 50%, #000b 51%, transparent 88%); }
+.echoBook .cast.left { background: linear-gradient(270deg, transparent 50%, #000b 51%, transparent 88%); }
 </style></head> <body> <main id="radio"> <svg aria-hidden="true" width="0" height="0" class="brandFx" xmlns="http://www.w3.org/2000/svg"> <defs><filter id="sealNight" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feFlood x=".19" y=".774" width=".62" height=".098" flood-color="#ffe6b3" result="letters"/> <feComposite in="letters" in2="ink" operator="in" result="wordmark"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/><feMergeNode in="wordmark"/></feMerge> </filter><filter id="sealDay" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/></feMerge> </filter></defs></svg> <div class="w"> <div class="top"> <img id="badge" src="icon-512.png?v=83ea98e030" alt="رادیو جاودان" width="52" height="52"><button type="button" id="calchip" aria-labelledby="cday cwd moreCal" aria-haspopup="dialog"><b id="cday">&nbsp;</b><small id="cwd">تقویم</small><span id="moreCal" hidden>تقویم</span></button> <div class="tr"><button type="button" class="round" id="theme" aria-label="حالت شب"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg></button> </div></div><section id="now" class="now" aria-label="پخش زنده"> <canvas data-paint="glass" data-side="seal" id="sealGlass" aria-hidden="true"></canvas><canvas data-paint="glass" data-side="song" id="songGlass" aria-hidden="true"></canvas> <img id="stationSeal" width="512" height="512" alt="رادیو جاودان" src="icon-512.png?v=83ea98e030"> <img id="art" class="stationArt" alt="" src="icon-512.png?v=83ea98e030" width="320" height="320"> <div id="stw"><i id="dot"></i><span id="st" role="status">آمادهٔ پخش</span><small id="stationSource" hidden></small><small id="voice" hidden>صدای مصنوعی</small></div> <div id="song"><div id="pair" aria-live="polite" aria-atomic="true"><h1><bdi id="showTitle">رادیو جاودان</bdi> <bdi id="trackTitle"></bdi></h1><div id="performer" dir="auto"></div></div><h1 id="np" aria-live="polite" aria-atomic="true">رادیو جاودان</h1><div id="ar"></div></div> <div id="keys"> <button type="button" id="pp" aria-label="پخش"></button> <button type="button" id="like" class="like" aria-pressed="false" aria-label="پسندیدن این آهنگ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.3-9.4C1.6 7.6 3.7 4.4 7.1 4.4c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.2 4.4 6.5-1.7 4.8-9.3 9.4-9.3 9.4z"/></svg></button> <button type="button" id="musicOpen" aria-label="جست‌وجوی آهنگ" title="جست‌وجوی آهنگ" aria-haspopup="dialog" aria-controls="musicSheet" aria-expanded="false"> <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5m-12-8.2h.7c.9 0 1.5-.5 1.5-1.2V6.9l2.2.9"/></svg> </button> </div>
     <a id="listenerContact" href="https://t.me/javdanBot"
        target="_blank" rel="noopener noreferrer"
@@ -1804,44 +1802,92 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
 // Echo Show edition of the player. Opened by the Alexa skill.
 (() => {
     const get = id => document.getElementById(id);
+    const center = get("center");
     const fa = value => String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
     // The page keeps the button's last child as its spoken label, so the faces go before it.
-    const face = html => {
+    const add = (name, html) => {
         const layer = document.createElement("span");
-        layer.className = "echoFace";
+        layer.className = name;
         layer.setAttribute("aria-hidden", "true");
         layer.innerHTML = html;
-        get("center").insertBefore(layer, get("center").lastChild);
+        center.insertBefore(layer, center.lastChild);
         return layer;
     };
-    const logo = face('<img src="icon-512.png?v=83ea98e030" alt="">');
-    const date = face("<small></small><b></b><strong></strong><em></em>");
-    const sky = face("");
-    sky.classList.add("sky");
-    const write = (layer, texts) => [...layer.children].forEach((part, index) => { part.textContent = texts[index] || ""; });
+    const logo = add("echoFace on", "<i></i>");
+    const date = add("echoFace date", "<small></small><b></b><hr><strong></strong><em></em>");
+    const days = add("echoFace days", "<small>ایران</small><strong></strong><em></em><hr><small>سوئیس</small><strong></strong><em></em>");
+    const sky = add("echoFace sky", "");
 
-    function calendar() {
-        const [day, month] = get("persian").textContent.trim().split(/\s+/);
-        if (!day || !month) return false;
-        write(date, [get("weekday").textContent, day, month, get("till").textContent]);
+    // ---- The Persian and the Gregorian calendar ----
+
+    const months = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"];
+    function writeDate() {
+        const calendar = window.__cal;
+        if (!calendar) return false;
+        const now = new Date(), persian = calendar.d2j(calendar.todayJ());
+        const texts = [calendar.WD[now.getDay()], fa(persian.jd) + " " + calendar.JMF[persian.jm - 1], null,
+            fa(now.getDate()) + " " + months[now.getMonth()] + " " + fa(now.getFullYear()), get("till").textContent || fa(persian.jy)];
+        texts.forEach((text, index) => { if (text !== null) date.children[index].textContent = text; });
         return true;
     }
 
-    // Weather from Open-Meteo for fixed cities, two at a time: nothing about the listener is sent.
-    const cities = [
-        ["برن", 46.95, 7.45], ["تهران", 35.7, 51.4],
-        ["پاریس", 48.85, 2.35], ["اصفهان", 32.65, 51.67],
-        ["هامبورگ", 53.55, 9.99], ["مشهد", 36.30, 59.61],
-        ["کلن", 50.94, 6.96], ["شیراز", 29.61, 52.53],
+    // Persian feasts and days of the great poets and scholars, by the station calendar's own dates (month, day).
+    const persianDays = [
+        [1, 1, "نوروز"], [1, 6, "زادروز زرتشت"], [1, 13, "سیزده‌به‌در"], [1, 19, "جشن فروردینگان"], [1, 25, "روز عطار"],
+        [2, 1, "روز سعدی"], [2, 2, "جشن اردیبهشتگان"], [2, 25, "روز فردوسی"], [2, 28, "روز خیام"], [3, 4, "جشن خردادگان"],
+        [4, 10, "جشن تیرگان"], [4, 22, "روز خوارزمی"], [5, 3, "جشن امردادگان"], [5, 30, "جشن شهریورگان"], [6, 1, "روز ابن‌سینا"],
+        [6, 5, "روز زکریای رازی"], [6, 13, "روز ابوریحان بیرونی"], [6, 27, "روز شعر فارسی"], [7, 8, "روز مولوی"],
+        [7, 10, "جشن مهرگان"], [7, 20, "روز حافظ"], [8, 4, "جشن آبانگان"], [8, 7, "روز کوروش بزرگ"], [8, 30, "روز فارابی"],
+        [9, 3, "جشن آذرگان"], [9, 30, "شب یلدا"], [10, 4, "روز رودکی"], [10, 8, "جشن سیر و سور"], [10, 17, "روز خواجوی کرمانی"],
+        [10, 26, "جشن بهمنگان"], [11, 1, "روز خاقانی"], [11, 10, "جشن سده"], [11, 29, "جشن اسفندگان"], [12, 21, "روز نظامی گنجوی"],
+        [12, 25, "روز پروین اعتصامی"],
     ];
+    function easter(year) {
+        const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+        const h = (19*a + b - Math.floor(b/4) - Math.floor((b - Math.floor((b + 8)/25) + 1)/3) + 15) % 30;
+        const l = (32 + 2*(b % 4) + 2*Math.floor(c/4) - h - c % 4) % 7;
+        const m = Math.floor((a + 11*h + 22*l)/451), sum = h + l - 7*m + 114;
+        return new Date(year, Math.floor(sum/31) - 1, sum % 31 + 1, 12);
+    }
+    const weekdayOf = (year, month, weekday, nth) => new Date(year, month, 1 + (weekday - new Date(year, month, 1).getDay() + 7) % 7 + 7*(nth - 1), 12);
+    const later = (day, count) => new Date(day.getFullYear(), day.getMonth(), day.getDate() + count, 12);
+    // Holidays and customs of Switzerland and of the canton of Bern.
+    function swissDays(year) {
+        const sunday = easter(year), on = (month, day) => new Date(year, month - 1, day, 12);
+        return [
+            [on(1, 1), "سال نو میلادی"], [on(1, 2), "برشتولدستاگ"], [on(1, 6), "عید سه پادشاه"], [later(sunday, -2), "جمعهٔ نیک"],
+            [sunday, "عید پاک"], [later(sunday, 1), "دوشنبهٔ پاک"], [on(5, 1), "روز کارگر"], [weekdayOf(year, 4, 0, 2), "روز مادر"],
+            [later(sunday, 39), "عید عروج"], [later(sunday, 49), "پنتیکاست"], [later(sunday, 50), "دوشنبهٔ پنتیکاست"],
+            [on(8, 1), "روز ملی سوئیس"], [weekdayOf(year, 8, 0, 3), "روز نیایش ملی"], [weekdayOf(year, 10, 1, 4), "بازار پیاز برن"],
+            [on(12, 6), "روز سمیکلاوس"], [on(12, 24), "شب کریسمس"], [on(12, 25), "کریسمس"], [on(12, 26), "روز استفان"], [on(12, 31), "شب سال نو"],
+        ];
+    }
+    const until = count => count === 0 ? "امروز" : count === 1 ? "فردا" : fa(count) + " روز دیگر";
+    function writeDays() {
+        const calendar = window.__cal;
+        if (!calendar) return false;
+        const today = calendar.todayJ(), year = calendar.d2j(today).jy, now = new Date();
+        const nearest = list => list.filter(([count]) => count >= 0).sort((a, b) => a[0] - b[0])[0];
+        const persian = nearest([year, year + 1].flatMap(y => persianDays.map(([month, day, name]) => [calendar.j2d(y, month, day) - today, name])));
+        const swiss = nearest([now.getFullYear(), now.getFullYear() + 1].flatMap(swissDays)
+            .map(([day, name]) => [calendar.g2d(day.getFullYear(), day.getMonth() + 1, day.getDate()) - today, name]));
+        [[1, persian[1]], [2, until(persian[0])], [5, swiss[1]], [6, until(swiss[0])]]
+            .forEach(([index, text]) => { days.children[index].textContent = text; });
+        return true;
+    }
+
+    // ---- The weather of four cities, one with every round ----
+
+    // From Open-Meteo, for the cities' own fixed places: nothing about the listener is sent.
+    const cities = [["برن", 46.95, 7.45], ["تهران", 35.69, 51.42], ["اصفهان", 32.65, 51.67], ["مشهد", 36.3, 59.61]];
     const drawings = {
         sun: '<circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/>',
         moon: '<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/>',
         cloud: '<path d="M7 18.5h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.4A3.4 3.4 0 0 0 7 18.5z"/>',
         fog: '<path d="M7 13.5h10a3.6 3.6 0 0 0 .4-7.2A5.6 5.6 0 0 0 6.8 7.6 3 3 0 0 0 7 13.5zM5 17h14M7 20.4h10"/>',
-        rain: '<path d="M7 14.5h10a3.6 3.6 0 0 0 .4-7.2A5.6 5.6 0 0 0 6.8 8.600 3 3 0 0 0 7 14.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3"/>',
-        snow: '<path d="M7 14h10a3.6 3.6 0 0 0 .4-7.2A5.6 5.6 0 0 0 6.800 8.100 3 3 0 0 0 7 14zM8 18h.01M12 18h.01M16 18h.01M10 21h.01M14 21h.01"/>',
-        storm: '<path d="M7 13.500h10a3.600 3.600 0 0 0 .4-7.200A5.600 5.600 0 0 0 6.800 7.600 3 3 0 0 0 7 13.500zM12.500 13.500l-2.500 4h3.500l-2 4"/>',
+        rain: '<path d="M7 14.5h10a3.6 3.6 0 0 0 .4-7.2A5.6 5.6 0 0 0 6.8 8.6 3 3 0 0 0 7 14.5zM8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>',
+        snow: '<path d="M7 14h10a3.6 3.6 0 0 0 .4-7.2A5.6 5.6 0 0 0 6.8 8.1 3 3 0 0 0 7 14zM8 18h.01M12 18h.01M16 18h.01M10 21h.01M14 21h.01"/>',
+        storm: '<path d="M7 13.5h10a3.6 3.6 0 0 0 .4-7.2A5.6 5.6 0 0 0 6.8 7.6 3 3 0 0 0 7 13.5zM12.5 13.5l-2.5 4h3.5l-2 4"/>',
     };
     function describe(code, isDay) {
         if (code === 0) return [isDay ? "sun" : "moon", isDay ? "آفتابی" : "صاف"];
@@ -1855,106 +1901,123 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
         if (code <= 86) return ["snow", "رگبار برف"];
         return ["storm", "رعد و برق"];
     }
-    let measuredAt = 0, reports = [], pair = -1;
+    let reports = [], measuredAt = 0, city = -1;
     async function weather() {
         try {
-            const address = "https://api.open-meteo.com/v1/forecast?latitude=" + cities.map(item => item[1]).join() +
-                "&longitude=" + cities.map(item => item[2]).join() +
-                "&current=temperature_2m,weather_code,is_day";
+            const address = "https://api.open-meteo.com/v1/forecast?latitude=" + cities.map(item => item[1]) + "&longitude=" + cities.map(item => item[2]) +
+                "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
             const response = await fetch(address, {credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000)});
-            if (!response.ok) return;
-            const answer = await response.json();
+            const answer = response.ok && await response.json();
             if (!Array.isArray(answer) || answer.length !== cities.length) return;
             reports = answer;
             measuredAt = Date.now();
         } catch {}
     }
+    weather();
+    setInterval(() => { if (!document.hidden) weather(); }, 15 * 60000);
     const degrees = value => "\u2066" + (Math.round(value) < 0 ? "−" : "") + fa(Math.abs(Math.round(value))) + "°\u2069";
-    /** Each round shows the next two: Bern with Tehran, Paris with Isfahan, Hamburg with Mashhad, Cologne with Shiraz. */
-    function nextPair() {
+    function writeSky() {
         if (Date.now() - measuredAt > 90 * 60000) return false; // Old weather is left out.
-        for (let tried = 0; tried < cities.length / 2; tried++) {
-            pair = (pair + 1) % (cities.length / 2);
-            const places = [2 * pair, 2 * pair + 1];
-            if (!places.every(place => Number.isFinite(reports[place]?.current?.temperature_2m))) continue;
-            sky.replaceChildren(...places.map(place => {
-                const {current} = reports[place], [drawing, words] = describe(current.weather_code, current.is_day);
-                const box = document.createElement("span");
-                box.className = "place";
-                box.innerHTML = '<span class="name"><strong></strong><em></em></span><span class="reading"><b dir="ltr"></b><svg viewBox="0 0 24 24">' +
-                    drawings[drawing] + '</svg></span>';
-                box.querySelector("strong").textContent = cities[place][0];
-                box.querySelector("em").textContent = words;
-                box.querySelector("b").textContent = degrees(current.temperature_2m);
-                return box;
-            }));
+        for (let tries = 0; tries < cities.length; tries++) {
+            city = (city + 1) % cities.length;
+            const {current, daily} = reports[city] || {};
+            if (!Number.isFinite(current?.temperature_2m)) continue;
+            const [drawing, words] = describe(current.weather_code, current.is_day);
+            sky.innerHTML = '<svg viewBox="0 0 24 24">' + drawings[drawing] + "</svg><b></b><strong></strong><em></em>";
+            sky.children[1].textContent = degrees(current.temperature_2m);
+            sky.children[2].textContent = cities[city][0] + "، " + words;
+            const low = daily?.temperature_2m_min?.[0], high = daily?.temperature_2m_max?.[0];
+            if (Number.isFinite(low) && Number.isFinite(high)) sky.children[3].textContent = degrees(low) + " تا " + degrees(high);
             return true;
         }
         return false;
     }
-    weather();
-    setInterval(weather, 15 * 60000);
 
-    /** A still picture of a face. The clock is the page's own, so its canvases are copied. */
-    function still(layer) {
-        const original = layer || get("center").querySelector(".studio-face");
-        const copy = original.cloneNode(true);
-        const parts = [...original.querySelectorAll("*")];
-        [...copy.querySelectorAll("*")].forEach((part, index) => {
-            part.removeAttribute("id");
-            if (layer) return;
-            part.style.transform = getComputedStyle(parts[index]).transform;
-            if (part.tagName === "CANVAS" && part.width && part.height) part.getContext("2d").drawImage(parts[index], 0, 0);
-        });
-        return copy;
+    // ---- Turning the page ----
+
+    // The clock itself is the page's own and lies under all faces (`null`). A turning page needs a picture of it.
+    function clockPicture(size) {
+        const scale = Math.min(2, devicePixelRatio || 1), canvas = document.createElement("canvas");
+        canvas.width = canvas.height = Math.round(size * scale);
+        const context = canvas.getContext("2d"), frame = center.querySelector(".studio-face"), edge = (frame.offsetWidth - size) / 2;
+        for (const layer of frame.children) {
+            const look = getComputedStyle(layer), [x, y] = look.transformOrigin.split(" ").map(parseFloat);
+            const turn = look.transform === "none" ? new DOMMatrix() : new DOMMatrix(look.transform);
+            context.setTransform(new DOMMatrix().scale(scale).translate(layer.offsetLeft - edge + x, layer.offsetTop - edge + y).multiply(turn).translate(-x, -y));
+            if (layer.width && layer.height) context.drawImage(layer, 0, 0, layer.offsetWidth, layer.offsetHeight);
+        }
+        return canvas;
     }
-    function half(side, layer) {
-        const box = document.createElement("span"), shade = document.createElement("span");
-        box.className = side;
-        shade.className = "echoShade";
-        box.append(still(layer), shade);
-        return box;
+    function copier(layer, size) {
+        if (layer) return () => { const copy = layer.cloneNode(true); copy.classList.add("on"); return copy; };
+        const picture = clockPicture(size);
+        return () => {
+            const copy = document.createElement("canvas");
+            copy.width = copy.height = picture.width;
+            copy.getContext("2d").drawImage(picture, 0, 0);
+            return copy;
+        };
     }
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    let shown = null;
-    function show(layer) {
-        const old = shown;
-        const swap = () => { for (const item of [logo, date, sky]) item.classList.toggle("on", item === layer); };
-        shown = layer;
-        if (calm.matches || document.hidden || old === layer) return swap();
-        // Under the leaf: the new page on the left, the old one still on the right. The leaf carries the other two.
-        const stage = document.createElement("span"), leaf = document.createElement("span");
-        stage.className = "echoStage";
-        leaf.className = "echoLeaf";
-        const below = [half("left", layer), half("right", old)], sides = [half("left", old), half("right", layer)];
-        leaf.append(...sides);
-        stage.append(...below, leaf);
-        get("center").insertBefore(stage, get("center").lastChild);
-        swap();
-        const timing = {duration: 1500, easing: "cubic-bezier(.6,.03,.25,1)", fill: "both"};
-        const turning = leaf.animate([{transform: "rotateY(0deg)"}, {transform: "rotateY(180deg)"}], timing);
-        const dim = (box, frames) => box.lastChild.animate(frames.map(opacity => ({opacity})), timing);
-        dim(sides[0], [0, 1, 1]); dim(sides[1], [1, 1, 0]); dim(below[0], [1, .5, 0]); dim(below[1], [0, .5, 1]);
-        const finish = () => stage.remove();
-        turning.finished.then(finish, finish);
-        setTimeout(finish, 2500);
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    // Persian books open the other way round: the left half lifts and falls to the right.
+    async function turnPage(from, to) {
+        const show = () => { for (const layer of [logo, date, days, sky]) layer.classList.toggle("on", layer === to); };
+        const size = logo.offsetWidth;
+        if (still.matches || document.hidden || !size || !center.animate) return show();
+        const before = copier(from, size), after = copier(to, size);
+        const book = add("echoBook", "");
+        book.style.setProperty("--disc", size + "px");
+        const half = (copy, clip) => { const part = document.createElement("span"); part.className = "half"; part.style.clipPath = clip; part.append(copy); book.append(part); return part; };
+        const cast = side => { const shadow = document.createElement("span"); shadow.className = "cast " + side; return shadow; };
+        half(after(), "none").append(cast("left"));
+        half(before(), "inset(0 0 0 50%)").append(cast("right"));
+        const count = 6, width = size / 2 / count, duration = 1800, easing = "cubic-bezier(.45, .05, .35, 1)";
+        let holder = book;
+        const waits = [];
+        for (let index = 0; index < count; index++) {
+            const strip = document.createElement("span");
+            strip.className = "strip";
+            strip.style.width = width + "px";
+            strip.style.left = (index ? -width : size / 2 - width) + "px";
+            for (const [side, copy, start] of [["front", before(), size / 2 - (index + 1) * width], ["back", after(), size / 2 + index * width]]) {
+                const face = document.createElement("span"), shade = document.createElement("span");
+                face.className = "side " + side;
+                shade.className = "shade";
+                copy.style.left = .5 - start + "px";
+                face.append(copy, shade);
+                strip.append(face);
+                shade.animate([{opacity: 0}, {opacity: .2 + .07 * index, offset: .45}, {opacity: 0}], {duration, easing, fill: "both"});
+            }
+            holder.append(strip);
+            holder = strip;
+            // The first strip leads, the others lag behind and catch up: that is the bend of the paper.
+            const steps = index ? [0, -13, -4, 9, 0] : [0, 52, 104, 142, 180];
+            waits.push(strip.animate(steps.map(angle => ({transform: "rotateY(" + angle + "deg)"})), {duration, easing, fill: "both"}).finished);
+        }
+        book.querySelector(".cast.left").animate([{opacity: 1}, {opacity: 0, offset: .55}, {opacity: 0}], {duration, fill: "both"});
+        book.querySelector(".cast.right").animate([{opacity: 0}, {opacity: 0, offset: .4}, {opacity: 1, offset: .8}, {opacity: 0}], {duration, fill: "both"});
+        await Promise.race([Promise.allSettled(waits), new Promise(done => setTimeout(done, duration + 700))]);
+        show();
+        book.remove();
     }
 
     const turns = [
         {layer: logo, seconds: 8, ready: () => true},
         {layer: null, seconds: 12, ready: () => true},
-        {layer: date, seconds: 8, ready: calendar},
-        {layer: sky, seconds: 9, ready: nextPair},
+        {layer: date, seconds: 8, ready: writeDate},
+        {layer: days, seconds: 9, ready: writeDays},
+        {layer: sky, seconds: 8, ready: writeSky},
     ];
     let turn = 0;
-    logo.classList.add("on");
-    shown = logo;
-    function advance() {
-        do turn = (turn + 1) % turns.length; while (!turns[turn].ready());
-        show(turns[turn].layer);
-        setTimeout(advance, turns[turn].seconds * 1000);
-    }
-    setTimeout(advance, turns[0].seconds * 1000);
+    const wait = seconds => new Promise(done => setTimeout(done, seconds * 1000));
+    (async () => {
+        for (;;) {
+            await wait(turns[turn].seconds);
+            const from = turns[turn].layer;
+            do turn = (turn + 1) % turns.length; while (!turns[turn].ready());
+            try { await turnPage(from, turns[turn].layer); } catch { center.querySelector(".echoBook")?.remove(); for (const {layer} of turns) layer?.classList.toggle("on", layer === turns[turn].layer); }
+        }
+    })();
 
     // The listener asked Alexa for the radio, so it starts by itself. If the device refuses, the play key stays.
     addEventListener("load", () => setTimeout(() => { if (get("a").paused) get("pp").click(); }, 600));
