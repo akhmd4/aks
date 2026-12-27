@@ -727,6 +727,18 @@ html.echo #radio #agenda[hidden] { display: none; }
 html.echo #radio #agenda b { color: #9ee8c4; font-weight: 700; }
 html.echo #radio #agenda .title { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 html.echo #radio #agenda small { opacity: .75; font-size: inherit; }
+/* No second hand here: while a page turns it would have to stand still. */
+html.echo #radio .studio-second { display: none; }
+/* White cabinet. A tap on the emblem changes between white and black. */
+html.echo[data-theme="light"] #radio { background: #fbf8f0; }
+html.echo[data-theme="light"] #radio:not([data-zoom]) .w {
+    background: linear-gradient(176deg, #fff 0, #fffdf8 30%, #f8f2e4 100%) !important;
+    box-shadow: 0 0 0 1px #c9a55a, inset 0 0 0 1px #fff;
+}
+html.echo[data-theme="light"] #radio:not([data-zoom]) .w::before { border-color: #c9a55a88; }
+html.echo[data-theme="light"] #radio #engrave, html.echo[data-theme="light"] #radio #engrave :is(span, b) { color: #3a2a14; text-shadow: none; }
+html.echo[data-theme="light"] #radio #engrave #till, html.echo[data-theme="light"] #radio #agenda b { color: #0f5a44; }
+html.echo #radio #stationSeal { cursor: pointer; pointer-events: auto; }
 </style></head> <body> <main id="radio"> <svg aria-hidden="true" width="0" height="0" class="brandFx" xmlns="http://www.w3.org/2000/svg"> <defs><filter id="sealNight" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feFlood x=".19" y=".774" width=".62" height=".098" flood-color="#ffe6b3" result="letters"/> <feComposite in="letters" in2="ink" operator="in" result="wordmark"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/><feMergeNode in="wordmark"/></feMerge> </filter><filter id="sealDay" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-30%" y="-30%" width="160%" height="160%"> <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -2 3.77 0" result="ink"/> <feFlood x=".465" y=".90" width=".066" height=".052" flood-color="white" result="flagMask"/> <feComposite in="SourceGraphic" in2="flagMask" operator="in" result="flag"/> <feMerge><feMergeNode in="ink"/><feMergeNode in="flag"/></feMerge> </filter></defs></svg> <div class="w"> <div class="top"> <img id="badge" src="icon-512.png?v=83ea98e030" alt="رادیو جاودان" width="52" height="52"><button type="button" id="calchip" aria-labelledby="cday cwd moreCal" aria-haspopup="dialog"><b id="cday">&nbsp;</b><small id="cwd">تقویم</small><span id="moreCal" hidden>تقویم</span></button> <div class="tr"><button type="button" class="round" id="theme" aria-label="حالت شب"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg></button> </div></div><section id="now" class="now" aria-label="پخش زنده"> <canvas data-paint="glass" data-side="seal" id="sealGlass" aria-hidden="true"></canvas><canvas data-paint="glass" data-side="song" id="songGlass" aria-hidden="true"></canvas> <img id="stationSeal" width="512" height="512" alt="رادیو جاودان" src="icon-512.png?v=83ea98e030"> <img id="art" class="stationArt" alt="" src="icon-512.png?v=83ea98e030" width="320" height="320"> <div id="stw"><i id="dot"></i><span id="st" role="status">آمادهٔ پخش</span><small id="stationSource" hidden></small><small id="voice" hidden>صدای مصنوعی</small></div> <div id="song"><div id="pair" aria-live="polite" aria-atomic="true"><h1><bdi id="showTitle">رادیو جاودان</bdi> <bdi id="trackTitle"></bdi></h1><div id="performer" dir="auto"></div></div><h1 id="np" aria-live="polite" aria-atomic="true">رادیو جاودان</h1><div id="ar"></div></div> <div id="keys"> <button type="button" id="pp" aria-label="پخش"></button> <button type="button" id="like" class="like" aria-pressed="false" aria-label="پسندیدن این آهنگ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.3-9.4C1.6 7.6 3.7 4.4 7.1 4.4c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.2 4.4 6.5-1.7 4.8-9.3 9.4-9.3 9.4z"/></svg></button> <button type="button" id="musicOpen" aria-label="جست‌وجوی آهنگ" title="جست‌وجوی آهنگ" aria-haspopup="dialog" aria-controls="musicSheet" aria-expanded="false"> <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5m-12-8.2h.7c.9 0 1.5-.5 1.5-1.2V6.9l2.2.9"/></svg> </button> </div>
     <a id="listenerContact" href="https://t.me/javdanBot"
        target="_blank" rel="noopener noreferrer"
@@ -753,7 +765,7 @@ let hlsStarted=0,hlsRetried=!1,hlsWorks=!1;function connect(t){if(!m)return;hlsS
     // Backgrounding can suspend timeupdate even while native playback advances.
     if (m && !a.paused) y = Date.now();
     refreshSession();
-}),a.addEventListener("playing",()=>{m?a.paused||(clearTimeout(u),clearTimeout(h),f=k=!1,v=0,y=Date.now(),ui("on"),refreshSession(),"mp3"!==p.id&&(hlsWorks=!0,hlsStarted||=Date.now()),("mp3"!==p.id||!hlsWorks)&&(("mp3"!==p.id||"mp3"!==read("last")||Date.now()-Number(read("when"))>=864e5)&&save("when",Date.now()),save("last",p.id)),loadNP(performance.now()-W>3e3)):a.pause()});for(const Kt of["error","ended"])a.addEventListener(Kt,()=>{(a.error||a.ended)&&fail(b)});a.addEventListener("waiting",()=>{m&&!k&&ui("wait")}),a.addEventListener("pause",()=>{if(!m||!a.paused||f||a.error||a.ended||!w)return;k=!0,state("paused"),clearTimeout(u),clearTimeout(h),ui("off"),r.textContent="پخش متوقف شد؛ برای ادامه پخش را بزنید"}),a.addEventListener("timeupdate",()=>{const t=a.currentTime;m&&t>w&&(y=Date.now(),loadNP()),w=t}),setInterval(()=>{if(S){const a=Math.ceil((S-Date.now())/6e4);a<=0?(S=0,stop(),drawSleep()):t("slv").textContent=e(a)+" دقیقهٔ دیگر"}!document.hidden&&m&&!g&&!f&&!k&&navigator.onLine&&Date.now()-y>11e3&&fail(b)},1e3),addEventListener("online",()=>{m&&!k&&connect(chosen()),loadNP(!0)}),addEventListener("offline",()=>{m&&!k&&ui("net")}),n.onclick=()=>m&&!k?stop():start();for(const[Xt,Yt]of Object.entries({play:start,pause:stop,stop:stop}))try{x.setActionHandler(Xt,Yt)}catch{}function chosen(){const t=Date.now()-Number(read("when"))<864e5;return d.qualities[t&&"mp3"===read("last")?1:0]}let S=0,M=0;function drawSleep(){S?t("slv").textContent=e(M)+" دقیقهٔ دیگر":(M=0,t("slv").textContent="خاموش"),t("sl").setAttribute("aria-pressed",!!S)}t("sl").addEventListener("click",()=>{M=0===M?30:30===M?60:0,S=M?Date.now()+6e4*M:0,drawSleep()});const E=navigator.userAgent,A=/iphone|ipad|ipod/i.test(E)||"MacIntel"===navigator.platform&&navigator.maxTouchPoints>1,C=/Android/i.test(E),N=(/Macintosh/.test(E),!!window.chrome&&!A);let _=!1;const T=a.remote,D=t("routeDevice"),j=!!a.webkitShowPlaybackTargetPicker;function castDraw(){t("studiost").textContent=g?"خروجی بی‌سیم":"","function"==typeof availability&&(availability(),!m||g||a.paused||measure()),m&&!k&&ui(a.paused?"wait":"on")}function readyRoute(t){D.hidden=!(t||g),D.textContent=j?"انتخاب گیرندهٔ AirPlay":C&&N?"انتخاب گیرندهٔ Cast":"انتخاب گیرندهٔ بی‌سیم"}j?(a.addEventListener("webkitplaybacktargetavailabilitychanged",t=>readyRoute("available"===t.availability)),a.addEventListener("webkitcurrentplaybacktargetiswirelesschanged",()=>{g=!!a.webkitCurrentPlaybackTargetIsWireless,castDraw()})):T?.prompt&&T.watchAvailability&&a.addEventListener("playing",function t(){T.watchAvailability(readyRoute).catch(()=>{}),a.removeEventListener("playing",t)});for(const te of["connect","disconnect"])T?.addEventListener(te,()=>{g="connect"===te,y=Date.now(),castDraw()});D.onclick=async()=>{t("devhelp").hidden=!0;try{m||start(),j?a.webkitShowPlaybackTargetPicker():await T.prompt()}catch(e){"AbortError"!==e.name&&(t("devhelp").hidden=!1,t("devhelp").textContent="گیرنده در دسترس نیست. شبکه و خروجی صدای دستگاه را بررسی کنید.",readyRoute(!1))}};{const ee=t("studioSheet"),ae=t("studioOpen"),ne=[...t("outputs").children],re=e=>ne.forEach((a,n)=>{const r=a===e&&"true"!==a.getAttribute("aria-expanded");a.setAttribute("aria-expanded",r),t("guide"+n).hidden=!r});ne.forEach(t=>t.onclick=()=>re(t)),ae.onclick=()=>{ee.showModal(),ae.setAttribute("aria-expanded",!0),ee.scrollTop=0},t("studioClose").onclick=()=>ee.close(),ee.onclose=()=>{ae.setAttribute("aria-expanded",!1),re(null),t("studioHelp").open=!1,t("devhelp").hidden=!0,ae.offsetWidth&&ae.focus({preventScroll:!0})},ee.onclick=t=>{if(t.target!==ee)return;const e=ee.getBoundingClientRect();(t.clientY<e.top||t.clientX<e.left||t.clientX>e.right)&&ee.close()},t("share").addEventListener("click",()=>ee.close()),addEventListener("resize",()=>{ee.open&&!ae.offsetWidth&&ee.close()}),new MutationObserver(()=>{t("sl").setAttribute("aria-label","خاموشی خودکار، "+t("slv").textContent),t("studiost").textContent=S?t("slv").textContent:g?"خروجی بی‌سیم":""}).observe(t("slv"),{childList:!0})}function theme(e){const a="dark"===e;document.documentElement.dataset.theme=a?"dark":"light",t("theme").setAttribute("aria-label",a?"حالت روز":"حالت شب");const n=document.querySelector("meta[name=theme-color]");n&&!i.hidden&&(n.content=a?"#0e1211":"#ffffff")}function toast(e){const a=t("toast");a.textContent=e,a.hidden=!1,clearTimeout(toast.t),toast.t=setTimeout(()=>a.hidden=!0,2600)}t("theme").addEventListener("click",()=>{const t="dark"===document.documentElement.dataset.theme?"light":"dark";theme(t);try{localStorage.setItem("wj.theme",t)}catch(t){}}),theme(document.documentElement.dataset.theme||"light"),t("share").hidden=!/^https:/.test(location.protocol)&&!/^http:\/\/localhost/.test(location.href),t("share").addEventListener("click",async()=>{const t="https://radiojavdan.ch/";if(navigator.share)try{return void await navigator.share({url:t})}catch(t){if(t&&"AbortError"===t.name)return}try{await navigator.clipboard.writeText(t),toast("پیوند کپی شد؛ در واتس‌اپ بچسبانید")}catch(e){prompt("پیوند را کپی کنید:",t)}});const P=t=>String(t||"").replace(/^\s*RJ\s*\|\s*\d*\s*/i,"").trim(),z=t=>e(String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"));async function getJSON(t){const e=new AbortController,a=setTimeout(()=>e.abort(),8e3);try{const a=await fetch(t,{cache:"no-store",referrerPolicy:"no-referrer",credentials:"omit",signal:e.signal});if(!a.ok)throw 0;return await a.json()}finally{clearTimeout(a)}}
+}),a.addEventListener("playing",()=>{m?a.paused||(clearTimeout(u),clearTimeout(h),f=k=!1,v=0,y=Date.now(),ui("on"),refreshSession(),"mp3"!==p.id&&(hlsWorks=!0,hlsStarted||=Date.now()),("mp3"!==p.id||!hlsWorks)&&(("mp3"!==p.id||"mp3"!==read("last")||Date.now()-Number(read("when"))>=864e5)&&save("when",Date.now()),save("last",p.id)),loadNP(performance.now()-W>3e3)):a.pause()});for(const Kt of["error","ended"])a.addEventListener(Kt,()=>{(a.error||a.ended)&&fail(b)});a.addEventListener("waiting",()=>{m&&!k&&ui("wait")}),a.addEventListener("pause",()=>{if(!m||!a.paused||f||a.error||a.ended||!w)return;k=!0,state("paused"),clearTimeout(u),clearTimeout(h),ui("off"),r.textContent="پخش متوقف شد؛ برای ادامه پخش را بزنید"}),a.addEventListener("timeupdate",()=>{const t=a.currentTime;m&&t>w&&(y=Date.now(),loadNP()),w=t}),setInterval(()=>{if(S){const a=Math.ceil((S-Date.now())/6e4);a<=0?(S=0,stop(),drawSleep()):t("slv").textContent=e(a)+" دقیقهٔ دیگر"}!document.hidden&&m&&!g&&!f&&!k&&navigator.onLine&&Date.now()-y>11e3&&fail(b)},1e3),addEventListener("online",()=>{m&&!k&&connect(chosen()),loadNP(!0)}),addEventListener("offline",()=>{m&&!k&&ui("net")}),n.onclick=()=>m&&!k?stop():start();for(const[Xt,Yt]of Object.entries({play:start,pause:stop,stop:stop}))try{x.setActionHandler(Xt,Yt)}catch{}function chosen(){if(document.documentElement.classList.contains("echo"))return d.qualities[1];const t=Date.now()-Number(read("when"))<36e5;return d.qualities[t&&"mp3"===read("last")?1:0]}let S=0,M=0;function drawSleep(){S?t("slv").textContent=e(M)+" دقیقهٔ دیگر":(M=0,t("slv").textContent="خاموش"),t("sl").setAttribute("aria-pressed",!!S)}t("sl").addEventListener("click",()=>{M=0===M?30:30===M?60:0,S=M?Date.now()+6e4*M:0,drawSleep()});const E=navigator.userAgent,A=/iphone|ipad|ipod/i.test(E)||"MacIntel"===navigator.platform&&navigator.maxTouchPoints>1,C=/Android/i.test(E),N=(/Macintosh/.test(E),!!window.chrome&&!A);let _=!1;const T=a.remote,D=t("routeDevice"),j=!!a.webkitShowPlaybackTargetPicker;function castDraw(){t("studiost").textContent=g?"خروجی بی‌سیم":"","function"==typeof availability&&(availability(),!m||g||a.paused||measure()),m&&!k&&ui(a.paused?"wait":"on")}function readyRoute(t){D.hidden=!(t||g),D.textContent=j?"انتخاب گیرندهٔ AirPlay":C&&N?"انتخاب گیرندهٔ Cast":"انتخاب گیرندهٔ بی‌سیم"}j?(a.addEventListener("webkitplaybacktargetavailabilitychanged",t=>readyRoute("available"===t.availability)),a.addEventListener("webkitcurrentplaybacktargetiswirelesschanged",()=>{g=!!a.webkitCurrentPlaybackTargetIsWireless,castDraw()})):T?.prompt&&T.watchAvailability&&a.addEventListener("playing",function t(){T.watchAvailability(readyRoute).catch(()=>{}),a.removeEventListener("playing",t)});for(const te of["connect","disconnect"])T?.addEventListener(te,()=>{g="connect"===te,y=Date.now(),castDraw()});D.onclick=async()=>{t("devhelp").hidden=!0;try{m||start(),j?a.webkitShowPlaybackTargetPicker():await T.prompt()}catch(e){"AbortError"!==e.name&&(t("devhelp").hidden=!1,t("devhelp").textContent="گیرنده در دسترس نیست. شبکه و خروجی صدای دستگاه را بررسی کنید.",readyRoute(!1))}};{const ee=t("studioSheet"),ae=t("studioOpen"),ne=[...t("outputs").children],re=e=>ne.forEach((a,n)=>{const r=a===e&&"true"!==a.getAttribute("aria-expanded");a.setAttribute("aria-expanded",r),t("guide"+n).hidden=!r});ne.forEach(t=>t.onclick=()=>re(t)),ae.onclick=()=>{ee.showModal(),ae.setAttribute("aria-expanded",!0),ee.scrollTop=0},t("studioClose").onclick=()=>ee.close(),ee.onclose=()=>{ae.setAttribute("aria-expanded",!1),re(null),t("studioHelp").open=!1,t("devhelp").hidden=!0,ae.offsetWidth&&ae.focus({preventScroll:!0})},ee.onclick=t=>{if(t.target!==ee)return;const e=ee.getBoundingClientRect();(t.clientY<e.top||t.clientX<e.left||t.clientX>e.right)&&ee.close()},t("share").addEventListener("click",()=>ee.close()),addEventListener("resize",()=>{ee.open&&!ae.offsetWidth&&ee.close()}),new MutationObserver(()=>{t("sl").setAttribute("aria-label","خاموشی خودکار، "+t("slv").textContent),t("studiost").textContent=S?t("slv").textContent:g?"خروجی بی‌سیم":""}).observe(t("slv"),{childList:!0})}function theme(e){const a="dark"===e;document.documentElement.dataset.theme=a?"dark":"light",t("theme").setAttribute("aria-label",a?"حالت روز":"حالت شب");const n=document.querySelector("meta[name=theme-color]");n&&!i.hidden&&(n.content=a?"#0e1211":"#ffffff")}function toast(e){const a=t("toast");a.textContent=e,a.hidden=!1,clearTimeout(toast.t),toast.t=setTimeout(()=>a.hidden=!0,2600)}t("theme").addEventListener("click",()=>{const t="dark"===document.documentElement.dataset.theme?"light":"dark";theme(t);try{localStorage.setItem("wj.theme",t)}catch(t){}}),theme(document.documentElement.dataset.theme||"light"),t("share").hidden=!/^https:/.test(location.protocol)&&!/^http:\/\/localhost/.test(location.href),t("share").addEventListener("click",async()=>{const t="https://radiojavdan.ch/";if(navigator.share)try{return void await navigator.share({url:t})}catch(t){if(t&&"AbortError"===t.name)return}try{await navigator.clipboard.writeText(t),toast("پیوند کپی شد؛ در واتس‌اپ بچسبانید")}catch(e){prompt("پیوند را کپی کنید:",t)}});const P=t=>String(t||"").replace(/^\s*RJ\s*\|\s*\d*\s*/i,"").trim(),z=t=>e(String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"));async function getJSON(t){const e=new AbortController,a=setTimeout(()=>e.abort(),8e3);try{const a=await fetch(t,{cache:"no-store",referrerPolicy:"no-referrer",credentials:"omit",signal:e.signal});if(!a.ok)throw 0;return await a.json()}finally{clearTimeout(a)}}
 let stationOnline = null;
 
 function idlePlayerStatus() {
@@ -1026,7 +1038,7 @@ function canReadSegments() {
         (!m || p?.id === "auto");
 }
 
-let meterSession = 0, segmentRecipient, segmentTiming;
+let meterSession = 0, segmentRecipient, segmentTiming, healing;
 function observeSegments(recipient) {
     if (segmentRecipient === recipient) return;
     clearAudio();
@@ -1044,15 +1056,30 @@ function observeSegments(recipient) {
     const refresh = setInterval(subscribe, 5000);
     Ht = () => {
         clearInterval(refresh);
+        clearInterval(healing);
         cleanup?.();
         segmentRecipient = null;
         recipient.rest();
         notifyWorker(0);
     };
     const active = Ht;
+    // An old or wrong place of the segments keeps the needles down until the meter begins again,
+    // which used to happen only by chance, at a touch or a return to the page. Now it does so by
+    // itself and from nothing. The phone app needs longer to find the place.
+    const patience = window.javdanApp ? 30000 : 14000;
+    let levelAt = performance.now();
+    healing = setInterval(() => {
+        if (active !== Ht) return clearInterval(healing);
+        if (document.hidden || a.paused || !m || !canReadSegments()) levelAt = performance.now();
+        if (performance.now() - levelAt < patience) return;
+        clearAudio();
+        segmentTiming = undefined;
+        measure();
+    }, 1500);
     function startMeter() {
         if (active !== Ht) return;
         cleanup = window["jav_hls-meter"](a, session, timing, (levels, elapsed, now) => {
+            levelAt = performance.now();
             renderMeterState("active");
             recipient.sample(levels, elapsed, now, false);
         }, unavailable => {
@@ -1145,6 +1172,8 @@ function clearAudio() {
     renderMeterState(unavailableMeterReason() || (m && !a.paused ? "waiting" : "idle"));
 }
 
+const onEcho = document.documentElement.classList.contains("echo");
+let tap = null;
 // Turns the average of a rectified sine into the sine's level. A −18 dBFS sine is one whose
 // peak lies 18 dB below full scale, so no √2: with it the needles stood 3 dB too low.
 const sineLevel = Math.PI / 2;
@@ -1156,9 +1185,26 @@ function measure() {
     clearAudio();
     const capture = a.captureStream || a.mozCaptureStream;
     let context, captured, frame;
+    const direct = tap;
     const nodes = [];
     let stopped = false, hasSignal = false, heardAt = 0;
-    const deadline = setTimeout(() => { if (!hasSignal) noSignal(); }, 6500);
+    const deadline = setTimeout(() => {
+        if (hasSignal) return;
+        const state = context?.state, tracks = captured?.getAudioTracks().length;
+        if (onEcho && !tap && state === "running" && p?.id === "mp3") {
+            // From here on the sound runs through this context, which is running, so it is heard.
+            clearAudio();
+            try {
+                const context = new AudioContext(), source = context.createMediaElementSource(a);
+                source.connect(context.destination);
+                tap = {context, source};
+                context.resume().catch(() => {});
+                return measure();
+            } catch {}
+        }
+        noSignal();
+        if (onEcho) for (const {status} of Vt) status.textContent = `${meterMessages.signal[0]} ${state === "running" ? "" : "· لمس کن "}(${p?.id} ${state} ${direct ? "t" : tracks})`;
+    }, 6500);
 
     Ht = () => {
         stopped = true;
@@ -1167,17 +1213,19 @@ function measure() {
         for (const node of nodes) {
             try { node.disconnect(); } catch {}
         }
+        if (direct) try { direct.source.disconnect(nodes[0]); } catch {}
         for (const track of captured?.getTracks() || []) track.stop();
-        context?.close().catch(() => {});
+        if (!direct) context?.close().catch(() => {});
         recipient.rest();
     };
 
     function attach() {
-        if (stopped || nodes.length || !captured.getAudioTracks().length) return;
+        if (stopped || nodes.length || !direct && !captured.getAudioTracks().length) return;
         try {
-            const source = context.createMediaStreamSource(captured);
+            const source = direct ? direct.source : context.createMediaStreamSource(captured);
             const splitter = context.createChannelSplitter(2);
-            nodes.push(source, splitter);
+            // The tapped sound itself also goes to the speaker and has to stay connected.
+            nodes.push(...direct ? [splitter] : [source, splitter]);
             source.connect(splitter);
             const channels = [0, 1].map(index => {
                 const analyser = context.createAnalyser();
@@ -1219,6 +1267,10 @@ function measure() {
         } catch { noSignal(); }
     }
 
+    if (direct) {
+        context = direct.context;
+        return attach();
+    }
     try {
         captured = capture.call(a);
         context = new AudioContext();
@@ -1817,9 +1869,11 @@ function noSignal() {
     meterFailure = a.currentSrc || a.src || "";
     clearAudio();
     clearTimeout(listenAgain);
-    listenAgain = setTimeout(retryMeter, 8000);
+    listenAgain = setTimeout(() => retryMeter(), 8000);
 }
-function retryMeter() {
+function retryMeter(event) {
+    // A touch also allows the page to listen, where the browser had been waiting for one.
+    if (event && onEcho && meterState === "waiting" && Ht) return measure();
     if (meterFailure === null || Ht) return;
     meterFailure = null;
     measure();
@@ -1969,10 +2023,9 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
         canvas.width = canvas.height = Math.round(size * scale);
         const context = canvas.getContext("2d"), frame = center.querySelector(".studio-face"), edge = (frame.offsetWidth - size) / 2;
         for (const layer of frame.children) {
+            if (layer.classList.contains("studio-second")) continue;
             const look = getComputedStyle(layer), [x, y] = look.transformOrigin.split(" ").map(parseFloat);
-            // The second hand goes where it will be once the page lies flat, so it does not jump then.
-            const turn = layer.classList.contains("studio-second") ? new DOMMatrix().rotate(Math.floor((Date.now() + ahead) / 125) % 480 * .75)
-                : look.transform === "none" ? new DOMMatrix() : new DOMMatrix(look.transform);
+            const turn = look.transform === "none" ? new DOMMatrix() : new DOMMatrix(look.transform);
             context.setTransform(new DOMMatrix().scale(scale).translate(layer.offsetLeft - edge + x, layer.offsetTop - edge + y).multiply(turn).translate(-x, -y));
             if (layer.width && layer.height) context.drawImage(layer, 0, 0, layer.offsetWidth, layer.offsetHeight);
         }
@@ -2048,6 +2101,8 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
             try { await turnPage(from, turns[turn].layer); } catch { center.querySelector(".echoBook")?.remove(); for (const {layer} of turns) layer?.classList.toggle("on", layer === turns[turn].layer); }
         }
     })();
+
+    get("stationSeal").addEventListener("click", () => get("theme").click());
 
     // The listener asked Alexa for the radio, so it starts by itself. If the device refuses, the play key stays.
     addEventListener("load", () => setTimeout(() => { if (get("a").paused) get("pp").click(); }, 600));
