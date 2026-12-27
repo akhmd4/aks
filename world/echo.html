@@ -712,8 +712,14 @@ html.echo[data-theme=light] .echoFace {
 }
 .echoFace img { width: 94%; height: 94%; object-fit: contain; margin-top: 3%; filter: url(#sealNight) brightness(1.07) saturate(1.04) drop-shadow(0 0 2px #ffdf9a57) drop-shadow(0 0 9px #ffbc533a); }
 html.echo[data-theme=light] .echoFace img { filter: url(#sealDay); }
-.echoFace.sky { gap: .6cqh; }
-.echoFace.sky b { font-size: 23cqh; }
+.echoFace.sky { gap: 1.6cqh; }
+.echoFace.sky .place { display: flex; flex-direction: column; align-items: center; gap: .4cqh; }
+.echoFace.sky .place + .place { flex-direction: column-reverse; border-top: 1px solid #d9b87266; padding-top: 1.6cqh; }
+.echoFace.sky .reading { display: flex; align-items: center; justify-content: center; gap: 3cqh; }
+.echoFace.sky b { font-size: 18cqh; line-height: 1.1; min-width: 23cqh; }
+.echoFace.sky .name { display: flex; align-items: baseline; gap: 2.4cqh; }
+.echoFace.sky .name strong { font-size: 8.4cqh; }
+.echoFace.sky .name em { font-size: 6.8cqh; }
 .echoFace small { font-size: 7.4cqh; color: var(--soft); }
 .echoFace b { font-size: 27cqh; font-weight: 700; line-height: 1; }
 .echoFace strong { font-size: 11cqh; font-weight: 700; }
@@ -1821,8 +1827,13 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
         return true;
     }
 
-    // Weather from Open-Meteo for four fixed cities: nothing about the listener is sent.
-    const cities = [["برن", 46.95, 7.45], ["تهران", 35.69, 51.39], ["اصفهان", 32.65, 51.67], ["مشهد", 36.30, 59.61]];
+    // Weather from Open-Meteo for fixed cities, two at a time: nothing about the listener is sent.
+    const cities = [
+        ["برن", 46.95, 7.45], ["تهران", 35.69, 51.39],
+        ["پاریس", 48.85, 2.35], ["اصفهان", 32.65, 51.67],
+        ["هامبورگ", 53.55, 9.99], ["مشهد", 36.30, 59.61],
+        ["کلن", 50.94, 6.96], ["شیراز", 29.61, 52.53],
+    ];
     const drawings = {
         sun: '<circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/>',
         moon: '<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/>',
@@ -1844,12 +1855,12 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
         if (code <= 86) return ["snow", "رگبار برف"];
         return ["storm", "رعد و برق"];
     }
-    let measuredAt = 0, reports = [], city = -1;
+    let measuredAt = 0, reports = [], pair = -1;
     async function weather() {
         try {
             const address = "https://api.open-meteo.com/v1/forecast?latitude=" + cities.map(item => item[1]).join() +
                 "&longitude=" + cities.map(item => item[2]).join() +
-                "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
+                "&current=temperature_2m,weather_code,is_day";
             const response = await fetch(address, {credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000)});
             if (!response.ok) return;
             const answer = await response.json();
@@ -1859,19 +1870,24 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
         } catch {}
     }
     const degrees = value => "\u2066" + (Math.round(value) < 0 ? "−" : "") + fa(Math.abs(Math.round(value))) + "°\u2069";
-    /** Each round shows the next city: Bern, Tehran, Isfahan, Mashhad and Bern again. */
-    function nextCity() {
+    /** Each round shows the next two: Bern with Tehran, Paris with Isfahan, Hamburg with Mashhad, Cologne with Shiraz. */
+    function nextPair() {
         if (Date.now() - measuredAt > 90 * 60000) return false; // Old weather is left out.
-        for (let tried = 0; tried < cities.length; tried++) {
-            city = (city + 1) % cities.length;
-            const {current, daily} = reports[city] || {};
-            if (!Number.isFinite(current?.temperature_2m)) continue;
-            const [drawing, words] = describe(current.weather_code, current.is_day);
-            const low = daily?.temperature_2m_min?.[0], high = daily?.temperature_2m_max?.[0];
-            sky.innerHTML = '<svg viewBox="0 0 24 24">' + drawings[drawing] + '</svg><b dir="ltr"></b><strong></strong><em></em><small></small>';
-            [, degrees(current.temperature_2m), cities[city][0], words,
-                Number.isFinite(low) && Number.isFinite(high) ? degrees(low) + " تا " + degrees(high) : ""]
-                .forEach((text, index) => { sky.children[index].textContent = text; });
+        for (let tried = 0; tried < cities.length / 2; tried++) {
+            pair = (pair + 1) % (cities.length / 2);
+            const places = [2 * pair, 2 * pair + 1];
+            if (!places.every(place => Number.isFinite(reports[place]?.current?.temperature_2m))) continue;
+            sky.replaceChildren(...places.map(place => {
+                const {current} = reports[place], [drawing, words] = describe(current.weather_code, current.is_day);
+                const box = document.createElement("span");
+                box.className = "place";
+                box.innerHTML = '<span class="name"><strong></strong><em></em></span><span class="reading"><b dir="ltr"></b><svg viewBox="0 0 24 24">' +
+                    drawings[drawing] + '</svg></span>';
+                box.querySelector("strong").textContent = cities[place][0];
+                box.querySelector("em").textContent = words;
+                box.querySelector("b").textContent = degrees(current.temperature_2m);
+                return box;
+            }));
             return true;
         }
         return false;
@@ -1928,7 +1944,7 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
         {layer: logo, seconds: 8, ready: () => true},
         {layer: null, seconds: 12, ready: () => true},
         {layer: date, seconds: 8, ready: calendar},
-        {layer: sky, seconds: 9, ready: nextCity},
+        {layer: sky, seconds: 9, ready: nextPair},
     ];
     let turn = 0;
     logo.classList.add("on");
