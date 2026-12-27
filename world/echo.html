@@ -2199,8 +2199,8 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
                     // listening without being heard, so that the needles keep moving.
                     alexa.skill.sendMessage({play: "radio"}, answer => {
                         if (answer?.statusCode !== 200) return;
-                        if (rest()) return;
                         document.addEventListener("visibilitychange", rest);
+                        if (rest()) return;
                         clearTimeout(hushing);
                         hushing = setTimeout(hush, 10000);
                     });
