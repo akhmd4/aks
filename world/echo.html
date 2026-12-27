@@ -1198,7 +1198,7 @@ function measure() {
             try {
                 const context = new AudioContext(), source = context.createMediaElementSource(a);
                 source.connect(context.destination);
-                tap = {context, source};
+                tap = window.javdanTap = {context, source};
                 const wake = () => { if (context.state !== "running" && m) context.resume().catch(() => {}); };
                 context.addEventListener("statechange", wake);
                 a.addEventListener("playing", wake);
@@ -2166,13 +2166,27 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
                 clearTimeout(handover);
                 handover = setTimeout(() => {
                     if (get("a").paused) return;
-                    // Her player closes this page. The sound stays on here until then: that the
-                    // message arrived does not say that her player has started.
-                    const rest = () => { if (!get("a").paused) get("pp").click(); };
+                    // Her player takes the sound, and the page may stay on the screen for a while.
+                    // The sound stays on here until her player has had time to start: that the
+                    // message arrived does not say that it has. After that the page goes on
+                    // listening without being heard, so that the needles keep moving.
+                    const rest = () => { if (document.hidden && !get("a").paused) get("pp").click(); };
+                    const hush = () => {
+                        const player = get("a"), tap = window.javdanTap;
+                        if (player.paused) return;
+                        // A muted player gives its tap nothing, so the tap is taken off the speaker instead.
+                        if (tap) try { tap.source.disconnect(tap.context.destination); } catch {}
+                        else player.muted = true;
+                        // Stopped or started by hand, the page is heard again.
+                        get("pp").addEventListener("click", () => {
+                            player.muted = false;
+                            if (tap) try { tap.source.connect(tap.context.destination); } catch {}
+                        }, {once: true, capture: true});
+                    };
                     alexa.skill.sendMessage({play: "radio"}, answer => {
                         if (answer?.statusCode !== 200) return;
-                        document.addEventListener("visibilitychange", rest, {once: true});
-                        setTimeout(rest, 10000);
+                        document.addEventListener("visibilitychange", rest);
+                        setTimeout(hush, 10000);
                     });
                 }, (idle - 25) * 1000);
             };

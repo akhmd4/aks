@@ -1128,7 +1128,7 @@ function measure() {
             try {
                 const context = new AudioContext(), source = context.createMediaElementSource(a);
                 source.connect(context.destination);
-                tap = {context, source};
+                tap = window.javdanTap = {context, source};
                 const wake = () => { if (context.state !== "running" && m) context.resume().catch(() => {}); };
                 context.addEventListener("statechange", wake);
                 a.addEventListener("playing", wake);
