@@ -236,9 +236,6 @@
 @container (max-width: 210px) {
     #radio .studio-face > .vu-status { top: 49.5%; }
 }
-@media (prefers-reduced-motion: reduce) {
-    #radio :is(.studio-needle, .studio-lamp) { transition: none !important; }
-}
 #radio #dial.studio-clock:not([data-f="0"]) .digital {
     inset: 8%;
     border-radius: 50%;
@@ -965,7 +962,7 @@ async function scheduleDay() {
     renderStationSchedule();
 }
 setInterval(scheduleDay, 30000);
-function tick(){if(!window.__cal)return;const a=new Date,n=window.__cal,r=n.todayJ(),o=n.d2j(r);if(t("localtime").textContent=z(a),t("irantime").textContent=e(_t.format(a)),St.matches&&!read("theme")){const{rise:t,set:e}=n.sun(a,Et),r=60*a.getHours()+a.getMinutes();theme(r<t||r>=e?"dark":"light")}if(r!==Nt){Nt=r,t("persian").textContent=e(o.jd)+" "+n.JMF[o.jm-1]+" "+e(o.jy),t("weekday").textContent=n.WD[a.getDay()],t("greg").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(a);const i=n.j2d(o.jy,9,30)-r,s=n.j2d(o.jy+1,1,1)-r;t("till").textContent=i>0&&i<=45?e(i)+" روز تا یلدا":s>0&&s<=100?e(s)+" روز تا نوروز":"",t("occasion").textContent="",Promise.resolve(n.loadEV()).then(()=>{Nt===r&&(t("occasion").textContent=n.events(r).list[0]?.t||"")})}d.weather&&weatherTick()}function mode(){St.matches?(i.scrollTop=0,t("cal").hidden||t("kclose").click()):read("theme")||theme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tick()}St.addEventListener("change",mode),document.addEventListener("DOMContentLoaded",mode),addEventListener("online",()=>{Nt="",tick()}),document.addEventListener("visibilitychange",()=>{document.hidden||tick()}),setInterval(()=>{document.hidden||tick()},1e4),mode();const Tt=matchMedia("(prefers-reduced-motion: reduce)"),Dt=()=>St.matches,jt=t("zoomstage"),Pt=t("enlarge"),zt=t("gauges");let It,Ht,Rt,Ot,$t=0,Ft=!0,Wt=0,meterFailure=null,meterState="";const qt=Boolean((a.captureStream||a.mozCaptureStream)&&window.AudioContext);function copySong(){t("relay").innerHTML=n.innerHTML,t("relay").setAttribute("aria-label",n.getAttribute("aria-label")),t("zoomname").innerHTML="<b></b><small></small>",t("zoomname").firstChild.textContent=shortName(o.textContent)||"رادیو جاودان",t("zoomname").lastChild.textContent=t("ar").textContent}const Zt=new MutationObserver(copySong);for(const ue of[o,n,t("ar")])Zt.observe(ue,{childList:!0,subtree:!0,characterData:!0});t("relay").onclick=()=>n.click();const Bt={};function loadPart(t){return window["jav_"+t]?Promise.resolve():Bt[t]??=new Promise((e,a)=>{const n=document.createElement("script");n.src=t+".js?v="+(t==="hls-meter"?"vu-v6":"studio-v1"),n.onload=e,n.onerror=()=>{delete Bt[t],a()},document.head.append(n)})}
+function tick(){if(!window.__cal)return;const a=new Date,n=window.__cal,r=n.todayJ(),o=n.d2j(r);if(t("localtime").textContent=z(a),t("irantime").textContent=e(_t.format(a)),St.matches&&!read("theme")){const{rise:t,set:e}=n.sun(a,Et),r=60*a.getHours()+a.getMinutes();theme(r<t||r>=e?"dark":"light")}if(r!==Nt){Nt=r,t("persian").textContent=e(o.jd)+" "+n.JMF[o.jm-1]+" "+e(o.jy),t("weekday").textContent=n.WD[a.getDay()],t("greg").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(a);const i=n.j2d(o.jy,9,30)-r,s=n.j2d(o.jy+1,1,1)-r;t("till").textContent=i>0&&i<=45?e(i)+" روز تا یلدا":s>0&&s<=100?e(s)+" روز تا نوروز":"",t("occasion").textContent="",Promise.resolve(n.loadEV()).then(()=>{Nt===r&&(t("occasion").textContent=n.events(r).list[0]?.t||"")})}d.weather&&weatherTick()}function mode(){St.matches?(i.scrollTop=0,t("cal").hidden||t("kclose").click()):read("theme")||theme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),tick()}St.addEventListener("change",mode),document.addEventListener("DOMContentLoaded",mode),addEventListener("online",()=>{Nt="",tick()}),document.addEventListener("visibilitychange",()=>{document.hidden||tick()}),setInterval(()=>{document.hidden||tick()},1e4),mode();const Tt=matchMedia("(prefers-reduced-motion: reduce)"),Dt=()=>St.matches,jt=t("zoomstage"),Pt=t("enlarge"),zt=t("gauges");let It,Ht,Rt,Ot,$t=0,Ft=!0,Wt=0,meterFailure=null,meterState="";const qt=Boolean((a.captureStream||a.mozCaptureStream)&&window.AudioContext);function copySong(){t("relay").innerHTML=n.innerHTML,t("relay").setAttribute("aria-label",n.getAttribute("aria-label")),t("zoomname").innerHTML="<b></b><small></small>",t("zoomname").firstChild.textContent=shortName(o.textContent)||"رادیو جاودان",t("zoomname").lastChild.textContent=t("ar").textContent}const Zt=new MutationObserver(copySong);for(const ue of[o,n,t("ar")])Zt.observe(ue,{childList:!0,subtree:!0,characterData:!0});t("relay").onclick=()=>n.click();const Bt={};function loadPart(t){return window["jav_"+t]?Promise.resolve():Bt[t]??=new Promise((e,a)=>{const n=document.createElement("script");n.src=t+".js?v="+(t==="hls-meter"?"vu-v7":"studio-v1"),n.onload=e,n.onerror=()=>{delete Bt[t],a()},document.head.append(n)})}
 function canReadSegments() {
     return !qt && !!window.OfflineAudioContext && !!navigator.serviceWorker?.controller &&
         (!m || p?.id === "auto");
@@ -1058,7 +1055,6 @@ function keepCurrent(registration) {
 function unavailableMeterReason() {
     if (!qt && !canReadSegments()) return "browser";
     if (g) return "remote";
-    if (Tt.matches) return "reduced";
     if (meterFailure !== null && meterFailure === (a.currentSrc || a.src || "")) return "signal";
     return "";
 }
@@ -1066,7 +1062,6 @@ function unavailableMeterReason() {
 const meterMessages = {
     browser: ["سنجش خاموش", "این مرورگر سنجش سطح صدای پخش را در اختیار نمی‌گذارد"],
     remote: ["خروجی دوردست", "سنجش صدا با خروجی دوردست در دسترس نیست"],
-    reduced: ["حرکت خاموش", "حرکت عقربه‌ها طبق تنظیم کاهش حرکت خاموش است"],
     signal: ["سیگنال نرسید", "سیگنال قابل اندازه‌گیری دریافت نشد"],
     waiting: ["در انتظار صدا", "در انتظار سیگنال صوتی"],
     idle: ["آمادهٔ پخش", "عقربه پس از شروع پخش و دریافت سیگنال روشن می‌شود"],
@@ -1092,8 +1087,9 @@ function clearAudio() {
     renderMeterState(unavailableMeterReason() || (m && !a.paused ? "waiting" : "idle"));
 }
 
-// Turns the average of a rectified sine into its RMS, as VU meters are calibrated.
-const sineRMS = Math.PI / 2 / Math.SQRT2;
+// Turns the average of a rectified sine into the sine's level. A −18 dBFS sine is one whose
+// peak lies 18 dB below full scale, so no √2: with it the needles stood 3 dB too low.
+const sineLevel = Math.PI / 2;
 function measure() {
     const recipient = $t === 2 ? It : (Ft || $t === 1) ? Qt : null;
     if (unavailableMeterReason() || !recipient?.sample || !t("cal").hidden ||
@@ -1103,7 +1099,7 @@ function measure() {
     const capture = a.captureStream || a.mozCaptureStream;
     let context, captured, frame;
     const nodes = [];
-    let stopped = false, hasSignal = false;
+    let stopped = false, hasSignal = false, heardAt = 0;
     const deadline = setTimeout(() => { if (!hasSignal) noSignal(); }, 6500);
 
     Ht = () => {
@@ -1146,13 +1142,19 @@ function measure() {
                         sum += size;
                         if (size > peak) peak = size;
                     }
-                    return [sum / buffer.length * sineRMS, peak];
+                    return [sum / buffer.length * sineLevel, peak];
                 });
-                if (!hasSignal && levels.some(level => level[1] > 1e-5)) {
-                    hasSignal = true;
-                    clearTimeout(deadline);
-                    renderMeterState("active");
+                if (levels.some(level => level[1] > 1e-5)) {
+                    heardAt = now;
+                    if (!hasSignal) {
+                        hasSignal = true;
+                        clearTimeout(deadline);
+                        renderMeterState("active");
+                    }
                 }
+                // Pure zeros for this long mean that the browser has cut the tap, not that the
+                // radio is silent.
+                if (hasSignal && now - heardAt > 5000) return measure();
                 if (hasSignal) recipient.sample(levels, Math.min(now - last, 100), now, false);
                 last = now;
             });
@@ -1619,22 +1621,30 @@ function studioClockTime(date, prefix = "home") {
         hands.handAngles = [30*date.getHours() + minutes/2, 6*minutes, 30*tehranHour + iranMinutes/2, 6*iranMinutes];
         paintFace(hands);
     }
-    if (Tt.matches) for (const second of [t(prefix + "ls"), t(prefix + "ls").previousElementSibling])
-        second.style.transform = `rotate(${6*date.getSeconds()}deg)`;
 }
 
-// Eight beats a second, like a mechanical watch. The browser turns the hand by itself.
+// Eight beats a second, like an automatic watch (28,800 an hour). The browser turns the hand by
+// itself. It is tied to the time of day and not merely set, because an animation that is set
+// waits for its first frame and would run late by that much ever after.
 function sweepHand(hand) {
     let turns = null;
+    const place = turn => { turn.startTime = performance.now() - Date.now() % 6e4; };
     return {
         start() {
-            if (turns || Tt.matches || document.hidden) return;
+            if (turns || document.hidden) return;
             turns = [hand, hand.previousElementSibling].map(element => {
                 const turn = element.animate([{transform: "rotate(0deg)"}, {transform: "rotate(360deg)"}],
                     {duration: 6e4, iterations: Infinity, easing: "steps(480)"});
-                turn.currentTime = Date.now() % 6e4;
+                place(turn);
                 return turn;
             });
+        },
+        /** The device corrects its clock now and then; a display that runs for weeks follows it. */
+        sync() {
+            for (const turn of turns || []) {
+                const late = ((performance.now() - turn.startTime - Date.now()) % 6e4 + 9e4) % 6e4 - 3e4;
+                if (Math.abs(late) > 40) place(turn);
+            }
         },
         stop() {
             if (!turns) return;
@@ -1684,6 +1694,7 @@ const Gt = sweepHand(t("homels"));
 function clockTick() {
     const now = new Date();
     studioClockTime(now);
+    Gt.sync();
     t("center").lastChild.textContent = "ساعت اینجا " + z(now) + "، تهران " + e(_t.format(now)) + "، بزرگ‌نمایی";
 }
 
@@ -1742,8 +1753,18 @@ function availability() {
     if (unavailableMeterReason()) clearAudio();
     else if (meterState !== "active") renderMeterState(m && !a.paused ? "waiting" : "idle");
 }
+// A page that starts by itself may get its sound late, so listen again after a while.
+let listenAgain;
 function noSignal() {
     meterFailure = a.currentSrc || a.src || "";
     clearAudio();
+    clearTimeout(listenAgain);
+    listenAgain = setTimeout(retryMeter, 8000);
 }
-function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function thaw(){!document.hidden&&t("cal").hidden&&(clearInterval(Rt),($t===1||!$t&&Ft)&&(Gt.start(),clockTick(),Rt=setInterval(clockTick,1e3)),It?.resume(),measure())}function returnRadio(){Wt++,freeze(),It?.close(),It=null,1===$t&&t("console").prepend(zt),$t=0,Pt.hidden=!0,delete i.dataset.zoom;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!1;t("keys").inert=!1,Ot?.isConnected&&Ot.focus({preventScroll:!0}),thaw()}async function expand(e,a){if($t)return returnRadio();const n=++Wt;if(2===e)try{await loadPart("clock")}catch{return void alert("ساعت بزرگ بارگیری نشد. اتصال اینترنت را بررسی کنید.")}if(n===Wt){Ot=a,freeze(),$t=e,i.dataset.zoom=e;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!0;t("keys").inert=!Dt(),Pt.hidden=!1,t("adjust").hidden=2!==e,copySong(),1===e?jt.append(zt):It=window.jav_clock(jt,Jt),thaw(),t("back").focus({preventScroll:!0})}}window.returnRadio=returnRadio;for(const{b:he}of Vt)he.onclick=()=>expand(1,he);t("center").onclick=()=>expand(2,t("center")),t("back").onclick=returnRadio,document.addEventListener("keydown",t=>{$t&&"Escape"===t.key&&!document.querySelector("dialog[open]")&&returnRadio()}),St.addEventListener("change",()=>{Wt++,$t&&returnRadio(),i.scrollTop=0}),a.addEventListener("playing",()=>{meterFailure=null;measure()});for(const pe of["pause","emptied","ended","error"])a.addEventListener(pe,clearAudio);Tt.addEventListener("change",()=>{freeze(),availability(),thaw()}),document.addEventListener("visibilitychange",()=>document.hidden?freeze():thaw()),addEventListener("pagehide",freeze),addEventListener("pageshow",t=>{t.persisted&&thaw()}),new MutationObserver(()=>{t("cal").hidden?thaw():freeze()}).observe(t("cal"),{attributes:!0,attributeFilter:["hidden"]}),window.IntersectionObserver&&new IntersectionObserver(t=>{const e=t[0].isIntersecting;e!==Ft&&(Ft=e,$t||(e?thaw():freeze()))}).observe(zt),availability(),thaw();{const me=t("musicOpen"),fe=t("musicSheet"),ge=t("musicApps"),we=[...ge.querySelectorAll("a")],ye={apple:{search:t=>"https://music.apple.com/search?term="+t,hosts:["music.apple.com"],track:/^\/[a-z]{2}\/(?:album|song)\//},soundcloud:{search:t=>"https://soundcloud.com/search/sounds?q="+t,hosts:["soundcloud.com"],track:/^\/[\w-]+\/(?!sets(?:\/|$))[\w-]+\/?$/},spotify:{search:t=>"https://open.spotify.com/search/"+t,hosts:["open.spotify.com"],track:/^\/(?:intl-[a-z-]+\/)?track\/[a-z0-9]{22}\/?$/i},amazon:{search:t=>"https://music.amazon.com/search/"+t,hosts:["music.amazon.com","music.amazon.de","music.amazon.co.uk","music.amazon.fr","music.amazon.it"],track:/^\/(?:tracks\/[A-Z0-9]+\/?$|albums\/[A-Z0-9]+\/?$)/i},youtube:{search:t=>"https://music.youtube.com/search?q="+t,hosts:["music.youtube.com"],track:/^\/watch$/},shazam:{search:()=>"https://www.shazam.com/",hosts:["www.shazam.com","shazam.com"],track:/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?song\/\d+(?:\/[^/]+)?\/?$/i}};function searchTrack(t,e){if(!t||"string"!=typeof t.title||"string"!=typeof t.artist)return null;const a=shortName(t.title),n=P(t.artist),r=t=>t.toLowerCase().replace(/[\s\u200c\u200e\u200f|]+/g,""),o=r(n);return!a||!o||["رادیوجاودان","radiojavdan","رادیوجاودانradiojavdan","radiojavdanرادیوجاودان","unknown","ناشناس","نامشخص"].includes(o)||r(a)===o||r(a)===r(P(e))||/^شناسهٔ?\s+رادیو/.test(a)?null:{title:a,artist:n,links:t.custom_fields?.music_links}}function exactTrackUrl(t,e){try{const a="string"==typeof e?JSON.parse(e):e,n=new URL(a?.[t]),r=ye[t];return"https:"!==n.protocol||n.port||n.username||n.password||!r.hosts.includes(n.hostname)||!r.track.test(n.pathname)?"":"youtube"!==t||/^[\w-]{11}$/.test(n.searchParams.get("v")||"")?"apple"===t&&n.pathname.includes("/album/")&&!/^\d+$/.test(n.searchParams.get("i")||"")?"":n.href:""}catch{return""}}let ve="";function drawMusicLinks(){const e=Mt?.now_playing,a=searchTrack(e?.song,e?.playlist),n=a||(Mt?.song_history||[]).map(t=>searchTrack(t.song,t.playlist)).find(Boolean),r=shortName(e?.song?.title||e?.song?.text||""),o=!a&&r?"در حال پخش: "+r:"",i=JSON.stringify([!!a,o,n]);if(i===ve)return;if(ve=i,t("musicStatus").hidden=!o,t("musicStatus").textContent=o,t("musicEmpty").hidden=!!n,t("musicTrack").hidden=!n,ge.hidden=!n,!n)return;t("musicLabel").textContent=a?"در حال پخش":"آخرین قطعه با نام و هنرمند",t("musicTitle").textContent=n.title,t("musicArtist").textContent=n.artist;const s=new URLSearchParams({q:n.title+" "+n.artist}).toString().slice(2).replace(/\+/g,"%20");for(const t of we){const e=t.dataset.service;t.href=exactTrackUrl(e,n.links)||ye[e].search(s),t.target="_blank",t.rel="noopener noreferrer"}}document.addEventListener("javdan:nowplaying",()=>{fe.open&&drawMusicLinks()}),me.addEventListener("click",()=>{drawMusicLinks();const t=read("music.service");for(const e of we){const a=e.parentElement;a.toggleAttribute("data-recent",e.dataset.service===t),ge.append(a)}const e=ge.querySelector("[data-recent]");e&&ge.prepend(e),fe.showModal(),me.setAttribute("aria-expanded","true"),performance.now()-W>3e3&&loadNP(!0)}),t("musicClose").addEventListener("click",()=>fe.close()),fe.addEventListener("close",()=>me.setAttribute("aria-expanded","false"));for(const be of we)be.addEventListener("click",()=>save("music.service",be.dataset.service));St.addEventListener("change",t=>{t.matches&&fe.open&&fe.close()})}artwork(R),timeline(),loadNP(),scheduleDay(),"1"===new URLSearchParams(location.search).get("play")&&n.focus(),"serviceWorker"in navigator&&"file:"!==location.protocol&&navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(keepCurrent).catch(()=>{})}</script> <script src="cal.js" defer></script> </body> </html>
+function retryMeter() {
+    if (meterFailure === null || Ht) return;
+    meterFailure = null;
+    measure();
+}
+addEventListener("pointerup", retryMeter);
+function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function thaw(){!document.hidden&&t("cal").hidden&&(clearInterval(Rt),($t===1||!$t&&Ft)&&(Gt.start(),clockTick(),Rt=setInterval(clockTick,1e3)),It?.resume(),measure())}function returnRadio(){Wt++,freeze(),It?.close(),It=null,1===$t&&t("console").prepend(zt),$t=0,Pt.hidden=!0,delete i.dataset.zoom;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!1;t("keys").inert=!1,Ot?.isConnected&&Ot.focus({preventScroll:!0}),thaw()}async function expand(e,a){if($t)return returnRadio();const n=++Wt;if(2===e)try{await loadPart("clock")}catch{return void alert("ساعت بزرگ بارگیری نشد. اتصال اینترنت را بررسی کنید.")}if(n===Wt){Ot=a,freeze(),$t=e,i.dataset.zoom=e;for(const t of document.querySelectorAll(".top,#song,#art,#stw,#soon,#console,#lower"))t.inert=!0;t("keys").inert=!Dt(),Pt.hidden=!1,t("adjust").hidden=2!==e,copySong(),1===e?jt.append(zt):It=window.jav_clock(jt,Jt),thaw(),t("back").focus({preventScroll:!0})}}window.returnRadio=returnRadio;for(const{b:he}of Vt)he.onclick=()=>expand(1,he);t("center").onclick=()=>expand(2,t("center")),t("back").onclick=returnRadio,document.addEventListener("keydown",t=>{$t&&"Escape"===t.key&&!document.querySelector("dialog[open]")&&returnRadio()}),St.addEventListener("change",()=>{Wt++,$t&&returnRadio(),i.scrollTop=0}),a.addEventListener("playing",()=>{meterFailure=null;measure()});for(const pe of["pause","emptied","ended","error"])a.addEventListener(pe,clearAudio);document.addEventListener("visibilitychange",()=>document.hidden?freeze():thaw()),addEventListener("pagehide",freeze),addEventListener("pageshow",t=>{t.persisted&&thaw()}),new MutationObserver(()=>{t("cal").hidden?thaw():freeze()}).observe(t("cal"),{attributes:!0,attributeFilter:["hidden"]}),window.IntersectionObserver&&new IntersectionObserver(t=>{const e=t[0].isIntersecting;e!==Ft&&(Ft=e,$t||(e?thaw():freeze()))}).observe(zt),availability(),thaw();{const me=t("musicOpen"),fe=t("musicSheet"),ge=t("musicApps"),we=[...ge.querySelectorAll("a")],ye={apple:{search:t=>"https://music.apple.com/search?term="+t,hosts:["music.apple.com"],track:/^\/[a-z]{2}\/(?:album|song)\//},soundcloud:{search:t=>"https://soundcloud.com/search/sounds?q="+t,hosts:["soundcloud.com"],track:/^\/[\w-]+\/(?!sets(?:\/|$))[\w-]+\/?$/},spotify:{search:t=>"https://open.spotify.com/search/"+t,hosts:["open.spotify.com"],track:/^\/(?:intl-[a-z-]+\/)?track\/[a-z0-9]{22}\/?$/i},amazon:{search:t=>"https://music.amazon.com/search/"+t,hosts:["music.amazon.com","music.amazon.de","music.amazon.co.uk","music.amazon.fr","music.amazon.it"],track:/^\/(?:tracks\/[A-Z0-9]+\/?$|albums\/[A-Z0-9]+\/?$)/i},youtube:{search:t=>"https://music.youtube.com/search?q="+t,hosts:["music.youtube.com"],track:/^\/watch$/},shazam:{search:()=>"https://www.shazam.com/",hosts:["www.shazam.com","shazam.com"],track:/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?song\/\d+(?:\/[^/]+)?\/?$/i}};function searchTrack(t,e){if(!t||"string"!=typeof t.title||"string"!=typeof t.artist)return null;const a=shortName(t.title),n=P(t.artist),r=t=>t.toLowerCase().replace(/[\s\u200c\u200e\u200f|]+/g,""),o=r(n);return!a||!o||["رادیوجاودان","radiojavdan","رادیوجاودانradiojavdan","radiojavdanرادیوجاودان","unknown","ناشناس","نامشخص"].includes(o)||r(a)===o||r(a)===r(P(e))||/^شناسهٔ?\s+رادیو/.test(a)?null:{title:a,artist:n,links:t.custom_fields?.music_links}}function exactTrackUrl(t,e){try{const a="string"==typeof e?JSON.parse(e):e,n=new URL(a?.[t]),r=ye[t];return"https:"!==n.protocol||n.port||n.username||n.password||!r.hosts.includes(n.hostname)||!r.track.test(n.pathname)?"":"youtube"!==t||/^[\w-]{11}$/.test(n.searchParams.get("v")||"")?"apple"===t&&n.pathname.includes("/album/")&&!/^\d+$/.test(n.searchParams.get("i")||"")?"":n.href:""}catch{return""}}let ve="";function drawMusicLinks(){const e=Mt?.now_playing,a=searchTrack(e?.song,e?.playlist),n=a||(Mt?.song_history||[]).map(t=>searchTrack(t.song,t.playlist)).find(Boolean),r=shortName(e?.song?.title||e?.song?.text||""),o=!a&&r?"در حال پخش: "+r:"",i=JSON.stringify([!!a,o,n]);if(i===ve)return;if(ve=i,t("musicStatus").hidden=!o,t("musicStatus").textContent=o,t("musicEmpty").hidden=!!n,t("musicTrack").hidden=!n,ge.hidden=!n,!n)return;t("musicLabel").textContent=a?"در حال پخش":"آخرین قطعه با نام و هنرمند",t("musicTitle").textContent=n.title,t("musicArtist").textContent=n.artist;const s=new URLSearchParams({q:n.title+" "+n.artist}).toString().slice(2).replace(/\+/g,"%20");for(const t of we){const e=t.dataset.service;t.href=exactTrackUrl(e,n.links)||ye[e].search(s),t.target="_blank",t.rel="noopener noreferrer"}}document.addEventListener("javdan:nowplaying",()=>{fe.open&&drawMusicLinks()}),me.addEventListener("click",()=>{drawMusicLinks();const t=read("music.service");for(const e of we){const a=e.parentElement;a.toggleAttribute("data-recent",e.dataset.service===t),ge.append(a)}const e=ge.querySelector("[data-recent]");e&&ge.prepend(e),fe.showModal(),me.setAttribute("aria-expanded","true"),performance.now()-W>3e3&&loadNP(!0)}),t("musicClose").addEventListener("click",()=>fe.close()),fe.addEventListener("close",()=>me.setAttribute("aria-expanded","false"));for(const be of we)be.addEventListener("click",()=>save("music.service",be.dataset.service));St.addEventListener("change",t=>{t.matches&&fe.open&&fe.close()})}artwork(R),timeline(),loadNP(),scheduleDay(),"1"===new URLSearchParams(location.search).get("play")&&n.focus(),"serviceWorker"in navigator&&"file:"!==location.protocol&&navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(keepCurrent).catch(()=>{})}</script> <script src="cal.js" defer></script> </body> </html>

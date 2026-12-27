@@ -2,8 +2,9 @@
 (() => {
     const ptsCycle = 2 ** 33;
     const ptsRate = 90000;
-    // Turns the average of a rectified sine into its RMS, as VU meters are calibrated.
-    const sineRMS = Math.PI / 2 / Math.SQRT2;
+    // Turns the average of a rectified sine into the sine's level. A −18 dBFS sine is one whose
+    // peak lies 18 dB below full scale, so no √2: with it the needles stood 3 dB too low.
+    const sineLevel = Math.PI / 2;
 
     function readPTS(bytes, start) {
         return (bytes[start] & 14) * 2 ** 29 +
@@ -62,7 +63,7 @@
                     total += size;
                     if (size > peak) peak = size;
                 }
-                return [total / (end - i) * sineRMS, peak];
+                return [total / (end - i) * sineLevel, peak];
             }));
         }
         return {duration: buffer.duration, rows};
@@ -338,7 +339,7 @@
                     .flatMap(track => Array.from(track.cues || [], cue => cue.startTime));
                 const live = queue.find(item => item.start <= clock && item.end > clock);
                 report.textContent = [
-                    "version vu-v6",
+                    "version vu-v7",
                     `segments ${received}  filled ${filled}  waiting ${pending.length}  ready ${queue.length}`,
                     `player ${number(player.currentTime)}  clock ${number(clock)}  buffer ${number(bufferEnd())}`,
                     `playing segment ${live ? `${live.sequence} from ${number(live.start)}` : "none"}`,
