@@ -2095,6 +2095,22 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
         window.Alexa?.create({version: "1.1"}).then(({alexa, message}) => {
             takeEvents(message);
             alexa.skill.onMessage(takeEvents);
+            // Alexa closes a page that nobody touches. Shortly before that, her own player takes
+            // the sound over, so the radio goes on.
+            const idle = Number(message?.idle);
+            if (!(idle >= 60)) return;
+            let handover;
+            const wait = () => {
+                clearTimeout(handover);
+                handover = setTimeout(() => {
+                    if (get("a").paused) return;
+                    alexa.skill.sendMessage({play: "radio"}, answer => {
+                        if (answer?.statusCode === 200 && !get("a").paused) get("pp").click();
+                    });
+                }, (idle - 25) * 1000);
+            };
+            for (const kind of ["pointerdown", "keydown"]) addEventListener(kind, wait, true);
+            wait();
         }).catch(() => {});
     } catch {}
 })();
