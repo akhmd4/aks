@@ -2104,8 +2104,13 @@ function freeze(){Gt.stop(),clearInterval(Rt),It?.pause(),clearAudio()}function 
                 clearTimeout(handover);
                 handover = setTimeout(() => {
                     if (get("a").paused) return;
+                    // Her player closes this page. The sound stays on here until then: that the
+                    // message arrived does not say that her player has started.
+                    const rest = () => { if (!get("a").paused) get("pp").click(); };
                     alexa.skill.sendMessage({play: "radio"}, answer => {
-                        if (answer?.statusCode === 200 && !get("a").paused) get("pp").click();
+                        if (answer?.statusCode !== 200) return;
+                        document.addEventListener("visibilitychange", rest, {once: true});
+                        setTimeout(rest, 10000);
                     });
                 }, (idle - 25) * 1000);
             };
