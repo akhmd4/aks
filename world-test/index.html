@@ -1737,13 +1737,14 @@ function showMeter(meter) {
 const vuReference = 10 ** (18/20);
 const vuDamping = 10.935, vuSwing = 7.917;
 // Loudly mastered songs would hold both needles on the right stop. Like the range switch on a
-// studio meter, turn both channels down together until the song averages 0 VU, slowly
-// enough to leave the rhythm alone. Quieter music is never turned up.
+// studio meter, turn both channels down together until the song averages −3 VU, slowly
+// enough to leave the rhythm alone: the red part is for the peaks. Quieter music is never turned up.
+const vuSettle = 10 ** (-3/20);
 let vuProgramme = 0, vuRange = 1;
 function followProgramme(level, seconds) {
     if (level < .03) return; // Pauses say nothing about the song.
     vuProgramme += (level - vuProgramme) * (1 - Math.exp(-seconds / (level > vuProgramme ? 3 : 12)));
-    vuRange = Math.max(.2, Math.min(1, 1 / vuProgramme));
+    vuRange = Math.max(.2 * vuSettle, Math.min(1, vuSettle / vuProgramme));
 }
 
 const Qt = {
