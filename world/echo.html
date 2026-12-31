@@ -2344,22 +2344,38 @@ function aghrabe(d,riz){["left","right"].forEach(function(id){var b=d.getElement
 if(riz){var N="http://www.w3.org/2000/svg",v=d.createElementNS(N,"svg");v.setAttribute("viewBox","0 0 500 335");v.setAttribute("preserveAspectRatio","none");v.setAttribute("class","khat");v.setAttribute("aria-hidden","true");
 (riz>1?[-7,-3,-2,-1,1,2]:[-18,-16,-14,-12,-9,-8,-7,-6,-4,-3,-2,-1,1,2]).forEach(function(l){var a=50*(2*(Math.pow(10,l/20)-.1)/(Math.pow(10,.15)-.1)-1),p=d.createElementNS(N,"path");p.setAttribute("d","M0-187v-15");p.setAttribute("transform","translate(250 288)rotate("+a.toFixed(2)+")");p.setAttribute("stroke",l>0?"#a3211b":"#241a10");p.setAttribute("stroke-width",riz>1?3.4:2.7);v.append(p)});f.insertBefore(v,f.children[1])}
 var c=d.createElement("i");c.className="cheragh";f.append(c);var on=null,see=function(){var m=/rotate\(([-\d.]+)/.exec(n.style.transform),o=!!m&&+m[1]>=18.6&&b.dataset.meter==="active";if(o!==on){on=o;c.classList.toggle("on",o)}};see();new MutationObserver(see).observe(n,{attributes:true,attributeFilter:["style"]})})}
-// تابلوی زنده داخل دستگاه: لایه‌های بی‌درز و سواران ۱۲ فریمی
-function tablo(d,B,m,mob,B2){
- var S=mob?[{x:22,y:229.5,w:326,h:94,s:.40,dir:1,X:[['G',.42,.20],['X',.20,.44,.34],['X',.09,.69,.38],['X',.32,.71,.32],['F',.66,.05],['H',.88,.13]]}]
- :mob===0?[{x:37,y:B2[0],w:1206,h:B2[1],s:B2[1]*.0041,dir:1,X:[['D',.40,.17],['G',.55,.04],['E',.66,.20],['F',.79,.05],['H',.91,.16],['X',.07,.40,.72],['X',.16,.68,.80],['X',.265,.42,.66],['X',.29,.74,.60]]}]
- :[{x:35.5,y:35.5,w:268,h:114,s:.47,dir:-1,X:[['B',.50,.19],['A',.20,.045],['C',.77,.07]]},{x:816.5,y:35.5,w:268,h:114,s:.47,dir:1,X:[['D',.44,.21],['X',.21,.48,.40],['X',.12,.73,.44],['X',.47,.74,.34],['E',.80,.05]]}];
- S.forEach(function(q,k){
-  var t=d.createElement('div');t.className='tb';function P(e,o){for(var a in o)e.style.setProperty('--'+a,o[a]);return e}
-  P(t,{x:q.x,y:q.y,b:q.w,h:q.h});var L=q.h*480/114;
-  [['aseman',0],['kuh',46],['deraxt',13],['chaman',4.2]].forEach(function(l){var i=d.createElement('i');i.className='l '+l[0];i.style.backgroundImage='url('+B+'tablo-'+l[0]+'-'+m+'.webp)';if(l[1]){P(i,{l:L,t:l[1]+'s'});i.classList.add(q.dir<0?'ch':'ra')}t.append(i)});
-  q.X.forEach(function(r,j){var g=r[0]=='X',s=g?r[3]:q.s,fw=g?130:230,fh=g?112:196,ox=g?(q.w*r[1]+30*s-100*s):(q.w*r[1]+(q.dir<0?-113*s:-117*s)),oy=g?(q.h*r[2]-38*s):(q.h-118*s-1.2-r[2]*q.h-50*s);
-   var b=d.createElement('b'),i=d.createElement('i');b.className='sv';P(b,{x:ox,y:oy,b:fw*s,h:fh*s,d:(5+j*1.7+k)+'s',e:(-j*2.3)+'s',r:(j%2?-1:1)*(g?5:3.2)});i.style.backgroundImage='url('+B+'tablo-'+r[0]+'.webp)';P(i,{c:(g?.60:.70)+j*.013+'s',f:-(j*.23+k*.11)+'s'});b.append(i);t.append(b)});
-  var i=d.createElement('i');i.className='l pish '+(q.dir<0?'ch':'ra');i.style.backgroundImage='url('+B+'tablo-pish-'+m+'.webp)';P(i,{l:L,t:'2.7s'});t.append(i);var z=d.createElement('i');z.className='gsa';t.append(z);
-  d.querySelector('#radio .w').append(t)})}
-
 // نام بلند برنامه: دو خط با قلم کوچک‌تر، هرگز بیرون از صفحهٔ نمایش
 function namboland(d){var n=d.querySelector('#np'),f=function(){d.documentElement.classList.toggle('bolnam',n.textContent.trim().length>20)};f();new MutationObserver(f).observe(n,{childList:true,characterData:true,subtree:true})}
+// نخجیرگاه: یک بوم سبک به جای ده‌ها لایه؛ روی هر Echo می‌دود، تند یا کند، ولی هرگز نمی‌ایستد
+let stage = null;
+function nakhjir(q, B, mode) {
+    stage?.end();
+    const t = document.createElement("canvas"), g = t.getContext("2d"), pic = {}, load = n => new Promise(ok => { const i = pic[n] = new Image(); i.onload = i.onerror = ok; i.src = B + "tablo-" + n + ".webp"; });
+    t.className = "tb"; for (const [k, v] of Object.entries({x: q.x, y: q.y, b: q.w, h: q.h})) t.style.setProperty("--" + k, v);
+    const L = q.h * 480 / 114, layers = [["aseman", 0], ["kuh", 46], ["deraxt", 13], ["chaman", 4.2]], names = layers.map(l => l[0] + "-" + mode).concat("pish-" + mode, [...new Set(q.X.map(r => r[0]))]);
+    let live = true, last = -1e9, step = 50, cost = 0, n = 0;
+    const strip = (name, sec, now) => { const i = pic[name + "-" + mode]; if (!i?.naturalWidth) return; if (!sec) { const s = Math.max(q.w / i.naturalWidth, q.h / i.naturalHeight); return g.drawImage(i, 0, 0, q.w / s, q.h / s, 0, 0, q.w, q.h); } for (let x = (now / 1000 / sec % 1) * L * q.dir - (q.dir > 0 ? L : 0); x < q.w; x += L - .3) g.drawImage(i, x, 0, L, q.h); };
+    const draw = now => {
+        const u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--u")) || 1, k = u * Math.min(devicePixelRatio || 1, 1.5), W = Math.round(q.w * k), H = Math.round(q.h * k);
+        if (t.width !== W || t.height !== H) { t.width = W; t.height = H; }
+        g.setTransform(W / q.w, 0, 0, H / q.h, 0, 0); for (const [a, s] of layers) strip(a, s, now);
+        q.X.forEach((r, j) => { const i = pic[r[0]]; if (!i?.naturalWidth) return; const z = r[0] === "X", s = z ? r[3] : q.s, fw = z ? 130 : 230, fh = z ? 112 : 196;
+            const sway = Math.sin((now / 1000 + j * 2.3) / (5 + j * 1.7) * Math.PI) * (z ? 5 : 3.2) * (j % 2 ? -1 : 1);
+            const x = (z ? q.w * r[1] - 70 * s : q.w * r[1] + (q.dir < 0 ? -113 : -117) * s) + sway, y = z ? q.h * r[2] - 38 * s : q.h - 168 * s - 1.2 - r[2] * q.h;
+            const w = i.naturalWidth / 12, f = Math.floor((now / 1000 + j * .23) / ((z ? .60 : .70) + j * .013) * 12) % 12; g.drawImage(i, f * w, 0, w, i.naturalHeight, x, y, fw * s, fh * s); });
+        strip("pish", 2.7, now);
+        for (const [a, b, c, d, e] of [[0, 0, 0, 7, .5], [0, 0, 5, 0, .32]]) { const v = g.createLinearGradient(a, b, c, d); v.addColorStop(0, "rgba(43,20,10," + e + ")"); v.addColorStop(1, "rgba(43,20,10,0)"); g.fillStyle = v; g.fillRect(0, 0, q.w, q.h); }
+    };
+    const loop = now => {
+        if (!live) return; requestAnimationFrame(loop);
+        if (now - last < step - 4 || document.hidden || !root.classList.contains("kam")) return; last = now;
+        const a = performance.now(); draw(now); cost += performance.now() - a;
+        // اگر دستگاه کند است، بیست قاب در ثانیه کم‌کم تا هشت می‌آید
+        if (++n === 24) { const m = cost / n; step = m > 30 ? 125 : m > 16 ? 90 : m > 9 ? 66 : 50; window.__nakhjir = {ms: +m.toFixed(1), step}; n = cost = 0; }
+    };
+    stage = {el: t, end() { live = false; t.remove(); }}; document.querySelector("#radio .w").append(t);
+    Promise.all(names.map(load)).then(() => live && requestAnimationFrame(loop));
+}
 
 const SIZE = {e8: [800, 218, 175], e7: [720, 191, 140], e6: [640, 173, 112]};
 // Colours by the sun over Bern, as on radiojavdan.ch
@@ -2371,7 +2387,7 @@ function sun() {
     const half = Math.acos(Math.max(-1, Math.min(1, -Math.tan(47 * rad) * Math.tan(tilt)))) / rad / 15, rise = noon - half, set = noon + half;
     return h < rise - 1 || h >= set + 1 ? "shab" : h < rise + 1.5 ? "gol" : h < noon + .4 ? "aj" : h < set - 1.5 ? "fz" : "zf";
 }
-let own = null, shown = "", slow = false, token = 0;
+let own = null, shown = "", token = 0;
 const wanted = () => /[?&]rang=(gol|aj|fz|zf|shab)/.exec(location.search)?.[1] || own || sun();
 function form() { const r = innerWidth / innerHeight; return r < 1 ? "em" : r < 1.69 ? "e8" : r < 1.89 ? "e7" : "e6"; }
 function place() {
@@ -2388,23 +2404,21 @@ function dress() {
         shown = key;
         root.style.setProperty("--qab", 'url("' + new URL(address, location.href).href + '")');
         root.classList.remove("e8", "e7", "e6", "em"); root.classList.add(f);
-        document.querySelectorAll(".tb").forEach(x => x.remove());
-        tablo(document, B, mode, f === "em" ? true : 0, f === "em" ? null : SIZE[f].slice(1));
+        const [y, h] = f === "em" ? [229.5, 94] : SIZE[f].slice(1), P = [["D",.40,.17],["G",.55,.04],["E",.66,.20],["F",.79,.05],["H",.91,.16],["X",.07,.40,.72],["X",.16,.68,.80],["X",.265,.42,.66],["X",.29,.74,.60]];
+        nakhjir(f === "em" ? {x: 22, y, w: 326, h, s: .40, dir: 1, X: [["G",.42,.20],["X",.20,.44,.34],["X",.09,.69,.38],["X",.32,.71,.32],["F",.66,.05],["H",.88,.13]]} : {x: 37, y, w: 1206, h, s: h * .0041, dir: 1, X: P}, B, mode);
         zoom();
     };
     picture.src = address;
 }
 // The enlarged instrument is the page's own view.
 function zoom() { const on = !!shown && !radio.hasAttribute("data-zoom"); if (root.classList.contains("kam") !== on) { root.classList.toggle("kam", on); requestAnimationFrame(() => dispatchEvent(new Event("resize"))); } rest(); }
-function rest() { root.classList.toggle("ist", slow || document.hidden); }
+function rest() { root.classList.toggle("ist", document.hidden); }
 new MutationObserver(zoom).observe(radio, {attributes: true, attributeFilter: ["data-zoom"]});
 addEventListener("resize", () => { if (form() + wanted() !== shown) dress(); else place(); });
 document.addEventListener("visibilitychange", rest);
 // A tap on the emblem: night and back to the colour of the hour.
 document.getElementById("stationSeal").addEventListener("click", event => { if (!root.classList.contains("kam")) return; event.stopImmediatePropagation(); own = own ? null : wanted() === "shab" ? "fz" : "shab"; dress(); }, true);
 namboland(document); aghrabe(document, 0); dress(); setInterval(dress, 60000);
-// On a weak device the needles come first: the picture stands still.
-setTimeout(() => { let n = 0; const t0 = performance.now(); const step = t => { n++; if (t - t0 < 4000) return requestAnimationFrame(step); window.__fps = n / ((t - t0) / 1000); if (window.__fps < 20) { slow = true; rest(); } }; requestAnimationFrame(step); }, 12000);
 })();
 </script>
 </body> </html>
